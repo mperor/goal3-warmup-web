@@ -66,8 +66,8 @@ const STRIKES = {
 // Keeping the ball up with A: how far to the side, how low it has come.
 const KEEP_UP_DX = 14;
 const KEEP_UP_Z = 12;
-// The high kick: met at 29 px, not at 35 (the kick-high-a-* plans).
-const HIGH_KICK_Z = 32;
+// The header: met at 29 px, not at 35 (the kick-high-a-* plans).
+const HEADER_Z = 32;
 // Juggling it on the run: reach before either moves.
 const JUGGLE_MAX_Z = 30;
 const JUGGLE_DX = 8;
@@ -181,10 +181,10 @@ export const REACH = {
     fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= KEEP_UP_Z,
     shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, KEEP_UP_Z] }],
   },
-  highKick: {
-    note: 'A kicking up at a ball high above him, met by one that has come down (it must be falling)',
-    fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= HIGH_KICK_Z,
-    shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, HIGH_KICK_Z] }],
+  header: {
+    note: 'A heading up a ball that has come down to him (it must be falling)',
+    fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= HEADER_Z,
+    shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, HEADER_Z] }],
   },
   keepUpChoice: {
     note: 'A goes for keeping it up at a ball in the air above him (unless it is to be volleyed)',

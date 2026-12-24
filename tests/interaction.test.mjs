@@ -77,10 +77,10 @@ test('A as the lifted ball drops to his foot knocks it up again', () => {
   assert.equal(keepUp.hasBall, false);
 });
 
-test('A at a ball high above him swings high and knocks it up as it comes down to the leg', () => {
+test('A at a ball high above him heads it up as it comes down to him', () => {
   const ticks = play([...tap(31, 'AB'), ...tap(103, 'A')], 160);
-  const kick = ticks.find((t) => t.action === 'highKick' && t.sounds.includes('kick'));
-  assert.ok(kick, 'met by the high kick');
+  const kick = ticks.find((t) => t.action === 'header' && t.sounds.includes('kick'));
+  assert.ok(kick, 'met by the header');
   assert.ok(kick.ball.vz > 0 && kick.ball.vx === 0, 'straight up');
 });
 

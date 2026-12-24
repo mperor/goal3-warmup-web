@@ -49,7 +49,7 @@ const CONTEXTS = {
   dive: [{ backward: false }, { backward: true }],
   strike: ['volley', 'volleyShot', 'overheadShot'].flatMap((kind) => [1, 4, 5, 9].map((t) => ({ kind, t }))),
   keepUp: [{}],
-  highKick: [{}],
+  header: [{}],
   body: [{ rising: true }, { rising: false }, { pushing: true }],
   keepUpChoice: [{}],
   juggle: [{}],

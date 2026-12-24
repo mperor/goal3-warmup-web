@@ -34,12 +34,12 @@
   99 -   P 121 0 walk r pose 0r | B 133 60.500 v 0 -3 f0
  102 -   P 121 0 walk r pose 0r | B 133 57.500 v 0 -3.500 f0
  105 A   P 121 0 walk r pose 0r | B 133 54 v 0 -4 f0
- 108 -   P 121 0 walk/highKick r pose 10r | B 133 50 v 0 -4.500 f0
- 111 -   P 121 0 walk/highKick r pose 10r | B 133 45.500 v 0 -5 f0
- 114 -   P 121 0 walk/highKick r pose 29r | B 133 40.500 v 0 -5.500 f0
- 117 -   P 121 0 walk/highKick r pose 30r | B 133 35 v 0 -6 f0
- 120 -   P 121 0 walk/highKick r pose 30r | B 133 29 v 0 -6.500 f0
- 123 -   P 121 0 walk/highKick r pose 30r | B 133 37 v 0 7.500 f0 | kick
+ 108 -   P 121 0 walk/header r pose 10r | B 133 50 v 0 -4.500 f0
+ 111 -   P 121 0 walk/header r pose 10r | B 133 45.500 v 0 -5 f0
+ 114 -   P 121 0 walk/header r pose 29r | B 133 40.500 v 0 -5.500 f0
+ 117 -   P 121 0 walk/header r pose 30r | B 133 35 v 0 -6 f0
+ 120 -   P 121 0 walk/header r pose 30r | B 133 29 v 0 -6.500 f0
+ 123 -   P 121 0 walk/header r pose 30r | B 133 37 v 0 7.500 f0 | kick
  126 -   P 121 0 walk r pose 0r | B 133 44.500 v 0 7 f0
  129 -   P 121 0 walk r pose 0r | B 133 51.500 v 0 6.500 f0
  132 -   P 121 0 walk r pose 0r | B 133 58 v 0 6 f0

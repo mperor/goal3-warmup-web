@@ -38,7 +38,7 @@ what it reports is a real difference.
 | `lie-diagonal` | A direction with Up or Down after a dive | he pushes along diagonally: sideways 0.71 of the speed (the game used to push at full speed) |
 | `lie-a-*`, `lie-b-*`, `lie-ab-*`, `lie-lb-*` | A, B and A+B lying after a dive or getting up | he kicks, dives again or jumps, by the tick of the press; a press on the tick after he starts sliding or getting up is lost, as the pad is read a tick late there |
 | `lie-r-142`, `lie-roll`, random plans | A ball within 24 px of him as he pushes along or rolls | he knocks it up a little and on the way he goes, every other tick (the game used to let it pass) |
-| `kick-high`, `kick-high-a-*` | A at a ball high above, going straight up or down | a high kick, with two poses the game did not have; it knocks the ball up from up to 32 px (the game used to go for keeping it up) |
+| `kick-high`, `kick-high-a-*` | A at a ball high above, going straight up or down | a header, with two poses the game did not have; it sends the ball up from up to 32 px (the game used to go for keeping it up) |
 | `kick-b-a-*`, `lift-a-2`, `lift-a-3` | A pressed during B's volley before it meets the ball, or during a lift | breaks it off for the kick A gives (the game used to finish it first) |
 | `kick-a-b-*`, `kick-high-b-*` | B at a low ball ahead of him, or a high one | the overhead kick meets it only once the leg is out, the volley from its fourth tick on (the game used to hit it up to four ticks early) |
 | `kick-high-a-36` to `-39`, `kick-high-b-36`, `-39` | A or B while trapping a ball | he passes or shoots it as it drops to his feet (the game used to go on trapping) |

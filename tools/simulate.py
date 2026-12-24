@@ -156,7 +156,7 @@ PLANS = {
     "shot-curve-again": (300, [(20, 87, "U"), (93, 140, "U"), *tap(60, "B", 2)]),
     "shot-curve-turned": (300, [(20, 87, "U"), (87, 140, "D"), *tap(60, "B", 2)]),
     # Lying after a dive: rolling into the depth with Up, then Down; diagonal pushes; B, A and A+B while
-    # still sliding or getting up. A kick with A at a ball high above him. The first two are also
+    # still sliding or getting up. A header with A at a ball high above him. The first two are also
     # recordings in tools/data/ (their poses are in no other).
     "lie-roll": (400, [*tap(10, "A", 2), (97, 106, "R"), *tap(100, "B", 3), (130, 200, "U"), (200, 260, "D")]),
     "kick-high": (260, [*tap(31, "AB", 2), *tap(79, "A", 3), *tap(103, "A", 3)]),

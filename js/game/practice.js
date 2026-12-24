@@ -39,9 +39,9 @@ const FLOAT_TURNED_K = 1.2;
 const VOLLEY_SHOT_MIN_Z = { falling: 28.5, rising: 38.5 };
 // A volleys one coming in from the side from here up.
 const VOLLEY_MIN_Z = 30;
-// A at a ball this high above, going straight up or down, swings high (kick-high-a-*, random-*: at
+// A at a ball this high above, going straight up or down, heads it (kick-high-a-*, random-*: at
 // 45.5 falling, not 40.5; at 57.5 rising, not 50).
-const HIGH_KICK_MIN_Z = { falling: 43, rising: 54 };
+const HEADER_MIN_Z = { falling: 43, rising: 54 };
 // Pushing himself along the ground he knocks the ball up a little and on the way he goes, slower
 // diagonally; into the depth alone, only up (the lie-* and random plans).
 const BODY_VX = 2.25;
@@ -195,7 +195,7 @@ function chooseKick(s, button) {
   // A ball he is trapping counts as his (it drops to his feet before the kick goes).
   if (p.hasBall || s.contact.kind === 'trapped') name = button === 'a' ? 'pass' : 'shot';
   else if (button === 'b') name = z >= VOLLEY_SHOT_MIN_Z[going] ? 'volleyShot' : 'groundOverhead';
-  else if (straight && z >= HIGH_KICK_MIN_Z[going]) name = 'highKick';
+  else if (straight && z >= HEADER_MIN_Z[going]) name = 'header';
   // Coming straight down it is waited for with the foot, however far.
   else if (straight && b.vz < 0 && !b.grounded) name = rel.ahead < 0 ? 'keepUpBehind' : 'keepUp';
   // A without the ball and nothing high to volley swings the pass kick at the air.
@@ -298,7 +298,7 @@ function applyEvent(s, e) {
     }
     b.hang = 0;
   } else if (!p.hasBall && b.vz < 0 && ((event === 'keepUp' && REACH.keepUp.fits(relation(p, b)))
-    || (event === 'highKick' && REACH.highKick.fits(relation(p, b))))) {
+    || (event === 'header' && REACH.header.fits(relation(p, b))))) {
     struck(s);
     note(s, 'kick', p.action?.name ?? 'keepUp');
     s.lifted = true;

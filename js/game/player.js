@@ -62,8 +62,8 @@ export const ACTIONS = {
   // A at a ball in the air above him: the same motion, meeting the ball as it drops to the foot.
   keepUp: { steps: [[POSE.lift, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 4 } },
   keepUpBehind: { steps: [[POSE.volley, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 4 } },
-  // A at a ball high above him: a kick straight up, met only by a ball that has come down to it.
-  highKick: { steps: [[POSE.windUp, 3], [POSE.highKick1, 1], [POSE.highKick2, 3]], decel: 1, events: {}, hits: { event: 'highKick', from: 3, to: 5 } },
+  // A at a ball high above him: he heads it straight up, once it has come down to him.
+  header: { steps: [[POSE.windUp, 3], [POSE.header1, 1], [POSE.header2, 3]], decel: 1, events: {}, hits: { event: 'header', from: 3, to: 5 } },
   jumpKick: { steps: [[POSE.air, 3], [POSE.jumpKick, 8]], events: { 3: 'jumpKick' } },
   volley: { steps: [[POSE.air, 2], [POSE.windUp, 7], [POSE.volley, 4]], events: { 8: 'chip' } },
   // B with the facing direction in the air: the same volley, hit as a shot.
@@ -208,7 +208,7 @@ export function approachZero(v, step) {
 
 // The original reads the pad late as he goes into another state on the ground: on the tick after the
 // one that changes it, what was held on that one still counts (the lie-*, kick-* and lift-* plans).
-// So a press on that tick is lost, and a direction let go then still moves him.
+// So a short press on that tick is lost, and a direction let go then still moves him.
 function readLate(p) {
   p.input.stale = true;
 }
