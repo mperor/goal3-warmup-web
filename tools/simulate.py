@@ -146,6 +146,31 @@ PLANS = {
     # kick (the original passes plainly, the game lobs into the depth).
     "dive-high-ball-far": (130, [(20, 24, "A"), (61, 107, "R"), (86, 88, "AB"), (99, 101, "B")]),
     "pass-up-let-go": (130, [(20, 22, "BR"), (72, 95, "U"), (92, 96, "A")]),
+    # The direction and Up or Down of a pass or a shot count as the ball leaves the foot, pressed after
+    # the button too: a pass back the other way, one into the depth, a curved shot (Up let go first).
+    "pass-turned": (130, [(24, 26, "A"), (30, 60, "L")]),
+    "pass-late-down": (130, [(24, 26, "A"), (34, 60, "D")]),
+    "shot-late-down": (130, [(24, 26, "B"), (28, 36, "U"), (38, 70, "D")]),
+    # A shot curves only while Up or Down is held: let go early, let go and pressed again, turned.
+    "shot-curve-let-go": (300, [(20, 87, "U"), *tap(60, "B", 2)]),
+    "shot-curve-again": (300, [(20, 87, "U"), (93, 140, "U"), *tap(60, "B", 2)]),
+    "shot-curve-turned": (300, [(20, 87, "U"), (87, 140, "D"), *tap(60, "B", 2)]),
+    # Lying after a dive: rolling into the depth with Up, then Down; diagonal pushes; B, A and A+B while
+    # still sliding or getting up. A header with A at a ball high above him. The first two are also
+    # recordings in tools/data/ (their poses are in no other).
+    "lie-roll": (400, [*tap(10, "A", 2), (97, 106, "R"), *tap(100, "B", 3), (130, 200, "U"), (200, 260, "D")]),
+    "kick-high": (260, [*tap(31, "AB", 2), *tap(79, "A", 3), *tap(103, "A", 3)]),
+    "lie-roll-left": (400, [*tap(10, "A", 2), (97, 106, "L"), *tap(100, "B", 3), (130, 200, "U"), (200, 260, "D")]),
+    "lie-diagonal": (300, [*tap(10, "A", 2), (97, 106, "R"), *tap(100, "B", 3), (130, 200, "LU"), (200, 250, "RD")]),
+    **{f"lie-{k.lower()}-{n}": (260, [*tap(10, "A", 2), (97, 106, "R"), *tap(100, "B", 3), *tap(n, k, 3)])
+       for k in ("A", "B", "AB", "LB", "U", "R") for n in (139, 142, 145, 151, 163, 166, 169)},
+    **{f"kick-high-{k.lower()}-{n}": (260, [*tap(31, "AB", 2), *tap(31 + 3 * n, k, 3)])
+       for k in ("A", "B") for n in range(12, 40, 3)},
+    # B at a high ball, then A (another kick at once, until the ball is met); and the other way round.
+    **{f"kick-b-a-{n}": (260, [*tap(31, "AB", 2), *tap(100, "B", 3), *tap(100 + 3 * n, "A", 3)]) for n in range(1, 11)},
+    **{f"kick-a-b-{n}": (260, [*tap(31, "AB", 2), *tap(100, "A", 3), *tap(100 + 3 * n, "B", 3)]) for n in range(1, 11)},
+    # Keeping a lifted ball up with A, then a jump and an overhead kick at it as it comes down.
+    "keep-up-overhead": (330, [*tap(31, "AB", 2), *tap(115, "A", 3), *tap(181, "AB", 3), *tap(190, "B", 3)]),
     # B with Right walking after a high pass: Right let go before the next tick (a volley), held on
     # through it (a dive); and under a ball lifted right above him, held on (a dive too).
     "dive-let-go": (130, [(20, 24, "A"), (61, 103, "R"), (99, 101, "B")]),

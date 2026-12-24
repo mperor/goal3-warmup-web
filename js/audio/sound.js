@@ -41,9 +41,15 @@ export function createSound({ music = true } = {}) {
   let muted = readMuted();
   const listeners = new Set();
 
+  // Not running: paused, or on iPhones 'interrupted' (by a call, another app). There it may refuse
+  // until the next gesture, which tries again.
+  function wake() {
+    if (context && context.state !== 'running' && context.state !== 'closed') context.resume().catch(() => {});
+  }
+
   function start() {
     if (context) {
-      if (context.state === 'suspended') context.resume();
+      wake();
       return;
     }
     if (!window.AudioContext || !window.AudioWorkletNode) return;
@@ -68,9 +74,7 @@ export function createSound({ music = true } = {}) {
       if (context) context.suspend();
     },
     // Resumes it after pause(), only if it has started (unlike start, which a gesture calls).
-    resume() {
-      if (context?.state === 'suspended') context.resume();
-    },
+    resume: wake,
     play(name) {
       if (node) node.port.postMessage({ type: 'sfx', name });
     },

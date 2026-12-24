@@ -38,9 +38,10 @@ const AB_WINDOW_TICKS = 2;
 const DIVE_SPEED = 4;
 const DIVE_VZ = 3;
 const SLIDE_DECEL = 0.625;
-// Pushing along on the ground after a dive (13 pushes recorded, all alike).
-const CRAWL_READY_SPEED = 2.75;
-const CRAWL_BRACE_TICKS = 3;
+// Lying after it he slides this long, then gets up; pushing along on the ground meanwhile (the
+// lie-* plans): bracing, the push, and the slide again.
+const SLIDE_TICKS = 7;
+const CRAWL_BRACE_TICKS = 4;
 const CRAWL_PUSH_TICKS = 3;
 const CRAWL_SPEED = 4;
 // Riding the ball: dropping onto a ball lying still lands on it (crouched at MOUNT_Z), then the
@@ -55,11 +56,14 @@ const RIDE_RUN_SPEED = 3.25;
 // A `strike` action emits { type: 'strike', kind, t } on every tick after the first until the ball is hit.
 // An action with `hits` emits its event on every tick of that window until the ball is hit.
 export const ACTIONS = {
-  // A press on its last ticks is kept for when it is over (B there: a volley at the ball coming down).
-  lift: { steps: [[POSE.lift, 6]], events: { 1: 'lift' }, inputFrom: 4, abFrom: 5 },
+  // `breaks`: from this tick on A breaks the action off, before it meets the ball, for the kick A gives
+  // (tools/simulate.py: the lift-a-* and kick-b-a-* plans).
+  lift: { steps: [[POSE.lift, 6]], events: { 1: 'lift' }, breaks: 2 },
   // A at a ball in the air above him: the same motion, meeting the ball as it drops to the foot.
-  keepUp: { steps: [[POSE.lift, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 5 } },
-  keepUpBehind: { steps: [[POSE.volley, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 5 } },
+  keepUp: { steps: [[POSE.lift, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 4 } },
+  keepUpBehind: { steps: [[POSE.volley, 6]], decel: 1, events: {}, hits: { event: 'keepUp', from: 1, to: 4 } },
+  // A at a ball high above him: he heads it straight up, once it has come down to him.
+  header: { steps: [[POSE.windUp, 3], [POSE.header1, 1], [POSE.header2, 3]], decel: 1, events: {}, hits: { event: 'header', from: 3, to: 5 } },
   jumpKick: { steps: [[POSE.air, 3], [POSE.jumpKick, 8]], events: { 3: 'jumpKick' } },
   volley: { steps: [[POSE.air, 2], [POSE.windUp, 7], [POSE.volley, 4]], events: { 8: 'chip' } },
   // B with the facing direction in the air: the same volley, hit as a shot.
@@ -70,7 +74,7 @@ export const ACTIONS = {
   pass: { steps: [[POSE.pass, 5], [POSE.jumpKick, 5]], decel: 1, events: { 4: 'pass' } },
   shot: { steps: [[POSE.overhead1, 5], [POSE.overhead2, 2], [POSE.overheadOwnBall, 5]], decel: 1, events: { 6: 'shot' } },
   groundVolley: { steps: [[POSE.windUp, 4], [POSE.volley, 6]], decel: 1, events: {}, strike: 'volley' },
-  volleyShot: { steps: [[POSE.windUp, 4], [POSE.volley, 6]], decel: 1, events: {}, strike: 'volleyShot' },
+  volleyShot: { steps: [[POSE.windUp, 4], [POSE.volley, 6]], decel: 1, events: {}, strike: 'volleyShot', breaks: 0 },
   groundOverhead: {
     steps: [[POSE.overhead1, 4], [POSE.overhead2, 1], [POSE.overhead, 7]], decel: 1, events: {}, strike: 'overheadShot',
   },
@@ -119,23 +123,25 @@ export function createPlayer(x) {
     // The buttons: edges, double taps, what is held.
     input: {
       prevDir: 0,
+      lostDir: 0, // the direction really held on the last tick (prevDir: the one it went by)
       prevA: false,
       prevB: false,
       prevVertical: false,
       upDown: null, // 'up' or 'down' held this tick
       vertical: false, // Up or Down held
       verticalTap: false, // Up or Down pressed alone, standing in for the facing direction
-      stepped: false, // moved this tick by a direction held at the end of an action
-      queuedDir: 0,
+      // The pad as last read, and whether the next tick goes by it instead of reading it anew.
+      pad: { left: false, right: false, up: false, down: false, a: false, b: false },
+      stale: false,
+      nowStale: false, // whether this tick does, and whether the last one did
+      wasStale: false,
       tapDir: 0, // the last press of a direction, for double taps: which way, which key, when
       tapKey: null,
       tapTick: null,
       abTick: null, // when A or B was last pressed after neither was held
     },
     // A or B alone waiting out the A+B window before it acts.
-    press: { button: null, dir: 0, facing: 0, queued: false, released: false },
-    // The kick the window let go: the direction and Up or Down held with it.
-    kick: { dir: 0, vertical: null },
+    press: { button: null, dir: 0, facing: 0, released: false },
     run: {
       dir: 0,
       ticks: 0,
@@ -150,7 +156,8 @@ export function createPlayer(x) {
     skid: { after: false },
     air: { actionUsed: false },
     land: { ticks: 0 },
-    dive: { landed: false, fromDive: false, crawlTicks: 0, crawlDir: 0, pushTicks: 0 },
+    // slide: ticks lying on the ground; a push (crawl) goes sideways, into the depth or both.
+    dive: { landed: false, slide: 0, crawlTicks: 0, crawlDir: 0, crawlDepth: null, pushTicks: 0, pushed: false },
     // With the ball (set by js/game/practice.js, which moves it).
     hasBall: false,
     ballBelow: null, // x of a ball lying below, to land on
@@ -199,6 +206,15 @@ export function approachZero(v, step) {
   return v > 0 ? Math.max(0, v - step) : Math.min(0, v + step);
 }
 
+// The original reads the pad late as he goes into another state on the ground: on the tick after the
+// one that changes it, what was held on that one still counts (the lie-*, kick-* and lift-* plans).
+// So a short press on that tick is lost, and a direction let go then still moves him.
+function readLate(p) {
+  p.input.stale = true;
+}
+
+const actionTicks = (a) => a.steps.reduce((n, [, ticks]) => n + ticks, 0);
+
 export function startAction(p, name) {
   p.action = { ...ACTIONS[name], name, t: 0, struck: false, turned: false, turnBack: null, hitTick: null };
 }
@@ -214,11 +230,12 @@ function runAction(p, events) {
     events.push({ type: h.event });
   }
   a.t += 1;
-  if (a.t >= a.steps.reduce((n, [, ticks]) => n + ticks, 0)) {
+  if (a.t >= actionTicks(a)) {
     if (a.turnBack) p.facing = a.turnBack;
     // On the ground the player already turns the way a direction is held on the last tick.
     if (p.mode !== 'air' && p.input.prevDir !== 0) p.facing = p.input.prevDir < 0 ? 'left' : 'right';
     p.action = null;
+    if (p.mode !== 'air') readLate(p);
   }
 }
 
@@ -333,9 +350,6 @@ function tap(p, dir, key) {
 }
 
 function groundTick(p, dir, pressed, verticalKey) {
-  p.input.stepped = dir === 0 && p.input.queuedDir !== 0;
-  if (p.input.stepped) dir = p.input.queuedDir;
-  p.input.queuedDir = 0;
   // A run at a wall ends (once the boost is over), before anything else: on that tick the player
   // slows down as from a walk, whatever is held.
   if (p.mode === 'run' && p.run.boost === 0 && atWall(p)) {
@@ -439,9 +453,17 @@ function groundTick(p, dir, pressed, verticalKey) {
 }
 
 // Advances one logic tick; returns what it asks of the ball this tick ({ type: 'lift' }, ...).
-export function tickPlayer(p, input) {
+export function tickPlayer(p, held) {
+  const { left, right, up, down, a, b } = held;
+  const input = p.input.stale ? p.input.pad : { left, right, up, down, a, b };
+  // Nor does that tick count towards the A+B window.
+  if (p.input.stale && p.input.abTick !== null) p.input.abTick += 1;
+  p.input.wasStale = p.input.nowStale;
+  p.input.nowStale = p.input.stale;
+  p.input.stale = false;
+  p.input.pad = input;
   const dir = input.left === input.right ? 0 : input.left ? -1 : 1;
-  const pressed = dir !== 0 && dir !== p.input.prevDir;
+  const pressed = dir !== 0 && dir !== p.input.prevDir && dir !== p.input.lostDir;
   const lastDir = p.input.prevDir;
   const vertical = Boolean(input.up || input.down);
   const verticalKey = vertical && !p.input.prevVertical ? (input.up ? 'up' : 'down') : null;
@@ -449,33 +471,33 @@ export function tickPlayer(p, input) {
   p.input.vertical = vertical;
   p.input.upDown = input.up ? 'up' : input.down ? 'down' : null;
   p.input.verticalTap = false;
-  p.input.stepped = false;
   p.look.trapCaught = false;
   if (p.juggleTicks > 0) p.juggleTicks -= 1;
   const wasSprinting = p.run.sprinting;
   p.run.sprinting = false;
   const aEdge = input.a && !p.input.prevA;
   const bEdge = input.b && !p.input.prevB;
-  if ((aEdge || bEdge) && !p.input.prevA && !p.input.prevB) {
-    p.input.abTick = p.tick;
-    // On the ball only A+B does something, straight away.
-    const from = p.action && (aEdge && bEdge ? p.action.abFrom : p.action.inputFrom);
-    if (p.mode !== 'air' && (!p.action || p.action.t >= (from ?? Infinity)) && !p.onBall) {
-      p.press.button = aEdge && bEdge ? 'ab' : aEdge ? 'a' : 'b';
+  // One let go as the other is pressed: that one counts, afresh (the kick-a-b-1, kick-b-a-1 plans).
+  if ((aEdge || bEdge) && !(p.input.prevA && input.a) && !(p.input.prevB && input.b)) {
+    // Seen a tick late after one that went by the old pad: the window runs from then.
+    p.input.abTick = p.input.wasStale ? p.tick - 1 : p.tick;
+    // On the ball only A+B does something, straight away. During an action a press counts from its
+    // last tick but one; both together count while they are held (see bothHeld).
+    const ready = !p.action || p.action.t >= actionTicks(p.action) - 2
+      || (aEdge && !bEdge && p.action.t >= p.action.breaks && !p.action.struck);
+    if (p.mode !== 'air' && ready && !p.onBall) {
+      p.press.button = aEdge && bEdge ? null : aEdge ? 'a' : 'b';
       p.press.dir = dir;
       p.press.facing = facingSign(p);
-      // Pressed on an action's last ticks: kept until it is over, A+B then jumps straight away.
-      p.press.queued = Boolean(p.action);
     }
-  } else if ((aEdge || bEdge) && p.press.button && p.press.button !== 'ab' && since(p, p.input.abTick) <= AB_WINDOW_TICKS) {
-    // The other button within the window: A+B, e.g. pressed while still landing.
-    p.press.button = 'ab';
   }
   // A or B let go before the A+B window is over: no A+B coming, the kick goes at once.
   p.press.released = (p.press.button === 'a' && !input.a) || (p.press.button === 'b' && !input.b);
   p.input.prevDir = dir;
   p.input.prevA = input.a;
   p.input.prevB = input.b;
+  // A direction pressed on a tick that went by the old pad is no press for a double tap.
+  p.input.lostDir = left === right ? 0 : left ? -1 : 1;
   p.tick += 1;
   if (p.look.skidHold > 0) p.look.skidHold -= 1;
   const events = [];
@@ -486,50 +508,59 @@ export function tickPlayer(p, input) {
     return events;
   }
 
-  if (p.mode === 'dive') {
-    diveTick(p, dir, events);
-    return events;
-  }
+  if (p.mode === 'dive' && !lieTick(p, dir, input, bEdge, events)) return events;
 
   if (p.mode === 'land') {
+    const first = p.look.touchdown || p.land.ticks > LAND_TICKS;
     p.look.touchdown = false;
-    // B while getting up from a dive dives again, a tick after the A+B window.
-    if (p.dive.fromDive && p.press.button === 'b' && since(p, p.input.abTick) > AB_WINDOW_TICKS + 1) {
-      p.press.button = null;
-      dive(p);
-      diveTick(p, 0, events);
-      return events;
+    if (first && dir !== 0) p.facing = dir < 0 ? 'left' : 'right';
+    // Getting up he can already jump, dive (B, whatever is held) or swing at the ball, from the
+    // second tick on.
+    if (!first && !p.onBall && !p.hasBall) {
+      if (bothHeld(p, input)) return jumpUp(p, dir, events);
+      if (kickReady(p) && p.press.button === 'b') {
+        const way = p.press.dir || facingSign(p);
+        diveOff(p, way, 0, events);
+        return events;
+      }
+      if (kickReady(p)) return startKick(p, events);
     }
     // Taps while landing count: a double tap there starts the run once the player is up.
     if (pressed && tap(p, dir, null)) p.run.queued = dir;
     p.vx = approachZero(p.vx, LAND_DECEL);
     moveX(p);
     p.land.ticks -= 1;
+    if (first) readLate(p);
     if (p.land.ticks === 0) {
       p.mode = 'walk';
       if (dir !== 0) p.facing = dir < 0 ? 'left' : 'right';
-      p.dive.fromDive = false;
       p.rising = p.onBall;
+      readLate(p);
     }
-    return kickReady(p) ? startKick(p, events) : events;
+    return events;
   }
 
   if (p.action) {
-    // A direction tapped during a kick still counts towards a double tap; held on its last tick,
-    // the player steps that way on the next one.
+    // A direction tapped during a kick still counts towards a double tap.
     if (pressed) tap(p, dir, null);
+    // Pressed as the ball was being met: too late.
+    const breakable = p.action.breaks !== undefined;
+    if (breakable && p.action.struck && p.action.t < actionTicks(p.action) - 2) p.press.button = null;
+    if (breakable && !p.action.struck && p.action.t < actionTicks(p.action) - 1 && p.press.button === 'a' && kickReady(p)) {
+      // (unless it meets the ball on this very tick: practice.js)
+      const strike = p.action.strike ? [{ type: 'strike', kind: p.action.strike, t: p.action.t }] : [];
+      return [...strike, kick(p)];
+    }
     groundAction(p, events);
-    if (!p.action && dir !== 0) p.input.queuedDir = dir;
     return events;
   }
 
   if (p.rising) {
-    // Standing up on the ball takes the tick, unless a run was queued while landing; a direction
-    // held up to it walks him on (a direction pressed then neither moves him nor counts as a tap).
+    // Standing up on the ball takes the tick, unless a run was queued while landing or a direction
+    // was held up to it.
     p.rising = false;
     p.z = RIDE_Z;
-    if (!p.run.queued && lastDir === 0) return events;
-    if (!p.run.queued && dir === 0) p.input.queuedDir = lastDir;
+    if (!p.run.queued && dir === 0) return events;
   }
   if (p.run.queued && p.mode === 'walk') {
     startRun(p, p.run.queued);
@@ -539,8 +570,7 @@ export function tickPlayer(p, input) {
   // A+B together (pressed within a couple of ticks of each other, as on a pad).
   const ground = p.mode === 'walk' || p.mode === 'run';
   // On the ball the second button counts however long the first has been held.
-  const abPressed = ground && input.a && input.b
-    && (since(p, p.input.abTick) <= AB_WINDOW_TICKS || (p.onBall && (aEdge || bEdge)));
+  const abPressed = ground && (bothHeld(p, input) || (p.onBall && input.a && input.b && (aEdge || bEdge)));
   if (abPressed) p.press.button = null;
   if (abPressed && p.onBall && dir !== 0) {
     // With a direction: kick the ball up from under the feet and drop off it.
@@ -585,6 +615,7 @@ export function tickPlayer(p, input) {
     return [...trapped, ...events];
   }
 
+  if (p.trapping && kickReady(p)) return startKick(p, events);
   if (p.trapping && p.mode === 'walk') {
     // Trapping the ball he brakes to a stop.
     p.vx = approachZero(p.vx, 1);
@@ -611,92 +642,155 @@ export function tickPlayer(p, input) {
   return events;
 }
 
-// B with the facing direction and no ball dives; A+B that had to wait jumps; any other kick
-// is the caller's to pick.
+// A and B held together, the first of them pressed within the window.
+function bothHeld(p, input) {
+  return input.a && input.b && since(p, p.input.abTick) <= AB_WINDOW_TICKS;
+}
+
+// A+B while lying or getting up.
+function jumpUp(p, dir, events) {
+  p.press.button = null;
+  jump(p);
+  airTick(p, dir, false, false, events);
+  return events;
+}
+
+// B with the facing direction and no ball dives; any other kick is the caller's to pick.
 function startKick(p, events) {
-  if (p.press.button === 'ab') {
-    p.press.button = null;
-    jump(p);
-    airTick(p, p.input.prevDir, false, false, events);
-    return events;
-  }
   // The way he faced when pressing B, still held as the kick goes, high ball or not (the original,
   // tools/simulate.py: the dive-high-ball-far plan; let go a tick earlier he kicks instead).
   if (p.press.button === 'b' && !p.hasBall && p.input.prevDir !== 0 && p.input.prevDir === p.press.facing) {
-    p.press.button = null;
-    dive(p);
-    diveTick(p, p.input.prevDir, events);
+    diveOff(p, facingSign(p), p.input.prevDir, events);
     return events;
   }
   return [...events, kick(p)];
 }
 
 // Facing stays as it is: diving the other way goes backwards.
-function dive(p, dir = facingSign(p)) {
+function dive(p, dir) {
   p.mode = 'dive';
   p.vx = DIVE_SPEED * dir;
   p.vz = DIVE_VZ;
   p.dive.landed = false;
-  p.dive.fromDive = true;
+  p.dive.slide = 0;
   p.dive.crawlTicks = 0;
+  p.dive.crawlDir = 0;
+  p.dive.crawlDepth = null;
   p.dive.pushTicks = 0;
 }
 
-// In the air like a jump (with the same steering), then a slide that ends in getting up.
-// While in the air, the landing tick included, the dive can hit the ball ('dive').
-// Lying after it, a direction pressed or held (once the slide has slowed down) pushes the player
-// along on his front, either way: three ticks bracing (POSE.crawl), one more, then a push.
-// B there dives again, the way he was pushing if a direction came with it.
-function diveTick(p, dir, events) {
-  if (p.dive.landed && p.press.button === 'b' && since(p, p.input.abTick) > AB_WINDOW_TICKS + 1) {
-    p.press.button = null;
-    dive(p, p.press.dir || facingSign(p));
+// The dive and its first tick in the air; steer: the direction held on it.
+function diveOff(p, dir, steer, events) {
+  p.press.button = null;
+  dive(p, dir);
+  airDive(p, steer, events);
+}
+
+// In the air like a jump (with the same steering). The dive can hit the ball ('dive') there, the
+// landing tick included.
+function airDive(p, dir, events) {
+  if (dir !== 0) p.vx += dir * AIR_CONTROL;
+  moveX(p);
+  p.z += p.vz;
+  p.vz -= GRAVITY;
+  if (p.z <= 0) {
+    p.z = 0;
+    p.vz = 0;
+    p.dive.landed = true;
   }
-  if (p.dive.landed && dir !== 0 && p.dive.crawlTicks === 0 && p.dive.pushTicks === 0 && Math.abs(p.vx) <= CRAWL_READY_SPEED) {
-    p.dive.crawlTicks = CRAWL_BRACE_TICKS + 1;
-    p.dive.crawlDir = dir;
+  events.push({ type: 'dive' });
+}
+
+// Lying after a dive: a slide, then getting up. From its second tick on a direction held pushes him
+// along, either way, Up or Down rolls him into the depth (which does not show on this screen: he
+// only stops), both together go diagonally; A+B jumps, A and B kick as standing up. Bracing and
+// pushing take no presses but on the last tick. Returns whether he starts getting up this tick.
+function lieTick(p, dir, input, bEdge, events) {
+  const d = p.dive;
+  if (!d.landed) {
+    airDive(p, dir, events);
+    if (!d.landed || bothHeld(p, input)) p.press.button = null;
+    return false;
   }
-  if (!p.dive.landed) {
-    if (dir !== 0) p.vx += dir * AIR_CONTROL;
+  const last = d.pushTicks === 1;
+  if (d.pushTicks > 0) {
+    d.pushTicks -= 1;
+    d.pushed = true;
+    p.vx = CRAWL_SPEED * d.crawlDir * (d.crawlDepth ? VERTICAL_FACTOR : 1);
     moveX(p);
-    p.z += p.vz;
-    p.vz -= GRAVITY;
-    if (p.z <= 0) {
-      p.z = 0;
-      p.vz = 0;
-      p.dive.landed = true;
+  } else if (d.crawlTicks > 0) {
+    // B pressed as he started bracing: a dive the way still held.
+    if (p.press.button === 'b' && !bEdge && dir !== 0) {
+      diveOff(p, dir, dir, events);
+      return false;
     }
-    events.push({ type: 'dive' });
-  } else if (p.dive.pushTicks > 0) {
-    p.dive.pushTicks -= 1;
-    p.vx = CRAWL_SPEED * p.dive.crawlDir;
-    moveX(p);
-  } else if (p.vx !== 0 || p.dive.crawlTicks > 0) {
-    p.vx = approachZero(p.vx, SLIDE_DECEL);
-    moveX(p);
-    if (p.dive.crawlTicks > 0) {
-      p.dive.crawlTicks -= 1;
-      if (p.dive.crawlTicks === 0) p.dive.pushTicks = CRAWL_PUSH_TICKS;
-    }
+    brace(p);
   } else {
-    p.mode = 'land';
-    p.land.ticks = LAND_TICKS;
+    d.slide += 1;
+    if (d.slide > SLIDE_TICKS) {
+      p.mode = 'land';
+      p.land.ticks = LAND_TICKS + 1;
+      return true;
+    }
+    if (d.slide > 1) {
+      if (bothHeld(p, input)) {
+        jumpUp(p, dir, events);
+        return false;
+      }
+      if (kickReady(p) && p.press.button === 'b' && dir !== 0) {
+        diveOff(p, dir, dir, events);
+        return false;
+      }
+      if (dir !== 0 || p.input.vertical) {
+        d.crawlTicks = CRAWL_BRACE_TICKS;
+        d.crawlDir = dir;
+        d.crawlDepth = p.input.upDown;
+        d.pushed = false;
+        brace(p);
+        if (!bEdge) p.press.button = null;
+        return false;
+      }
+      if (kickReady(p)) {
+        events.push(...startKick(p, []));
+        return false;
+      }
+    }
+    slow(p);
+    if (d.slide === 1) readLate(p);
+    return false;
+  }
+  const still = p.press.button === 'a' ? input.a : input.b;
+  if (last && !still && p.input.abTick !== p.tick - 1) p.press.button = null;
+  return false;
+}
+
+function slow(p) {
+  p.vx = approachZero(p.vx, SLIDE_DECEL);
+  moveX(p);
+}
+
+// A tick of bracing for a push: into the depth alone he stops at once.
+function brace(p) {
+  const d = p.dive;
+  if (d.crawlDir === 0) p.vx = 0;
+  slow(p);
+  d.crawlTicks -= 1;
+  if (d.crawlTicks === 0) {
+    d.pushTicks = CRAWL_PUSH_TICKS;
+    d.slide = 0;
   }
 }
 
 // Kicking out of a run with the ball is not in the recordings; it goes like the others.
-const kickReady = (p) => p.press.button && (p.mode === 'walk' || p.mode === 'run')
-  && (since(p, p.input.abTick) > AB_WINDOW_TICKS || p.press.released || (p.press.button === 'ab' && p.press.queued));
+const kickReady = (p) => p.press.button && p.mode !== 'skid'
+  && (since(p, p.input.abTick) > AB_WINDOW_TICKS || p.press.released);
 
 // The A+B window has passed with one button: the caller picks the action ({ type: 'groundKick', button }).
-// The kick faces the direction held with the button, even if a skid came in between; that
-// direction, and Up or Down held as the kick goes (the original, tools/simulate.py: the
-// pass-up-let-go plan), stay in kick.dir and kick.vertical for the caller.
+// The kick faces the direction held with the button, even if a skid came in between; where the ball
+// goes is read as it leaves the foot (practice.js, 'pass' and 'shot').
 function kick(p) {
   const event = { type: 'groundKick', button: p.press.button === 'a' ? 'a' : 'b' };
   if (p.press.dir !== 0) p.facing = p.press.dir < 0 ? 'left' : 'right';
-  p.kick.dir = p.press.dir;
-  p.kick.vertical = p.input.upDown;
   p.mode = 'walk';
   p.press.button = null;
   return event;
@@ -774,10 +868,12 @@ export function setTrapping(p, on) {
 // had (keeping a push off a wall).
 export function startTrap(p, { low, facing, x, vx }) {
   p.look.trapLow = low;
+  p.mode = 'walk';
   p.facing = facing;
   const push = p.x - x - p.vx;
   p.vx = approachZero(vx, TRAP_BRAKE);
   p.x = x + p.vx + push;
+  readLate(p);
 }
 
 export function faceBall(p, facing) {
