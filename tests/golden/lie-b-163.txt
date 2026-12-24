@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0

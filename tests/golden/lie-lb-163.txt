@@ -1,0 +1,87 @@
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   9 A   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 walk/pass r pose 21r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 walk/pass r pose 21r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 walk/pass r pose 21r ball | B 133 0 v 0 0 f0
+  21 -   P 121 0 walk/pass r pose 21r ball | B 133 0 v 0 0 f0
+  24 -   P 121 0 walk/pass r pose 8r | B 136 8 v 3 7.500 f0 | kick
+  27 -   P 121 0 walk/pass r pose 8r | B 139 15.500 v 3 7 f4
+  30 -   P 121 0 walk/pass r pose 8r | B 142 22.500 v 3 6.500 f4
+  33 -   P 121 0 walk/pass r pose 8r | B 145 29 v 3 6 f1
+  36 -   P 121 0 walk/pass r pose 8r | B 148 35 v 3 5.500 f1
+  39 -   P 121 0 walk r pose 0r | B 151 40.500 v 3 5 f5
+  42 -   P 121 0 walk r pose 0r | B 154 45.500 v 3 4.500 f5
+  45 -   P 121 0 walk r pose 0r | B 157 50 v 3 4 f3
+  48 -   P 121 0 walk r pose 0r | B 160 54 v 3 3.500 f3
+  51 -   P 121 0 walk r pose 0r | B 163 57.500 v 3 3 f4
+  54 -   P 121 0 walk r pose 0r | B 166 60.500 v 3 2.500 f4
+  57 -   P 121 0 walk r pose 0r | B 169 63 v 3 2 f1
+  60 -   P 121 0 walk r pose 0r | B 172 65 v 3 1.500 f1
+  63 -   P 121 0 walk r pose 0r | B 175 66.500 v 3 1 f5
+  66 -   P 121 0 walk r pose 0r | B 178 67.500 v 3 0.500 f5
+  69 -   P 121 0 walk r pose 0r | B 181 68 v 3 0 f3
+  72 -   P 121 0 walk r pose 0r | B 184 68 v 3 -0.500 f3
+  75 -   P 121 0 walk r pose 0r | B 187 67.500 v 3 -1 f4
+  78 -   P 121 0 walk r pose 0r | B 190 66.500 v 3 -1.500 f4
+  81 -   P 121 0 walk r pose 0r | B 193 65 v 3 -2 f1
+  84 -   P 121 0 walk r pose 0r | B 196 63 v 3 -2.500 f1
+  87 -   P 121 0 walk r pose 0r | B 199 60.500 v 3 -3 f5
+  90 -   P 121 0 walk r pose 0r | B 202 57.500 v 3 -3.500 f5
+  93 -   P 121 0 walk r pose 0r | B 205 54 v 3 -4 f3
+  96 R   P 123.313 0 walk r pose 1r | B 208 50 v 3 -4.500 f3
+  99 RB  P 125.625 0 walk r pose 1r | B 211 45.500 v 3 -5 f4
+ 102 R   P 129.672 3 dive r pose 22r | B 214 40.500 v 3 -5.500 f4
+ 105 -   P 133.719 5.500 dive r pose 22r | B 217 35 v 3 -6 f1
+ 108 -   P 137.766 7.500 dive r pose 22r | B 220 29 v 3 -6.500 f1
+ 111 -   P 141.813 9 dive r pose 22r | B 223 22.500 v 3 -7 f5
+ 114 -   P 145.859 10 dive r pose 22r | B 226 15.500 v 3 -7.500 f5
+ 117 -   P 149.906 10.500 dive r pose 22r | B 229 8 v 3 -8 f3
+ 120 -   P 153.953 10.500 dive r pose 23l | B 232 0 v 3 -8.500 f3
+ 123 -   P 158 10 dive r pose 23l | B 235 0.500 v 3 -9 f4
+ 126 -   P 162.047 9 dive r pose 23l | B 237.719 3.996 v 2.719 2.996 f4 | bounce
+ 129 -   P 166.094 7.500 dive r pose 23l | B 240.438 6.992 v 2.719 2.496 f1
+ 132 -   P 170.141 5.500 dive r pose 23l | B 243.156 9.488 v 2.719 1.996 f1
+ 135 -   P 174.188 3 dive r pose 23l | B 245.875 11.484 v 2.719 1.496 f5
+ 138 -   P 178.234 0 dive r pose 23l | B 248.594 12.980 v 2.719 0.996 f5 | land
+ 141 -   P 181.656 0 dive r pose 23l | B 251.313 13.977 v 2.719 0.496 f3
+ 144 -   P 184.453 0 dive r pose 23l | B 254.031 14.473 v 2.719 -0.004 f3
+ 147 -   P 186.625 0 dive r pose 23l | B 256.750 14.469 v 2.719 -0.504 f4
+ 150 -   P 188.172 0 dive r pose 23l | B 254.750 16.965 v -2 1.996 f4
+ 153 -   P 189.094 0 dive r pose 23l | B 252.750 18.961 v -2 1.496 f4
+ 156 -   P 189.391 0 dive r pose 23l | B 250.750 20.457 v -2 0.996 f2
+ 159 -   P 189.391 0 dive r pose 23l | B 248.750 21.453 v -2 0.496 f2
+ 162 LB  P 189.391 0 land l pose 9l | B 246.750 21.949 v -2 -0.004 f2
+ 165 -   P 189.391 0 land l pose 9l | B 244.750 21.945 v -2 -0.504 f1
+ 168 -   P 185.344 3 dive l pose 22l | B 242.750 21.441 v -2 -1.004 f1
+ 171 -   P 181.297 5.500 dive l pose 22l | B 240.750 20.438 v -2 -1.504 f1
+ 174 -   P 177.250 7.500 dive l pose 22l | B 238.750 18.934 v -2 -2.004 f0
+ 177 -   P 173.203 9 dive l pose 22l | B 236.750 16.930 v -2 -2.504 f0
+ 180 -   P 169.156 10 dive l pose 22l | B 234.750 14.426 v -2 -3.004 f0
+ 183 -   P 165.109 10.500 dive l pose 22l | B 232.750 11.422 v -2 -3.504 f3
+ 186 -   P 161.063 10.500 dive l pose 23r | B 230.750 7.918 v -2 -4.004 f3
+ 189 -   P 157.016 10 dive l pose 23r | B 228.750 3.914 v -2 -4.504 f3
+ 192 -   P 152.969 9 dive l pose 23r | B 226.750 0.410 v -2 -5.004 f2
+ 195 -   P 148.922 7.500 dive l pose 23r | B 224.938 1.910 v -1.813 1 f2 | bounce
+ 198 -   P 144.875 5.500 dive l pose 23r | B 223.125 2.910 v -1.813 0.500 f2
+ 201 -   P 140.828 3 dive l pose 23r | B 221.313 3.410 v -1.813 0 f1
+ 204 -   P 136.781 0 dive l pose 23r | B 219.500 3.410 v -1.813 -0.500 f1 | land
+ 207 -   P 133.359 0 dive l pose 23r | B 217.688 2.910 v -1.813 -1 f1
+ 210 -   P 130.563 0 dive l pose 23r | B 215.875 1.910 v -1.813 -1.500 f0
+ 213 -   P 128.391 0 dive l pose 23r | B 214.063 0.410 v -1.813 -2 f0
+ 216 -   P 126.844 0 dive l pose 23r | B 212.250 0.410 v -1.813 -2.500 f0
+ 219 -   P 125.922 0 dive l pose 23r | B 210.609 0.656 v -1.641 -0.254 f3 | bounce
+ 222 -   P 125.625 0 dive l pose 23r | B 208.969 0.402 v -1.641 -0.754 f3
+ 225 -   P 125.625 0 dive l pose 23r | B 207.328 0.648 v -1.641 -1.254 f3
+ 228 -   P 125.625 0 land l pose 9l | B 207.328 0.648 v -1.480 0 f3 | bounce
+ 231 -   P 125.625 0 land l pose 9l | B 205.988 0.648 v -1.340 0 f2
+ 234 -   P 125.625 0 land l pose 9l | B 204.777 0.648 v -1.211 0 f2
+ 237 -   P 125.625 0 land l pose 9l | B 203.684 0.648 v -1.094 0 f2
+ 240 -   P 125.625 0 land l pose 9l | B 202.695 0.648 v -0.988 0 f2
+ 243 -   P 125.625 0 walk l pose 0l | B 201.832 0.648 v -0.863 0 f2
+ 246 -   P 125.625 0 walk l pose 0l | B 201.094 0.648 v -0.738 0 f2
+ 249 -   P 125.625 0 walk l pose 0l | B 200.480 0.648 v -0.613 0 f1
+ 252 -   P 125.625 0 walk l pose 0l | B 199.992 0.648 v -0.488 0 f1
+ 255 -   P 125.625 0 walk l pose 0l | B 199.629 0.648 v -0.363 0 f1
+ 258 -   P 125.625 0 walk l pose 0l | B 199.391 0.648 v -0.238 0 f1

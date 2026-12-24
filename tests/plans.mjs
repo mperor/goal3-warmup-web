@@ -21,6 +21,8 @@ export const PLANS = {
   'lie-roll': [400, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), [130, 200, 'U'], [200, 260, 'D']]],
   'lie-diagonal': [300, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), [130, 200, 'LU'], [200, 250, 'RD']]],
   'lie-b-163': [260, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), ...tap(163, 'B')]],
+  // B and the other direction on one tick as he gets up: he turns to it.
+  'lie-lb-163': [260, [...tap(9, 'A'), [96, 105, 'R'], ...tap(99, 'B'), ...tap(162, 'LB')]],
   // A at a ball high above him, meeting it; A breaking off the volley B started.
   'kick-high-a-24': [260, [...tap(31, 'AB'), ...tap(103, 'A')]],
   'kick-b-a-3': [260, [...tap(31, 'AB'), ...tap(100, 'B'), ...tap(109, 'A')]],
@@ -41,6 +43,8 @@ export const PLANS = {
   // A dive, pushing along on his front, a dive again; the direction held on as each B goes (as the original).
   'dive-crawl-dive': [320, [...tap(10, 'A'), [60, 70, 'L'], [100, 108, 'L'], ...tap(100, 'B'), [144, 154, 'R'], [200, 208, 'R'], ...tap(200, 'B')]],
   'mount-ride-flick': [700, [...tap(10, 'A'), [300, 390, 'R'], ...tap(330, 'AB'), ...doubleTap(420, 'R'), [432, 500, 'R'], ...tap(519, 'RAB', 6)]],
+  // A+B with a direction on the tick he comes to the ball: taken, flicked.
+  'mount-walk-84': [500, [...tap(10, 'A'), [300, 444, 'R'], ...tap(384, 'AB')]],
   'keep-up-behind': [260, [...tap(31, 'AB'), [45, 69, 'R'], ...tap(138, 'A')]],
   'flick': [200, [[20, 60, 'R'], ...tap(40, 'RAB')]],
   // A ball off the wall trapped at the thigh, then A+B with the way he faces: taken, flicked.

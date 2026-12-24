@@ -27,7 +27,8 @@ tickPractice(s, input)
 │  ├─ body            knocked on as he pushes along the ground
 │  ├─ byItself        js/game/ball.js: flying, bouncing, rolling
 │  └─ takeOrTrap      caught, taken, trapped
-└─ s.events, s.sounds what happened, what did it, where the ball was; the sounds follow from it
+└─ s.events, s.sounds what happened, what did it, where the ball was; the sounds follow from it, some
+                      from what the next tick brings (it is played ahead on a copy of the state)
 
 framePlayer(player)   js/game/animation.js, every frame: the pose, from the state alone
 ```

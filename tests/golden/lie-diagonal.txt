@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -75,7 +75,7 @@
  222 RD  P 147.844 0 dive r pose 24r | B 210.609 0.656 v -1.641 -0.254 f3 | bounce
  225 RD  P 147.516 0 dive r pose 24r | B 208.969 0.402 v -1.641 -0.754 f3
  228 RD  P 147.516 0 dive r pose 23l | B 207.328 0.648 v -1.641 -1.254 f3
- 231 RD  P 150.344 0 dive r pose 23l | B 207.328 0.648 v -1.480 0 f3
+ 231 RD  P 150.344 0 dive r pose 23l | B 207.328 0.648 v -1.480 0 f3 | bounce
  234 RD  P 153.172 0 dive r pose 23l | B 205.988 0.648 v -1.340 0 f2
  237 RD  P 156 0 dive r pose 23l | B 204.777 0.648 v -1.211 0 f2
  240 RD  P 158.203 0 dive r pose 23l | B 203.684 0.648 v -1.094 0 f2

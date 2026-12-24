@@ -43,7 +43,7 @@ function rub(b) {
 const wallLift = (vz) => WALL_SPEED + ((Math.round(vz * 256) & 0xff) / 256);
 
 // steer: Up (-1) or Down (1) held, for a shot in flight.
-// Returns whether the ball bounced off the ground (and goes up again) on this tick.
+// Returns whether the ball met the ground on this tick: 'bounce' (it goes up again), 'settle' or null.
 // Landing (dropping below the ground) the original zeroes only the whole-pixel byte of the height,
 // so the ball lies a fraction of a pixel up; it bounces on the next tick. Coming down exactly to 0
 // is not landing yet.
@@ -93,7 +93,7 @@ export function tickBall(b, steer = 0) {
   else if (airborne) b.vz -= GRAVITY;
 
   rollBall(b, b.vx);
-  return bounced;
+  return bounced ? 'bounce' : settled ? 'settle' : null;
 }
 
 export function rollBall(b, dx) {
