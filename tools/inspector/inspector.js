@@ -147,7 +147,12 @@ function reachNow(s) {
   if (a?.name === 'volleyShotAir') return [['volleyShotAir', {}]];
   if (a?.name === 'volley') return [['hit', {}]];
   if (a?.name === 'keepUp' || a?.name === 'keepUpBehind') return [['keepUp', {}]];
-  if (p.mode === 'dive') return [['dive', { backward: Math.sign(p.vx) === -(p.facing === 'left' ? -1 : 1) }]];
+  if (a?.name === 'header') return [['header', {}]];
+  if (p.mode === 'dive' && p.dive.landed) {
+    const { crawlDir, crawlDepth, crawlTicks, pushed, slide } = p.dive;
+    return crawlDir || crawlDepth ? [['body', { rising: b.vz > 0, pushing: pushed && slide === 0 && crawlTicks === 0 }]] : [];
+  }
+  if (p.mode === 'dive') return [['dive', { backward: Math.sign(p.vx) === -(p.facing === 'left' ? -1 : 1), rising: p.vz >= 0 }]];
   if (p.mode === 'air' && !a) {
     return [['catch', {}], ['head', {}], ['take', { air: true }], ...(p.ballBelow !== null ? [['mount', {}]] : [])];
   }

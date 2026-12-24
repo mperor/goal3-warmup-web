@@ -12,16 +12,17 @@ import { BOX, drawPose, escape, FRAME_MS, POSE_NAMES } from './shared.js';
 const GROUPS = [
   ['On the ground, with the ball', {
     pass: 'A. With Up or Down it goes into the depth (Up alone aims at a point far off). Without the ball and nothing to volley, A swings the same kick at the air.',
-    shot: 'B, towards the goal whichever way he faced. With Up or Down it curves into the depth.',
+    shot: 'B, towards the goal whichever way he faced. Up and Down steer it into the depth while it flies.',
     lift: 'A+B standing still: straight up, to keep up with A or trap.',
     flick: 'A+B with the way he faces held, walking or running: a skid, then over his head. Also off a ball he rides.',
     feint: 'Running: Up or Down tapped twice. Into the depth and back out with a dash.',
   }],
   ['On the ground, without the ball', {
+    header: 'A at a ball high above him, going straight up or down: headed up again.',
     keepUp: 'A at a ball in the air above him: met as it drops to the foot, knocked up again.',
     keepUpBehind: 'The same with the ball behind him, off the heel.',
     groundVolley: 'A at a high ball coming in from the side: a chip, or met high a lob.',
-    volleyShot: 'B at a ball still high (30 px and up).',
+    volleyShot: 'B at a ball still high (falling 28.5 px and up, rising 38.5).',
     groundOverhead: 'B at a lower ball, or none: an overhead kick from the ground.',
   }],
   ['In a jump, with the ball', {
@@ -40,8 +41,7 @@ const GROUPS = [
 
 const PROPERTIES = {
   decel: (v) => `slows down ${v} px/tick each tick`,
-  inputFrom: (v) => `A or B pressed from tick ${v} on is kept for when it is over`,
-  abFrom: (v) => `A+B from tick ${v} on jumps right after`,
+  breaks: (v) => `A from tick ${v} on breaks it off for another kick, until it meets the ball`,
   steerFrom: (v) => `steers in the air from tick ${v} on`,
   speeds: (v) => `speed per tick ${v.join(', ')}, then the run's`,
   strike: (v) => `meets the ball from tick 1 until it hits (${v} reach)`,
@@ -245,7 +245,7 @@ export function initCatalog({ list, detail, showInTimeline }) {
     // One loop per preview: a newer one (another action chosen) stops this.
     const loop = (now) => {
       if (preview !== mine || !mine.playing || detail.closest('[hidden]')) return;
-      preview.carry += ((now - preview.last) / FRAME_MS) * Number(control('speed').value);
+      preview.carry += (Math.max(0, now - preview.last) / FRAME_MS) * Number(control('speed').value);
       preview.last = now;
       const steps = Math.floor(preview.carry / frames);
       if (steps) {
@@ -295,6 +295,8 @@ const MODE_POSES = {
   dive: 'a dive on its way up',
   slide: 'a dive coming down and sliding',
   crawl: 'bracing to push along after a dive',
+  rollUp: 'rolling into the depth after a dive',
+  rollDown: 'rolling into the depth after a dive',
   lift: 'trapping or juggling it low (foot)',
   windUp: 'trapping or juggling it high (thigh)',
 };
