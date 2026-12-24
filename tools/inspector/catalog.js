@@ -14,7 +14,7 @@ const GROUPS = [
     pass: 'A. With Up or Down it goes into the depth (Up alone aims at a point far off). Without the ball and nothing to volley, A swings the same kick at the air.',
     shot: 'B, towards the goal whichever way he faced. Up and Down steer it into the depth while it flies.',
     lift: 'A+B standing still: straight up, to keep up with A or trap.',
-    flick: 'A+B with the way he faces held, walking or running: a skid, then over his head. Also off a ball he rides.',
+    flick: 'A+B with a direction held, walking or running: a skid, then over his head. Also off a ball he rides.',
     feint: 'Running: Up or Down tapped twice. Into the depth and back out with a dash.',
   }],
   ['On the ground, without the ball', {
@@ -26,14 +26,14 @@ const GROUPS = [
     groundOverhead: 'B at a lower ball, or none: an overhead kick from the ground.',
   }],
   ['In a jump, with the ball', {
-    jumpKick: 'A: kicked off forward.',
-    volleyOwnBall: 'B towards the goal: tossed up high, volleyed.',
+    jumpKick: 'A: kicked off forward. With Up or Down it goes into the depth, as a pass does.',
+    volleyOwnBall: 'B towards the goal, or with Up or Down held: tossed up high, volleyed.',
     overheadOwnBall: 'B with no direction: floated up, an overhead kick.',
     bicycleOwnBall: 'B away from the goal: tossed up the way he turned, a bicycle kick.',
   }],
   ['In a jump, without the ball', {
     volley: 'A: a volley, chipping a ball in reach.',
-    volleyShotAir: 'B towards the goal: a volley shot, keeping his drift.',
+    volleyShotAir: 'B towards the goal, or with Up or Down held: a volley shot, keeping his drift.',
     overhead: 'B with no direction: an overhead kick, meeting the ball while the leg is up.',
     bicycle: 'B away from the goal: a bicycle kick at a ball to either side.',
   }],
@@ -42,6 +42,7 @@ const GROUPS = [
 const PROPERTIES = {
   decel: (v) => `slows down ${v} px/tick each tick`,
   breaks: (v) => `A from tick ${v} on breaks it off for another kick, until it meets the ball`,
+  dives: () => 'B with a direction breaks it off for a dive, without the ball or once it has gone',
   steerFrom: (v) => `steers in the air from tick ${v} on`,
   speeds: (v) => `speed per tick ${v.join(', ')}, then the run's`,
   strike: (v) => `meets the ball from tick 1 until it hits (${v} reach)`,

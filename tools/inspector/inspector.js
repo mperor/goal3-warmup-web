@@ -148,13 +148,14 @@ function reachNow(s) {
   if (a?.name === 'volley') return [['hit', {}]];
   if (a?.name === 'keepUp' || a?.name === 'keepUpBehind') return [['keepUp', {}]];
   if (a?.name === 'header') return [['header', {}]];
+  if (a?.name === 'pass' && !p.hasBall) return [['swing', {}]];
   if (p.mode === 'dive' && p.dive.landed) {
     const { crawlDir, crawlDepth, crawlTicks, pushed, slide } = p.dive;
     return crawlDir || crawlDepth ? [['body', { rising: b.vz > 0, pushing: pushed && slide === 0 && crawlTicks === 0 }]] : [];
   }
   if (p.mode === 'dive') return [['dive', { backward: Math.sign(p.vx) === -(p.facing === 'left' ? -1 : 1), rising: p.vz >= 0 }]];
   if (p.mode === 'air' && !a) {
-    return [['catch', {}], ['head', {}], ['take', { air: true }], ...(p.ballBelow !== null ? [['mount', {}]] : [])];
+    return [['carry', {}], ['take', { air: true }], ...(p.ballBelow !== null ? [['mount', {}]] : [])];
   }
   if (p.hasBall || p.onBall || a) return [];
   return [['take', { air: false }], ['trap', { trapping: p.trapping }], ...(p.mode === 'run' ? [['juggle', {}]] : [])];
