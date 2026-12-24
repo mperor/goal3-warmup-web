@@ -21,12 +21,15 @@ const MODE_COLORS = { walk: '#3f8f5a', run: '#7cc35a', skid: '#c8873f', air: '#4
 const SOUND_COLORS = { kick: '#ffd34d', shot: '#ff5a5a', bounce: '#9aa0aa', jump: '#8fd3ff', land: '#2fb3b3', pickup: '#6fdc6f' };
 const MARK_COLOR = '#ff4d6d';
 const SOUND_NOTES = {
-  kick: 'a pass, a chip, keeping the ball up, a volley from the ground, juggling it on the run',
+  kick: 'a pass, a chip, a volley from the ground',
   shot: 'a shot: B on the ground, a dive, the kicks in the air at the goal',
   bounce: 'the ball off the ground',
   jump: 'leaving the ground (A+B)',
   land: 'back on the ground, a dive too',
-  pickup: 'taking the ball: at the feet, trapped, caught in the air',
+  touch: 'the ball meets him: foot, thigh, head or body, keeping it up too',
+  trick: 'starting a flick, stopping in a feint',
+  mount: 'dropping onto the ball',
+  dribble: 'the taps on the run with the ball, every 8 ticks',
 };
 
 const sound = createSound({ music: false });
