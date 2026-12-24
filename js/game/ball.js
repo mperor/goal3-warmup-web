@@ -19,8 +19,10 @@ const ROTATE_EVERY_PX = 5;
 const SPIN = { left: [0, 3, 2, 1], right: [3, 4, 1, 5] };
 const SPIN_ENTRY = { left: 2, right: 4 };
 
+// shot: a shot still in its flight (it can be steered); wild: a shot that has not bounced off the
+// ground yet, also off a wall (it cannot be trapped).
 export function createBall(x) {
-  return { x, z: 0, vx: 0, vy: 0, vz: 0, hang: 0, shot: false, grounded: true, frame: 0, spin: 0 };
+  return { x, z: 0, vx: 0, vy: 0, vz: 0, hang: 0, shot: false, wild: false, grounded: true, frame: 0, spin: 0 };
 }
 
 // On the original's 8.8 speeds: from 1 px/tick up, 3/32 of the speed off (shifted, so a negative
@@ -49,12 +51,16 @@ export function tickBall(b, steer = 0) {
   let bounced = false;
   let settled = false;
   if (b.z >= 1) b.grounded = false;
-  if (b.grounded && b.vz < 0) {
+  // Past a wall it turns there, before any bounce.
+  const atWall = (b.x >= RIGHT_WALL && b.vx > 0) || (b.x < LEFT_WALL && b.vx < 0);
+  if (b.grounded && b.vz < 0 && !atWall) {
     // Too slow to bounce again: it settles, and does not move on that tick.
+    // Half the speed back up, less the loss; the half is rounded up.
     settled = -b.vz <= SETTLE_SPEED;
-    b.vz = settled ? 0 : -b.vz / 2 - BOUNCE_LOSS;
+    b.vz = settled ? 0 : Math.ceil(Math.round(-b.vz * 256) / 2) / 256 - BOUNCE_LOSS;
     rub(b);
     bounced = !settled;
+    b.wild = false;
   } else if (b.grounded && b.vz === 0) {
     rub(b);
   }
@@ -62,7 +68,7 @@ export function tickBall(b, steer = 0) {
   // Off a wall the ball goes up at 2 px/tick plus the fraction it had: the original sets only the
   // whole-pixel byte of its 8.8 speed (-1.5 gives 2.5, 5 gives 2). It does so again on every tick
   // it is still past the right wall on the way back.
-  if ((b.x >= RIGHT_WALL && b.vx > 0) || (b.x < LEFT_WALL && b.vx < 0)) {
+  if (atWall) {
     b.vx = b.vx > 0 ? -WALL_SPEED : WALL_SPEED;
     b.vz = wallLift(b.vz);
     b.shot = false;
@@ -81,7 +87,7 @@ export function tickBall(b, steer = 0) {
     b.grounded = true;
   } else {
     b.z = z / 256;
-    b.grounded = b.grounded && z < 256 && b.vz <= 0;
+    b.grounded = !bounced && b.grounded && z < 256 && b.vz <= 0;
   }
   if (b.hang > 0) b.hang -= 1;
   else if (airborne) b.vz -= GRAVITY;

@@ -64,37 +64,37 @@
  189 -   P 218.125 0 run r pose 3r | B 217.813 31.500 v 3.688 -1 f1
  192 -   P 221.625 0 run r pose 3r | B 221.500 30.500 v 3.688 -1.500 f5
  195 -   P 225.125 0 run r pose 0r | B 225.188 29 v 3.688 -2 f5
- 198 -   P 226.875 0 walk r pose 0r | B 228.875 27 v 3.688 -2.500 f3
- 201 -   P 226.625 0 walk r pose 10r trap | B 231.125 27.500 v 2.250 0 f3
- 204 -   P 225.375 0 walk r pose 10r trap | B 232.375 27.500 v 1.250 -0.500 f4
- 207 -   P 224.375 0 walk r pose 10r trap | B 232.375 27 v 0 -1 f4
- 210 -   P 224.375 0 walk r pose 10r trap | B 232.875 26 v 0.500 -1.500 f4
- 213 -   P 224.375 0 walk r pose 10r trap | B 233.375 24.500 v 0.500 -2 f4
- 216 -   P 224.375 0 walk r pose 10r trap | B 233.375 22.500 v 0 -2.500 f4
- 219 -   P 224.375 0 walk r pose 10r trap | B 233.875 20 v 0.500 -3 f4
- 222 -   P 224.375 0 walk r pose 10r trap | B 233.875 17 v 0 -3.500 f4
- 225 -   P 224.375 0 walk r pose 10r trap | B 233.875 13.500 v 0 -4 f4
- 228 -   P 224.375 0 walk r pose 10r trap | B 233.875 9.500 v 0 -4.500 f4
- 231 -   P 224.375 0 walk r pose 10r trap | B 233.875 5 v 0 -5 f4
- 234 -   P 224.375 0 walk r pose 10r trap | B 233.875 0 v 0 -5.500 f4
- 237 -   P 224.375 0 walk r pose 10r trap | B 233.875 0.500 v 0 -6 f4
- 240 -   P 224.375 0 walk r pose 10r ball | B 236.875 0.500 v 0 0 f4 | bounce,pickup
- 243 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 246 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 249 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 252 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 255 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 258 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 261 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 264 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 267 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 270 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 273 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 276 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 279 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 282 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 285 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 288 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 291 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 294 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
- 297 -   P 224.375 0 walk r pose 0r ball | B 236.875 0.500 v 0 0 f4
+ 198 -   P 226.875 0 walk r pose 0r | B 228.125 27 v 2.938 -2.500 f3
+ 201 -   P 226.875 0 walk r pose 0r | B 230.313 24.500 v 2.188 -3 f3
+ 204 -   P 226.125 0 walk r pose 0r | B 231.750 21.500 v 1.438 -3.500 f4
+ 207 -   P 224.625 0 walk r pose 0r | B 232.438 18 v 0.688 -4 f4
+ 210 -   P 224.625 0 walk r pose 0r | B 232.438 14 v 0 -4.500 f4
+ 213 -   P 224.625 0 walk r pose 0r | B 232.438 9.500 v 0 -5 f4
+ 216 -   P 224.625 0 walk r pose 0r | B 232.438 4.500 v 0 -5.500 f4
+ 219 -   P 224.625 0 walk r pose 0r | B 232.438 0 v 0 -6 f4
+ 222 -   P 224.625 0 walk r pose 19r trap | B 232.938 0.500 v 0.500 0 f4 | bounce
+ 225 -   P 224.625 0 walk r pose 19r trap | B 233.438 0.500 v 0.500 -0.500 f4
+ 228 -   P 224.625 0 walk r pose 19r trap | B 233.938 0 v 0.500 -1 f4
+ 231 -   P 224.625 0 walk r pose 19r trap | B 234.438 0 v 0.500 -1.500 f4
+ 234 -   P 224.625 0 walk r pose 19r ball | B 236.438 0 v 0 0 f4 | pickup
+ 237 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 240 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 243 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 246 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 249 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 252 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 255 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 258 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 261 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 264 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 267 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 270 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 273 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 276 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 279 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 282 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 285 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 288 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 291 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 294 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
+ 297 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4

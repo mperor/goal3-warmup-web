@@ -34,7 +34,7 @@
   99 R   P 215.688 0 run r pose 5r ball | B 227 0 v 5 0 f1
  102 R   P 220.688 0 run r pose 4r ball | B 232 0 v 5 0 f5
  105 R   P 225.688 0 run r pose 5r ball | B 237 0 v 5 0 f3
- 108 R   P 229.688 0 run r pose 5r ball | B 241 0 v 5 0 f4
+ 108 R   P 229.688 0 run r pose 5r ball | B 243 0 v 5 0 f4
  111 R   P 228.938 0 walk r pose 1r ball | B 240 0 v 4.250 0 f4
  114 R   P 227.250 0 walk r pose 1r ball | B 239 0 v 2.313 0 f1
  117 R   P 226.563 0 walk r pose 0r ball | B 238 0 v 2.313 0 f1

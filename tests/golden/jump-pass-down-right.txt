@@ -1,0 +1,87 @@
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+  21 RD  P 122.633 0 walk r pose 1r ball | B 134 0 v 1.633 0 f0
+  24 RD  P 124.266 0 walk r pose 1r ball | B 136 0 v 1.633 0 f0
+  27 RD  P 125.898 0 walk r pose 0r ball | B 137 0 v 1.633 0 f0
+  30 RDAB P 127.563 4 air r pose 7r ball | B 139 4 v 1.664 0 f4 | jump
+  33 RDAB P 129.258 7.500 air r pose 7r ball | B 141 7 v 1.695 0 f4
+  36 RD  P 130.984 10.500 air r pose 7r ball | B 142 10 v 1.727 0 f4
+  39 RD  P 132.742 13 air r pose 7r ball | B 144 13 v 1.758 0 f1
+  42 RDA P 133.652 17 air/jumpKick r pose 7r ball | B 145 17 v 0.910 0 f1
+  45 RDA P 134.594 20.500 air/jumpKick r pose 7r ball | B 146 20 v 0.941 0 f1
+  48 RD  P 135.566 23.500 air/jumpKick r pose 8r ball | B 147 23 v 0.973 0 f1
+  51 RD  P 136.570 26 air/jumpKick r pose 8r | B 149.797 27.750 v 2.797 4.250 f5 | kick
+  54 RD  P 137.605 28 air/jumpKick r pose 8r | B 152.594 32 v 2.797 3.750 f5
+  57 RD  P 138.672 29.500 air/jumpKick r pose 8r | B 155.391 35.750 v 2.797 3.250 f3
+  60 -   P 139.738 30.500 air/jumpKick r pose 8r | B 158.188 39 v 2.797 2.750 f3
+  63 -   P 140.805 31 air/jumpKick r pose 8r | B 160.984 41.750 v 2.797 2.250 f4
+  66 -   P 141.871 31 air/jumpKick r pose 8r | B 163.781 44 v 2.797 1.750 f4
+  69 -   P 142.938 30.500 air/jumpKick r pose 8r | B 166.578 45.750 v 2.797 1.250 f1
+  72 -   P 144.004 29.500 air r pose 7r | B 169.375 47 v 2.797 0.750 f1
+  75 -   P 145.070 28 air r pose 7r | B 172.172 47.750 v 2.797 0.250 f5
+  78 -   P 146.137 26 air r pose 7r | B 174.969 48 v 2.797 -0.250 f5
+  81 -   P 147.203 23.500 air r pose 7r | B 177.766 47.750 v 2.797 -0.750 f3
+  84 -   P 148.270 20.500 air r pose 7r | B 180.563 47 v 2.797 -1.250 f3
+  87 -   P 149.336 17 air r pose 7r | B 183.359 45.750 v 2.797 -1.750 f4
+  90 -   P 150.402 13 air r pose 7r | B 186.156 44 v 2.797 -2.250 f4
+  93 -   P 151.469 8.500 air r pose 7r | B 188.953 41.750 v 2.797 -2.750 f1
+  96 -   P 152.535 3.500 air r pose 7r | B 191.750 39 v 2.797 -3.250 f1
+  99 -   P 153.602 0 land r pose 7r | B 194.547 35.750 v 2.797 -3.750 f5 | land
+ 102 -   P 153.668 0 land r pose 9r | B 197.344 32 v 2.797 -4.250 f5
+ 105 -   P 153.668 0 land r pose 9r | B 200.141 27.750 v 2.797 -4.750 f3
+ 108 -   P 153.668 0 land r pose 9r | B 202.938 23 v 2.797 -5.250 f3
+ 111 -   P 153.668 0 land r pose 9r | B 205.734 17.750 v 2.797 -5.750 f4
+ 114 -   P 153.668 0 land r pose 9r | B 208.531 12 v 2.797 -6.250 f4
+ 117 -   P 153.668 0 walk r pose 0r | B 211.328 5.750 v 2.797 -6.750 f1
+ 120 -   P 153.668 0 walk r pose 0r | B 214.125 0 v 2.797 -7.250 f1
+ 123 -   P 153.668 0 walk r pose 0r | B 216.664 2.621 v 2.539 2.121 f5 | bounce
+ 126 -   P 153.668 0 walk r pose 0r | B 219.203 4.742 v 2.539 1.621 f5
+ 129 -   P 153.668 0 walk r pose 0r | B 221.742 6.363 v 2.539 1.121 f3
+ 132 -   P 153.668 0 walk r pose 0r | B 224.281 7.484 v 2.539 0.621 f3
+ 135 -   P 153.668 0 walk r pose 0r | B 226.820 8.105 v 2.539 0.121 f4
+ 138 -   P 153.668 0 walk r pose 0r | B 229.359 8.227 v 2.539 -0.379 f4
+ 141 -   P 153.668 0 walk r pose 0r | B 231.898 7.848 v 2.539 -0.879 f1
+ 144 -   P 153.668 0 walk r pose 0r | B 234.438 6.969 v 2.539 -1.379 f1
+ 147 -   P 153.668 0 walk r pose 0r | B 236.977 5.590 v 2.539 -1.879 f5
+ 150 -   P 153.668 0 walk r pose 0r | B 239.516 3.711 v 2.539 -2.379 f5
+ 153 -   P 153.668 0 walk r pose 0r | B 242.055 1.332 v 2.539 -2.879 f3
+ 156 -   P 153.668 0 walk r pose 0r | B 244.594 0.453 v 2.539 -3.379 f3
+ 159 -   P 153.668 0 walk r pose 0r | B 246.898 1.141 v 2.305 0.188 f3 | bounce
+ 162 -   P 153.668 0 walk r pose 0r | B 249.203 1.328 v 2.305 -0.313 f4
+ 165 -   P 153.668 0 walk r pose 0r | B 251.508 1.016 v 2.305 -0.813 f4
+ 168 -   P 153.668 0 walk r pose 0r | B 253.813 0.203 v 2.305 -1.313 f4
+ 171 -   P 153.668 0 walk r pose 0r | B 256.117 0.891 v 2.305 -1.813 f1
+ 174 -   P 153.668 0 walk r pose 0r | B 254.117 3.078 v -2 1.688 f1
+ 177 -   P 153.668 0 walk r pose 0r | B 252.117 4.766 v -2 1.188 f1
+ 180 -   P 153.668 0 walk r pose 0r | B 250.117 5.953 v -2 0.688 f0
+ 183 -   P 153.668 0 walk r pose 0r | B 248.117 6.641 v -2 0.188 f0
+ 186 -   P 153.668 0 walk r pose 0r | B 246.117 6.828 v -2 -0.313 f0
+ 189 -   P 153.668 0 walk r pose 0r | B 244.117 6.516 v -2 -0.813 f3
+ 192 -   P 153.668 0 walk r pose 0r | B 242.117 5.703 v -2 -1.313 f3
+ 195 -   P 153.668 0 walk r pose 0r | B 240.117 4.391 v -2 -1.813 f3
+ 198 -   P 153.668 0 walk r pose 0r | B 238.117 2.578 v -2 -2.313 f2
+ 201 -   P 153.668 0 walk r pose 0r | B 236.117 0.266 v -2 -2.813 f2
+ 204 -   P 153.668 0 walk r pose 0r | B 234.117 0.453 v -2 -3.313 f2
+ 207 -   P 153.668 0 walk r pose 0r | B 232.305 1.105 v -1.813 0.152 f1 | bounce
+ 210 -   P 153.668 0 walk r pose 0r | B 230.492 1.258 v -1.813 -0.348 f1
+ 213 -   P 153.668 0 walk r pose 0r | B 228.680 0.910 v -1.813 -0.848 f1
+ 216 -   P 153.668 0 walk r pose 0r | B 226.867 0.063 v -1.813 -1.348 f0
+ 219 -   P 153.668 0 walk r pose 0r | B 225.055 0.715 v -1.813 -1.848 f0
+ 222 -   P 153.668 0 walk r pose 0r | B 225.055 0.715 v -1.641 0 f0
+ 225 -   P 153.668 0 walk r pose 0r | B 223.574 0.715 v -1.480 0 f0
+ 228 -   P 153.668 0 walk r pose 0r | B 222.234 0.715 v -1.340 0 f3
+ 231 -   P 153.668 0 walk r pose 0r | B 221.023 0.715 v -1.211 0 f3
+ 234 -   P 153.668 0 walk r pose 0r | B 219.930 0.715 v -1.094 0 f3
+ 237 -   P 153.668 0 walk r pose 0r | B 218.941 0.715 v -0.988 0 f3
+ 240 -   P 153.668 0 walk r pose 0r | B 218.016 0.715 v -0.926 0 f3
+ 243 -   P 153.668 0 walk r pose 0r | B 217.152 0.715 v -0.863 0 f2
+ 246 -   P 153.668 0 walk r pose 0r | B 216.414 0.715 v -0.738 0 f2
+ 249 -   P 153.668 0 walk r pose 0r | B 215.801 0.715 v -0.613 0 f2
+ 252 -   P 153.668 0 walk r pose 0r | B 215.313 0.715 v -0.488 0 f2
+ 255 -   P 153.668 0 walk r pose 0r | B 214.949 0.715 v -0.363 0 f2
+ 258 -   P 153.668 0 walk r pose 0r | B 214.711 0.715 v -0.238 0 f2

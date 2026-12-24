@@ -32,6 +32,9 @@ export const PLANS = {
   ]],
   'jump-with-ball-a': [300, [[20, 60, 'U'], ...tap(30, 'AB'), ...tap(42, 'A')]],
   'jump-with-ball-b': [300, [[20, 60, 'U'], ...tap(30, 'AB'), ...tap(42, 'B')]],
+  // Up or Down in a jump with the ball: A passes into the depth, B is a volley whatever the direction.
+  'jump-pass-down-right': [260, [[20, 60, 'RD'], ...tap(30, 'AB'), ...tap(42, 'A')]],
+  'jump-volley-left-up': [260, [[20, 60, 'LU'], ...tap(30, 'AB'), ...tap(42, 'B')]],
   'run-left-bicycle': [320, [[5, 45, 'R'], ...doubleTap(80, 'L'), [90, 150, 'L'], ...tap(150, 'AB'), ...tap(162, 'LB')]],
   'air-kicks-without-ball': [700, [...tap(10, 'A'), ...tap(90, 'AB'), ...tap(102, 'A'), ...tap(240, 'AB'), ...tap(252, 'LB'), ...tap(390, 'AB'), ...tap(402, 'RB'), ...tap(540, 'AB'), ...tap(552, 'B')]],
   'head-ride': [260, [...tap(31, 'AB'), ...tap(96, 'AB')]],

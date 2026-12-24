@@ -1,9 +1,9 @@
 import { createBall, rollBall, tickBall } from './ball.js';
 import {
-  catchBall, createPlayer, faceBall, faceGoal, groundAction, isRunning, juggled, loseBall, seeBall, setTrapping, startGroundKick, startTrap,
+  catchBall, createPlayer, faceBall, faceGoal, groundAction, isRunning, juggled, loseBall, runOn, seeBall, setTrapping, startGroundKick, startTrap,
   struckBall, takeBall, tickPlayer,
 } from './player.js';
-import { CAPTURE_DZ, HEAD_Z, REACH, relation } from './reach.js';
+import { CAPTURE_DZ, REACH, relation } from './reach.js';
 
 // Player-ball interaction on the ball-practice screen, measured from the recording.
 const DRIBBLE_OFFSET = 12;
@@ -11,13 +11,18 @@ const LAND_DRIBBLE_OFFSET = 8;
 const NO_CAPTURE_TICKS = 10;
 const SHOT_SPEED = 8;
 const SHOT_HANG_TICKS = 13;
-const TRAP_PULL = 0.5;
+const DRAW_SPEED = 0.5;
+const DRAW_AHEAD = 10;
+// The ball is on his head at the highest, in a jump.
+const CARRY_TOP_Z = 24;
 // Keeping the ball up with A: the knock up (the reach: reach.js).
 const KEEP_UP_VZ = 8;
-const TRAP_CARRY_DX = 9;
 // Juggling it on the run: the knock up, the lead it keeps (the reach: reach.js).
 const JUGGLE_VZ = 3;
+// The ball falling, or as good as over the top of its flight.
+const JUGGLE_MAX_VZ = 0.5;
 const JUGGLE_LEAD = 0.1875;
+const JUGGLE_AHEAD = [11, 12];
 const JUGGLE_CARRY_DX = 16;
 // The next knock up no sooner than this (recorded twice exactly so).
 const JUGGLE_EVERY_TICKS = 15;
@@ -28,11 +33,13 @@ const VOLLEY_HIGH_Z = 29;
 const CHIP_VX = 3;
 const CHIP_VZ = 7;
 const PASS_VZ = 8;
-const FLOAT_LEAD = 0.25;
-// Turning round for it (towards the goal) he tosses it forward the less, the faster he was going
-// the other way (fitted to 7 tosses: -0.375 at -3 px/tick, 1.125 at -1.75).
-const FLOAT_TURNED_VX = 3.225;
-const FLOAT_TURNED_K = 1.2;
+// A in a jump with the ball passes as on the ground, but for this much less up (the air-a-* plans).
+const AIR_PASS_LESS_VZ = 1;
+// Tossed up for a kick in the air, the ball goes along with him and gets to this place from him in
+// this many ticks (exact in the 14 tosses recorded and played on the original).
+const TOSS_TICKS = 8;
+const TOSS_TO = { overheadOwnBall: 12, volleyOwnBall: 8, bicycleOwnBall: -8 };
+const FLOAT_VZ = 3.5;
 // B without the ball: a ball still this high when the kick starts is volleyed, a lower one is
 // met with an overhead kick. On the way up it must be higher (measured over the random and kick-*
 // plans: volleyed at 29 falling, not at 24; at 40 rising, not at 37).
@@ -54,18 +61,13 @@ const RIDE_RELEASE_Z = 7;
 // A player rising in a jump takes a ball lying under him, up to 15 px up (at 16.5 he does not;
 // tools/simulate.py, the take-* plans).
 const AIR_CAPTURE_DZ = 15;
-const AIR_CAPTURE_LAG = 0.5;
 const HIGH_VOLLEY_VX = 4.734375;
 const HIGH_VOLLEY_VZ = 10.25;
 const FLICK_BEHIND = 12;
 const FLICK_Z = 10;
 const FLICK_VX = 2.25;
 const FLICK_VZ = 9;
-// B with a direction in the air with the ball: tossed up high the way the player faces (after
-// turning, for the bicycle kick). One recording of each; whether vx depends on the speed is not known.
-const TOSS_VX = { volleyOwnBall: 0x166 / 256, bicycleOwnBall: 2.5 };
 const TOSS_VZ = 6.5;
-const TOSS_TURNED_VX = 0.5;
 const MOUNT_MAX_VX = 2;
 // A with the ball and Up or Down held passes into the depth of the pitch (tools/simulate.py, the
 // ball-*-a and lob-* plans). Up, alone or with Left, aims at a point at the far side (a team-mate
@@ -74,19 +76,13 @@ const MOUNT_MAX_VX = 2;
 // later. Otherwise the pass goes low at 45°, ahead and into the depth. The target is fitted to 12
 // passes: directions within 10/256 px/tick (the original's are an approximation), heights within
 // 1/4 (10 of 12 exact).
-const PASS_TARGET = { x: 2.4, depth: 160, reach: 172 };
+const PASS_TARGET = { x: 2.4, depth: 160, reach: 172, reachLeft: 149 };
 const AIMED_PASS_SPEED = 6;
 const GRAVITY = 0.5;
 const DIAGONAL_PASS = { v: 0x2cc / 256, vz: 5.75 };
 // B with the ball and Down, but not Right: the shot starts into the depth already, a little slower
 // ahead (the ball-*-d-b plans). From there on it is steered like any shot (ball.js).
 const SHOT_DOWN = { vx: 0x7f8 / 256, vy: 0x78 / 256 };
-// Bouncing off the head: the roll off it (the reach: reach.js).
-const HEAD_FAR = 12;
-const HEAD_DRIFT = 0.5;
-const HEAD_ROLL_VX = 0.125;
-const HEAD_ROLL_PER_PX = 0.11;
-const HEAD_ROLL_VZ = -0.375;
 
 // Every field from the start, as for the player.
 export function createPractice(playerX, ballX) {
@@ -97,13 +93,13 @@ export function createPractice(playerX, ballX) {
     sounds: [], // the sound effects of the last tick, from its events
     ballSteps: 1, // moves of the ball this tick (0 or 2 where the original holds it back a tick)
     // The ball and the player, one way at a time (see relate):
-    //   free     on its own; from: 'ride' (flicked off a ride: frac, its fraction of a pixel there)
-    //            or 'trap' (lifted out of a trap: the lift takes it where it is)
+    //   free     on its own; from: 'ride' (flicked off a ride: frac, its fraction of a pixel there),
+    //            'trap' (lifted out of a trap: the lift takes it where it is) or 'trapKick' (he
+    //            started a kick while trapping it: it is still drawn to him; way: as when trapped)
     //   feet     at his feet (the player's hasBall)
     //   ridden   under his feet as he rides it (onBall); frac: its fraction of a pixel
-    //   trapped  being trapped (trapping); carry: carried along the way he goes (else pulled in to
-    //            him), dir: that way
-    //   head     riding on his head as he rises; dz, ahead: where it sits
+    //   trapped  being trapped (trapping); way: the way he was going, where it is drawn to
+    //   carried  going with him in a jump, on his body or head; dz: how high on him
     //   juggled  knocked up on the run and carried along in the air
     contact: { kind: 'free' },
     // What the world remembers of the ball whatever the relation:
@@ -124,6 +120,9 @@ const sign = (p) => (p.facing === 'left' ? -1 : 1);
 // The sound effect of each kind of event; the others make none.
 const SOUNDS = { kick: 'kick', shot: 'shot', bounce: 'bounce', jump: 'jump', land: 'land', pickup: 'pickup' };
 
+// How far apart in whole pixels.
+const pixels = (from, to) => Math.floor(to) - Math.floor(from);
+
 const round = (v) => Math.round(v * 100) / 100;
 
 // Writes down what happened in the record of the tick: what did it (`by`: the action, the kind of
@@ -140,6 +139,7 @@ function release(s) {
   s.noCapture = NO_CAPTURE_TICKS;
   s.ball.vy = 0;
   s.ball.shot = false;
+  s.ball.wild = false;
 }
 
 // Whether the kick in the air under way reaches the ball (reach.js).
@@ -152,20 +152,26 @@ function kickReaches(p, b) {
   return REACH.hit.fits(rel);
 }
 
+// A without the ball reaches one in flight as the foot goes through, one lying there a tick later.
+const swingReaches = (p, b) => REACH.swing.fits({ ...relation(p, b), z: b.z + b.vz });
+
 function struck(s) {
   struckBall(s.player);
 }
 
 function shoot(s, dir, by) {
-  const b = s.ball;
+  const { player: p, ball: b } = s;
   note(s, 'shot', by);
   release(s);
   // The shot leaves the foot with a head start: +24 px on the hit tick, 8 of them from the move.
   b.x += (3 * SHOT_SPEED - SHOT_SPEED) * dir;
   b.vx = SHOT_SPEED * dir;
+  // Read as the ball leaves the foot, as for the pass (tools/simulate.py: shot-late-down).
+  if (p.input.upDown === 'down' && p.input.prevDir <= 0) Object.assign(b, { vx: SHOT_DOWN.vx * dir, vy: SHOT_DOWN.vy });
   b.vz = 0;
   b.hang = SHOT_HANG_TICKS + 1; // counted down on the shot tick already
   b.shot = true;
+  b.wild = true;
 }
 
 function chip(s, by) {
@@ -179,7 +185,7 @@ function chip(s, by) {
 
 function groundShot(s, by) {
   shoot(s, sign(s.player), by);
-  if (s.ball.z < GROUND_SHOT_Z) s.ball.z = GROUND_SHOT_Z;
+  if (s.ball.z < GROUND_SHOT_Z) s.ball.z = GROUND_SHOT_Z + (s.ball.z - Math.floor(s.ball.z));
 }
 
 // A or B alone on the ground: pass or shoot with the ball, otherwise get ready to kick it.
@@ -192,8 +198,10 @@ function chooseKick(s, button) {
   const rel = relation(p, b);
   const straight = b.vx === 0;
   if (button === 'b') faceGoal(p);
-  // A ball he is trapping counts as his (it drops to his feet before the kick goes).
-  if (p.hasBall || s.contact.kind === 'trapped') name = button === 'a' ? 'pass' : 'shot';
+  // A ball he is trapping counts as his (it drops to his feet before the kick goes), unless it is
+  // still up at his thigh: then it is volleyed.
+  if (p.hasBall || p.ballNear || (s.contact.kind === 'trapped' && z < TRAP_FOOT_Z)) name = button === 'a' ? 'pass' : 'shot';
+  else if (s.contact.kind === 'trapped') name = button === 'a' ? 'groundVolley' : 'volleyShot';
   else if (button === 'b') name = z >= VOLLEY_SHOT_MIN_Z[going] ? 'volleyShot' : 'groundOverhead';
   else if (straight && z >= HEADER_MIN_Z[going]) name = 'header';
   // Coming straight down it is waited for with the foot, however far.
@@ -205,7 +213,7 @@ function chooseKick(s, button) {
   else if (REACH.keepUpChoice.fits(rel) && (z < VOLLEY_MIN_Z || b.vz > 0)) name = rel.ahead < 0 ? 'keepUpBehind' : 'keepUp';
   else name = z >= VOLLEY_MIN_Z ? 'groundVolley' : 'pass';
   startGroundKick(p, name);
-  if (s.contact.kind === 'trapped') relate(s, 'free');
+  if (s.contact.kind === 'trapped') relate(s, 'free', { from: 'trapKick', way: s.contact.way });
 }
 
 // A kick from the ground meets the ball once it comes into the action's reach.
@@ -229,6 +237,48 @@ function strike(s, kind, t) {
   }
 }
 
+function toss(s, vz) {
+  const { player: p, ball: b } = s;
+  const high = s.contact.kind === 'carried' ? s.contact.high : 0;
+  release(s);
+  b.vx = p.vx + (TOSS_TO[p.action.name] - (Math.floor(b.x) - Math.floor(p.x))) / TOSS_TICKS;
+  b.vz = vz - high / TOSS_TICKS;
+}
+
+// A pass, from the ground or a little lower in the air.
+function pass(s, air = false) {
+  const { player: p, ball: b } = s;
+  const less = air ? AIR_PASS_LESS_VZ : 0;
+  // What is held as the ball leaves the foot counts, not as the kick started (the original,
+  // tools/simulate.py: the pass-turned and pass-late-down plans).
+  const { prevDir: dir, upDown: v } = p.input;
+  const way = dir || sign(p);
+  note(s, 'kick', air ? 'jumpKick' : v ? `pass ${v}` : 'pass');
+  release(s);
+  const dx = PASS_TARGET.x - b.x;
+  const aimed = v === 'up' ? (dir === 0 ? Math.abs(dx) <= PASS_TARGET.reach : dir < 0 && dx <= 0)
+    : !v && way < 0 && dx <= -PASS_TARGET.reachLeft;
+  if (aimed) {
+    // With Up never flatter than 45°.
+    const ax = v ? Math.max(-PASS_TARGET.depth, Math.min(PASS_TARGET.depth, dx)) : dx;
+    const d = Math.hypot(ax, PASS_TARGET.depth);
+    b.vx = (AIMED_PASS_SPEED * ax) / d;
+    b.vy = (-AIMED_PASS_SPEED * PASS_TARGET.depth) / d;
+    b.vz = (Math.ceil(Math.hypot(dx, PASS_TARGET.depth) / AIMED_PASS_SPEED) * GRAVITY) / 2 - less;
+    s.ballSteps = 0;
+  } else if (v) {
+    b.vx = DIAGONAL_PASS.v * way;
+    b.vy = DIAGONAL_PASS.v * (v === 'up' ? -1 : 1);
+    b.vz = DIAGONAL_PASS.vz - less;
+  } else {
+    b.vx = CHIP_VX * way;
+    b.vz = PASS_VZ - less;
+    // The original leaves the ball in place on the kick tick and moves it twice on the next.
+    if (air) s.ballSteps = 0;
+  }
+  b.hang = 0;
+}
+
 // What the player asks of the ball this tick ({ type, ... } from tickPlayer).
 function applyEvent(s, e) {
   const { player: p, ball: b } = s;
@@ -239,12 +289,7 @@ function applyEvent(s, e) {
     b.vx = 0;
     b.vz = 8;
   } else if (event === 'jumpKick' && p.hasBall) {
-    note(s, 'kick', 'jumpKick');
-    release(s);
-    b.vx = CHIP_VX * sign(p);
-    b.vz = CHIP_VZ;
-    // The original leaves the ball in place on the kick tick and moves it twice on the next.
-    s.ballSteps = 0;
+    pass(s, true);
   } else if (event === 'flickUp' && s.contact.from === 'ride') {
     const { frac } = s.contact;
     relate(s, 'free');
@@ -254,49 +299,17 @@ function applyEvent(s, e) {
     });
   } else if (event === 'flickUp' && p.hasBall) {
     release(s);
-    Object.assign(b, { x: Math.floor(p.x) - FLICK_BEHIND * sign(p), z: FLICK_Z, vx: 0, vz: 0, hang: 1 });
+    const frac = (v) => v - Math.floor(v);
+    Object.assign(b, { x: Math.floor(p.x) - FLICK_BEHIND * sign(p) + frac(b.x), z: FLICK_Z + frac(b.z), vx: 0, vz: 0, hang: 1 });
   } else if (event === 'flick' && !p.hasBall) {
     b.vx = FLICK_VX * sign(p);
     b.vz = FLICK_VZ;
-  } else if (event === 'float' && p.hasBall) {
-    // Tossed up ahead of the player, just faster; turning round for the kick leaves it nearly still.
-    release(s);
-    b.vx = p.action.turned ? (FLOAT_TURNED_VX + FLOAT_TURNED_K * p.vx * sign(p)) * sign(p) : p.vx + FLOAT_LEAD * sign(p);
-    b.vz = 3.5;
-  } else if (event === 'toss' && p.hasBall) {
-    release(s);
-    // Turned round for the volley, or already facing away for the bicycle kick, he tosses it up
-    // nearly straight, a little towards the goal; turning away for the bicycle kick, back the way
-    // he turned.
-    const plain = p.action.name === 'bicycleOwnBall' ? p.action.turned : !p.action.turned;
-    b.vx = plain ? TOSS_VX[p.action.name] * sign(p) : TOSS_TURNED_VX;
-    b.vz = TOSS_VZ;
-  } else if (event === 'pass' && p.hasBall) {
-    // What is held as the ball leaves the foot counts, not as the kick started (the original,
-    // tools/simulate.py: the pass-turned and pass-late-down plans).
-    const { prevDir: dir, upDown: v } = p.input;
-    const way = dir || sign(p);
-    note(s, 'kick', v ? `pass ${v}` : 'pass');
-    release(s);
-    const dx = PASS_TARGET.x - b.x;
-    const aimed = v === 'up' && (dir === 0 ? Math.abs(dx) <= PASS_TARGET.reach : dir < 0 && dx <= 0);
-    if (aimed) {
-      // Never flatter than 45°.
-      const ax = Math.max(-PASS_TARGET.depth, Math.min(PASS_TARGET.depth, dx));
-      const d = Math.hypot(ax, PASS_TARGET.depth);
-      b.vx = (AIMED_PASS_SPEED * ax) / d;
-      b.vy = (-AIMED_PASS_SPEED * PASS_TARGET.depth) / d;
-      b.vz = (Math.ceil(Math.hypot(dx, PASS_TARGET.depth) / AIMED_PASS_SPEED) * GRAVITY) / 2;
-      s.ballSteps = 0;
-    } else if (v) {
-      b.vx = DIAGONAL_PASS.v * way;
-      b.vy = DIAGONAL_PASS.v * (v === 'up' ? -1 : 1);
-      b.vz = DIAGONAL_PASS.vz;
-    } else {
-      b.vx = CHIP_VX * way;
-      b.vz = PASS_VZ;
-    }
-    b.hang = 0;
+  } else if (event === 'float' && (p.hasBall || s.contact.kind === 'carried')) {
+    toss(s, FLOAT_VZ);
+  } else if (event === 'toss' && (p.hasBall || s.contact.kind === 'carried')) {
+    toss(s, TOSS_VZ);
+  } else if ((event === 'pass' && (p.hasBall || (b.z >= 1 && swingReaches(p, b)) || s.contact.from === 'trapKick')) || (event === 'swing' && !p.hasBall && s.noCapture === 0 && swingReaches(p, b))) {
+    pass(s);
   } else if (!p.hasBall && b.vz < 0 && ((event === 'keepUp' && REACH.keepUp.fits(relation(p, b)))
     || (event === 'header' && REACH.header.fits(relation(p, b))))) {
     struck(s);
@@ -308,8 +321,6 @@ function applyEvent(s, e) {
     b.hang = 0;
   } else if (event === 'shot' && p.hasBall) {
     groundShot(s, 'shot');
-    // Read as the ball leaves the foot, as for the pass (tools/simulate.py: shot-late-down).
-    if (p.input.upDown === 'down' && p.input.prevDir <= 0) Object.assign(b, SHOT_DOWN);
   } else if (event === 'strike' && !p.hasBall) {
     strike(s, e.kind, e.t);
   } else if (event === 'dive' && !p.hasBall && REACH.dive.fits(relation(p, b), { backward: Math.sign(p.vx) === -sign(p), rising: p.vz >= 0 })) {
@@ -325,33 +336,52 @@ function applyEvent(s, e) {
   }
 }
 
-// A ball dropping onto the head of a player going up in a jump rides on it, a little to one side,
-// until he kicks or stops rising; then it rolls off ahead, the faster the further back it sat
-// (tools/simulate.py, the airhit-* plans). Returns whether it took the ball this tick.
-function headBall(s, playerZ) {
+// Whatever way he has the ball without having it at his feet yet (trapping it, carrying it in the
+// air), it goes along with him, drawn to a place this far ahead of him.
+const drawn = (p, x, way = sign(p)) => DRAW_SPEED * Math.sign(DRAW_AHEAD * way - (Math.floor(x) - Math.floor(p.x)));
+
+// A ball met in a jump goes on with him: level with him or lower it is at his feet the next tick,
+// higher up he carries it so, on his body or his head, until he lands or kicks. Judged from where
+// both were before they moved, its top from where it goes. Returns whether he has it this tick.
+function carry(s, { playerZ, ballX, ballZ, ballVz, reachable }) {
   const { player: p, ball: b } = s;
-  const ride = s.contact.kind === 'head' ? s.contact : null;
-  if (ride && (p.mode !== 'air' || p.action || p.vz <= 0)) {
-    relate(s, 'free');
-    b.vx = (HEAD_ROLL_VX + (HEAD_FAR - ride.ahead) * HEAD_ROLL_PER_PX) * sign(p);
-    b.vz = HEAD_ROLL_VZ;
-    return false;
-  }
-  if (ride) {
+  if (s.contact.kind === 'carried') {
+    if (p.action || (p.mode !== 'air' && p.mode !== 'land')) {
+      relate(s, 'free');
+      return false;
+    }
+    b.vx = p.vx + drawn(p, b.x);
     b.x += b.vx;
-    b.z = p.z + ride.dz;
+    b.z = p.z + s.contact.dz;
     b.vz = p.vz;
+    // Landing he goes on as if trapping it.
+    if (p.mode === 'land') {
+      b.vz = s.contact.vz;
+      relate(s, 'trapped', { way: sign(p) });
+      setTrapping(p, true);
+    }
+    s.contact.vz = b.vz - GRAVITY;
+    s.contact.high = Math.floor(b.z) - Math.floor(p.z);
     return true;
   }
-  const dz = b.z - playerZ;
-  const ahead = (b.x - p.x) * sign(p);
-  if (p.mode !== 'air' || p.action || p.vz <= 0 || b.vz >= 0 || !REACH.head.fits({ ahead, dz })
-    || b.z + b.vz - p.z >= HEAD_Z) return false;
-  relate(s, 'head', { dz, ahead });
-  b.vx = (ahead > HEAD_FAR - 3 ? -HEAD_DRIFT : HEAD_DRIFT) * sign(p);
-  b.x += b.vx;
-  b.z = p.z + dz;
+  if (!reachable || b.wild || s.noCapture > 0 || p.mode !== 'air' || p.action || ballZ + ballVz - p.z > CARRY_TOP_Z) return false;
+  b.vx = p.vx + drawn(p, ballX);
+  b.x = ballX + b.vx;
   b.vz = p.vz;
+  b.vy = 0;
+  b.hang = 0;
+  b.shot = false;
+  b.grounded = false;
+  const dz = ballZ - playerZ;
+  if (Math.floor(ballZ) - Math.floor(playerZ) < 1) {
+    b.z = Math.floor(p.z) + (b.z - Math.floor(b.z));
+    catchBall(p);
+    relate(s, 'feet');
+  } else {
+    b.z = p.z + dz;
+    relate(s, 'carried', { dz, vz: 0, high: Math.floor(b.z) - Math.floor(p.z) });
+    faceBall(p, b.x < p.x ? 'left' : 'right');
+  }
   return true;
 }
 
@@ -360,13 +390,18 @@ function headBall(s, playerZ) {
 // (tools/simulate.py and the juggle recording). Returns whether it took the ball this tick.
 function juggle(s, { playerX, playerVx, ballX, ballZ, ballVz, wasRunning }) {
   const { player: p, ball: b } = s;
-  const running = p.mode === 'run' && !p.action;
-  const along = () => p.vx + JUGGLE_LEAD * Math.sign(p.vx);
+  // (also on the tick he would start to skid: he runs on instead)
+  const running = (p.mode === 'run' || p.look.skidPause) && !p.action;
+  const way = Math.sign(p.vx);
+  const ahead = (Math.floor(ballX) - Math.floor(playerX)) * way;
+  // Along with him, drawn to a place some way ahead of him.
+  const along = () => p.vx + JUGGLE_LEAD * way * (ahead < JUGGLE_AHEAD[0] ? 1 : ahead > JUGGLE_AHEAD[1] ? -1 : 0);
   if (s.juggleWait > 0) s.juggleWait -= 1;
-  if (running && wasRunning && !s.juggleWait && ballVz < 0 && REACH.juggle.fits({ dx: ballX - playerX, z: ballZ })) {
+  if (running && wasRunning && !s.juggleWait && !b.wild && s.contact.kind !== 'trapped' && ballVz <= JUGGLE_MAX_VZ && REACH.juggle.fits({ dx: ballX - playerX, ahead: (ballX - playerX) * Math.sign(playerVx), z: ballZ })) {
     note(s, 'kick', 'juggle');
     relate(s, 'juggled');
     s.juggleWait = JUGGLE_EVERY_TICKS;
+    runOn(p);
     // He keeps the speed he had for this tick and the next two (a boost ends there).
     juggled(p, { vx: playerVx, x: playerX + playerVx, low: ballZ < TRAP_FOOT_Z });
     b.vx = along();
@@ -382,7 +417,8 @@ function juggle(s, { playerX, playerVx, ballX, ballZ, ballVz, wasRunning }) {
     relate(s, 'free');
     return false;
   }
-  if (!running) return false;
+  // Slowed to a walk it stays with him until it can be knocked up, or trapped, again.
+  if (!running && !(p.mode === 'walk' && !p.action && s.juggleWait > 0)) return false;
   for (let i = 0; i < s.ballSteps; i++) if (tickBall(b)) note(s, 'bounce');
   s.ballSteps = 1;
   const vx = along();
@@ -421,16 +457,19 @@ function step(s, input) {
 function look(s) {
   const { player: p, ball: b } = s;
   seeBall(p, {
+    carrying: s.contact.kind === 'carried',
+    near: p.mode !== 'air' && s.noCapture === 0 && b.grounded && b.z < 1 && b.vz >= -FALL_CAPTURE_VZ
+      && REACH.take.fits({ dx: Math.floor(b.x) - Math.floor(p.x) }, { air: false }),
     // A ball on the ground is something to land on, also rolling (recorded at ~1.1 px/tick
     // towards the player; the speed limit is a guess).
     below: !p.hasBall && b.z < 1 && b.vz === 0 && Math.abs(b.vx) < MOUNT_MAX_VX ? b.x : null,
   });
   return {
-    // A ball in flight just ahead of a player in the air is caught.
-    catchable: p.mode === 'air' && !p.action && REACH.catch.fits(relation(p, b)),
+    // A ball in flight near a player in the air goes on with him.
+    reachable: p.mode === 'air' && !p.action && REACH.carry.fits({ ...relation(p, b), ahead: pixels(p.x, b.x) * sign(p) }),
     playerX: p.x, playerZ: p.z, playerVx: p.vx, wasRunning: p.mode === 'run', wasOnBall: p.onBall,
-    touchdown: p.look.touchdown, lifted: s.lifted,
-    ballX: b.x, ballZ: b.z, ballVx: b.vx, ballVz: b.vz, ballGrounded: b.grounded,
+    touchdown: p.look.touchdown, lifted: s.lifted, wasJuggled: s.contact.kind === 'juggled',
+    ballX: b.x, ballZ: b.z, ballVz: b.vz, ballGrounded: b.grounded,
   };
 }
 
@@ -444,7 +483,7 @@ function offTheRide(s, requests, before) {
   s.noCapture = NO_CAPTURE_TICKS;
   if (p.action?.name === 'flick') {
     relate(s, 'free', { from: 'ride', frac });
-    Object.assign(b, { z: RIDE_RELEASE_Z, vx: 0, vz: 0, hang: 0 });
+    Object.assign(b, { z: RIDE_RELEASE_Z, vx: 0, vz: 0, hang: 1 });
     return false;
   }
   // Jumping off: the ball still rolls under the feet this tick, then goes on by itself.
@@ -468,6 +507,9 @@ function kickBall(s, requests) {
     setTrapping(s.player, false);
     relate(s, 'free', { from: 'trap' });
   }
+  if (s.contact.from === 'trapKick' && (s.player.mode === 'air' || !s.player.action)) relate(s, 'free');
+  // The ball he was trapping as he started a kick is still drawn to him.
+  if (s.contact.from === 'trapKick') s.ball.vx = drawn(s.player, s.ball.x, s.contact.way);
   if (s.noCapture > 0) s.noCapture -= 1;
   if (liftTrapped) s.noCapture = 1;
   const kick = requests.find((e) => e.type === 'groundKick');
@@ -478,7 +520,19 @@ function kickBall(s, requests) {
     else chooseKick(s, kick.button);
     return;
   }
+  // A in a jump with a ball he carries has it at his feet for the kick.
+  if (s.contact.kind === 'carried' && s.player.action?.name === 'jumpKick') {
+    catchBall(s.player);
+    relate(s, 'feet');
+  }
   requests.forEach((e) => applyEvent(s, e));
+}
+
+// How far ahead of him the ball at his feet is: closer while he lands, until the last tick of it;
+// running it goes to and fro.
+function dribbleOffset(p) {
+  if (p.mode === 'land' && p.land.ticks > 1) return LAND_DRIBBLE_OFFSET;
+  return DRIBBLE_OFFSET + (isRunning(p) ? (p.tick >> 1) & 3 : 0);
 }
 
 // The ball going with the player: ridden, at his feet, on his head, juggled on the run.
@@ -491,18 +545,15 @@ function withPlayer(s, before) {
     return true;
   }
   if (p.hasBall) {
-    // Landing with the ball keeps it closer, until the last tick of the landing.
-    const landing = p.mode === 'land' && p.land.ticks > 1;
-    const offset = landing ? LAND_DRIBBLE_OFFSET : DRIBBLE_OFFSET + (isRunning(p) ? (p.tick >> 1) & 3 : 0);
     // The ball keeps its own fractions of a pixel (lying, a fraction up from the ground).
-    const x = Math.floor(p.x) + offset * sign(p) + (b.x - Math.floor(b.x));
-    const z = p.z === 0 && b.z < 1 ? b.z : p.z;
+    const x = Math.floor(p.x) + dribbleOffset(p) * sign(p) + (b.x - Math.floor(b.x));
+    const z = Math.floor(p.z) + (b.z - Math.floor(b.z));
     rollBall(b, p.vx);
     Object.assign(b, { x, z, vx: p.vx, vy: 0, vz: 0, hang: 0, grounded: p.z === 0 });
     setTrapping(p, false);
     return true;
   }
-  return headBall(s, before.playerZ) || juggle(s, before);
+  return carry(s, before) || juggle(s, before);
 }
 
 // Lying and pushing along he knocks the ball on, again and again (every other tick while it stays
@@ -531,6 +582,8 @@ function byItself(s) {
   const b = s.ball;
   const steer = { up: -1, down: 1 }[s.player.input.upDown] ?? 0;
   for (let i = 0; i < s.ballSteps; i++) if (tickBall(b, steer)) note(s, 'bounce');
+  // Flicked off a ride it stays there until the foot takes it up.
+  if (s.contact.from === 'ride') b.z = RIDE_RELEASE_Z;
   // A lifted ball is let drop to the ground before it can be trapped.
   if (s.lifted && b.grounded) s.lifted = false;
   s.ballSteps = s.ballSteps === 0 ? 2 : 1;
@@ -547,75 +600,63 @@ function heldForKick(p, input, ballVz) {
 // The ball coming to the player: caught in the air, taken at the feet or in a jump, or trapped.
 function takeOrTrap(s, before, input) {
   const { player: p, ball: b } = s;
-  const { ballX, playerX, playerVx, ballZ, ballVz, ballVx, ballGrounded, wasRunning, catchable, touchdown, lifted } = before;
+  const { ballX, playerX, playerVx, ballZ, ballVz, ballGrounded, wasRunning, wasJuggled, touchdown, lifted } = before;
   // A kick goes through with it rather than stopping the ball.
   const kicking = (p.action?.strike || p.action?.hits) && !p.action.struck;
   // A ball coming down fast to the ground bounces first; a trapped one is taken as it would.
-  const reached = (p.trapping ? ballGrounded && ballVz < 0
-    : Math.abs(b.z - p.z) <= CAPTURE_DZ && !(b.z < 1 && b.vz < -FALL_CAPTURE_VZ))
+  const fromTrap = p.trapping || s.contact.from === 'trapKick';
+  const reached = (fromTrap ? ballGrounded && ballVz < 0
+    : p.mode !== 'air' && Math.abs(b.z - p.z) <= CAPTURE_DZ && !(b.z < 1 && b.vz < -FALL_CAPTURE_VZ))
     || (p.mode === 'air' && p.vz > 0 && b.z < 1 && p.z - b.z <= AIR_CAPTURE_DZ);
-  const caught = catchable && p.mode === 'air' && !p.action;
-  if (s.noCapture === 0 && caught) {
-    // On this tick it moves with the player, at his height.
-    Object.assign(b, { x: ballX + p.vx, z: p.z, vx: p.vx, vz: 0 });
-    catchBall(p);
-    relate(s, 'feet');
-    return;
-  }
   // On the ground the reach is judged from where both were before they moved, in whole pixels.
   const air = p.mode === 'air';
   const near = REACH.take.fits({ dx: air ? b.x - p.x : Math.floor(ballX) - Math.floor(playerX) }, { air });
-  if (s.noCapture === 0 && !kicking && near && reached) {
+  if (s.noCapture === 0 && !kicking && (near || fromTrap) && reached) {
     if (p.mode === 'air' && b.z < 1) {
-      // Taken up from the ground: on this tick it goes with the player, a little behind.
-      Object.assign(b, { x: b.x + p.vx - AIR_CAPTURE_LAG * sign(p), z: p.z, vx: p.vx, vz: p.vz });
+      // Taken up from the ground: on this tick it goes with the player.
+      const vx = p.vx + drawn(p, ballX);
+      Object.assign(b, { x: ballX + vx, z: Math.floor(p.z) + (b.z - Math.floor(b.z)), vx, vz: p.vz });
     }
+    // Out of a trap he faces the way he was going into it.
+    if (p.trapping) faceBall(p, s.contact.way < 0 ? 'left' : 'right');
     takeBall(p);
     relate(s, 'feet');
     if (p.mode !== 'air') {
       // Taken on the ground: at the feet at once, keeping its fractions of a pixel.
-      const landing = p.mode === 'land' && p.land.ticks > 1;
-      const offset = landing ? LAND_DRIBBLE_OFFSET : DRIBBLE_OFFSET;
       const z = ballZ < 1 ? ballZ : b.z < 1 ? b.z : 0;
-      Object.assign(b, { x: Math.floor(p.x) + offset * sign(p) + (b.x - Math.floor(b.x)), z, vx: p.vx, vy: 0, vz: 0 });
+      Object.assign(b, { x: Math.floor(p.x) + dribbleOffset(p) * sign(p) + (b.x - Math.floor(b.x)), z, vx: p.vx, vy: 0, vz: 0 });
     }
     return;
   }
 
   const dx = b.x - p.x;
-  const onFoot = (p.mode === 'walk' || (p.mode === 'land' && touchdown && !p.onBall)) && !wasRunning && p.z === 0 && !p.action && !heldForKick(p, input, ballVz);
+  const onFoot = (p.mode === 'walk' || (p.mode === 'run' && p.trapping) || (p.mode === 'land' && (touchdown || p.trapping) && !p.onBall)) && (!wasRunning || p.trapping) && p.z === 0 && !p.action && !heldForKick(p, input, ballVz);
   const wasTrapping = p.trapping;
   // A ball he lifted himself is let drop while he stands still.
   const standing = playerVx === 0;
   // Judged before either moved this tick (once trapping, as it is now).
   const tz = wasTrapping ? b.z : ballZ;
   const tdx = wasTrapping ? dx : ballX - playerX;
-  const trapping = onFoot && !(lifted && standing && !wasTrapping)
-    && REACH.trap.fits({ dx: tdx, z: tz }, { trapping: wasTrapping }) && (wasTrapping || ballVz < 0 || tz < TRAP_FOOT_Z);
+  const trapping = onFoot && !b.wild && !(lifted && standing && !wasTrapping)
+    && REACH.trap.fits({ dx: wasTrapping ? tdx : pixels(playerX, ballX), z: wasJuggled || !ballGrounded ? Math.max(1, tz) : tz }, { trapping: wasTrapping }) && (wasTrapping || ballVz < 0 || tz < TRAP_FOOT_Z);
   setTrapping(p, trapping);
   if (!trapping && s.contact.kind === 'trapped') relate(s, 'free');
   if (trapping && !wasTrapping) {
     // Low it is stopped with the foot, higher with the thigh. Taken before either moves this tick:
     // the player turns to the ball and brakes, the ball stops falling and rises a little, then is
-    // carried along the way he was going; from standing to the right if it was ahead of him, to the
-    // left if behind, whichever way he faced (tools/simulate.py: the airhit-* and ball-left--ab plans).
-    const ahead = tdx * sign(p);
+    // drawn along with him (tools/simulate.py: the airhit-* and ball-left--ab plans).
     startTrap(p, { low: tz < TRAP_FOOT_Z, facing: tdx < 0 ? 'left' : 'right', x: playerX, vx: playerVx });
-    // A ball coming in from the side is pulled in to him instead.
-    const carry = ballVx === 0 || s.contact.kind === 'juggled';
-    relate(s, 'trapped', { carry, dir: Math.sign(playerVx) || Math.sign(ahead) });
-    b.vx = carry ? p.vx + TRAP_PULL * s.contact.dir : 0;
+    // Ahead of him is the way he was going, though he turns to face the ball.
+    relate(s, 'trapped', { way: Math.sign(playerVx) || sign(p) });
+    b.vx = p.vx + drawn(p, ballX, s.contact.way);
     b.x = ballX + b.vx;
-    b.z = ballZ + TRAP_PULL;
+    b.z = ballZ + DRAW_SPEED;
     b.vz = 0;
   } else if (trapping) {
     // The new speed already moves it this tick; he keeps facing the ball.
-    // Carried along while he still moves or it is near; out past his reach it just drops.
-    const { carry, dir } = s.contact;
-    const far = carry && p.vx === 0 && Math.abs(dx) > TRAP_CARRY_DX;
-    const vx = far ? 0 : carry ? p.vx + TRAP_PULL * dir : -TRAP_PULL * Math.sign(dx);
-    if (carry) b.x += vx - b.vx;
+    const vx = p.vx + drawn(p, b.x - b.vx, s.contact.way);
+    b.x += vx - b.vx;
     b.vx = vx;
-    if (Math.abs(b.x - p.x) > 1) faceBall(p, b.x < p.x ? 'left' : 'right');
+    if (p.mode === 'walk' && Math.abs(b.x - p.x) > 1) faceBall(p, b.x < p.x ? 'left' : 'right');
   }
 }

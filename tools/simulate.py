@@ -104,6 +104,11 @@ PLANS = {
                                  *tap(j, "AB", 2), *tap(j + 6, "B", 2)])
        for w in (0, 3, 6, 9, 12, 15, 18, 21) for j in range(82, 125, 4)},
     # Jumping from a walk towards the lying ball, frame by frame: taken up on the way up or not.
+    # A jump with the ball (and without it) with Up or Down held: A passes into the depth, B volleys.
+    **{f"air-{k.lower()}-{d.lower()}": (160, [(20, 60, d), *tap(30, "AB", 3), *tap(42, k, 3)])
+       for d in ("U", "D", "LU", "RU", "LD", "RD") for k in "AB"},
+    **{f"air-{k.lower()}-{d.lower()}-noball": (260, [*tap(10, "A", 3), (130, 170, d), *tap(140, "AB", 3), *tap(152, k, 3)])
+       for d in ("U", "D", "LU", "RU", "LD", "RD") for k in "AB"},
     **{f"take-{n}": (440, [*tap(10, "A", 2), (300, 300 + n + 60, "R"), *tap(300 + n, "AB", 2)])
        for n in range(56, 82)},
     **{f"mount-stand-{n}":(500, [*tap(10, "A", 2), (300, 300 + n, "R"), *tap(300 + n + 30, "AB", 2)])

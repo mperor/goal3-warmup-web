@@ -25,19 +25,28 @@ const HIT_DZ_MAX = 22;
 // gets a ball well below him too.
 const OVERHEAD_AHEAD = 13;
 const OVERHEAD_DZ_MAX = 11.25;
+// Low it reaches further (random-28: 15.8 px away and 7 up).
+const OVERHEAD_LOW_AHEAD = 16;
+const OVERHEAD_LOW_AHEAD_DZ_MAX = 7.5;
 const OVERHEAD_BEHIND = 14;
 const OVERHEAD_BEHIND_DZ_MAX = 10.5;
 const OVERHEAD_NEAR = 11;
 const OVERHEAD_NEAR_BEHIND = 8;
 const OVERHEAD_FAR_DZ_MAX = 10.5;
+// With the leg right up (these ticks) as high there as nearer: hit 12 px away and 11 up at tick 10 (the
+// airhit-0-* plans) and 12.3 away 11.2 up at tick 7, not 10 up at tick 6, nor 11 up or down at 12.
+const OVERHEAD_UP = [7, 10];
+const farTop = (t) => (t < OVERHEAD_UP[0] ? OVERHEAD_LOW_AHEAD_DZ_MAX : t <= OVERHEAD_UP[1] ? OVERHEAD_DZ_MAX : OVERHEAD_FAR_DZ_MAX);
 const OVERHEAD_AHEAD_EARLY = 10;
 const OVERHEAD_T4_DZ_MAX = 7.5;
 const OVERHEAD_LOW_FROM = 11;
 const OVERHEAD_LOW_DZ_MIN = -12;
+const OVERHEAD_FAR_LOW_DZ_MIN = -10; // beyond OVERHEAD_NEAR ahead: hit 9 px below, not 11
+const overheadLow = (t, far) => (t < OVERHEAD_LOW_FROM ? HIT_DZ_MIN : far ? OVERHEAD_FAR_LOW_DZ_MIN : OVERHEAD_LOW_DZ_MIN);
 // Bicycle kick: hit 22.3 px up, missed 23.5 px up; a ball some way off to either side, not one
 // right above him.
 const BICYCLE_DZ_MAX = 22.5;
-const BICYCLE_DX_MIN = 8;
+const BICYCLE_DX_MIN = 7.75;
 // Volley in the air (airshots recording): hit 12 px behind and 28 px up, not 32.6 px up.
 const AIR_VOLLEY_DX = 13;
 const AIR_VOLLEY_DZ_MAX = 30;
@@ -57,7 +66,7 @@ const BACK_DIVE_DZ_MAX = 18;
 // (tick 5 on), also reaches a ball ~20 px away.
 const STRIKE_NEAR = 8;
 const STRIKES = {
-  volley: { dx: 13, minZ: 0, maxZ: 32 },
+  volley: { dx: 13, minZ: 0, maxZ: 32, aheadFrom: 4 },
   volleyShot: { dx: 16, minZ: 6, maxZ: 32, aheadFrom: 4 },
   // Further ahead than STRIKE_NEAR it waits for the leg (tools/simulate.py: the kick-a-b-* plans, missed
   // 10.5 px ahead; recorded hits up to 5.1).
@@ -66,31 +75,37 @@ const STRIKES = {
 // Keeping the ball up with A: how far to the side, how low it has come.
 const KEEP_UP_DX = 14;
 const KEEP_UP_Z = 12;
+// The swing of A at a ball that is not his: hit lying 23.1 px ahead and 15.3 behind, not 29.8 ahead;
+// 10.5 up, not 11.
+const SWING_AHEAD = 26;
+const SWING_BEHIND = 16;
+const SWING_Z = 10.75;
 // The header: met at 29 px, not at 35 (the kick-high-a-* plans).
 const HEADER_Z = 32;
 // Juggling it on the run: reach before either moves.
-const JUGGLE_MAX_Z = 30;
+const JUGGLE_MAX_Z = 32;
 const JUGGLE_DX = 8;
+// Low down also further ahead: 15.1 px at 7.3 up and 9.9 at 12.7, not 15.2 at 13 (the airshots recording).
+const JUGGLE_LOW_AHEAD = 15.5;
+const JUGGLE_LOW_Z = 12.85;
 
 // Taking the ball: measured with tools/simulate.py (mount-* and lie-* plans), taken with
 // 15 whole pixels between them, not 16.
 const CAPTURE_DX = 12;
 export const CAPTURE_DZ = 1.5;
 const GROUND_CAPTURE_DX = 15;
-// A ball in flight caught by a player in the air: caught up to 13.2 px ahead and 14.0 px below,
-// missed at 15.5 px ahead and 14.1 px below.
-const AIR_CATCH_DX = 14;
-const AIR_CATCH_DZ_MIN = -14;
+// A ball in flight met by a player in the air: 14.5 px ahead and 15.7 behind, 14.0 px below, not 15.5
+// ahead or 14.1 below (how high: practice.js).
+const CARRY_AHEAD = 15;
+const CARRY_BEHIND = 15;
+const CARRY_DZ_MIN = -14;
 // Lying and pushing along: how near the ball has to be, and how low after its next move (measured
 // over the lie-* and random plans; roughly, behind him).
 const BODY_DX = 24;
-const BODY_Z = { rising: 16.2, behind: 13.6, falling: 14.6, pushing: 9.5 };
+const BODY_Z = { rising: 16.2, behind: 11.5, falling: 14.6, pushing: 9.5 };
 // Trapping: trapped up to 31.4 px recorded (judged before it moves).
-const TRAP_DX = 16;
+const TRAP_DX = 15;
 const TRAP_MAX_Z = 32;
-// A ball dropping onto the head: the top of it, how far to the side it reaches.
-export const HEAD_Z = 24;
-const HEAD_DX = 12.5;
 // Dropping onto a ball lying below: 14.8 px away landed on it, 15.6 px missed (tools/simulate.py,
 // the mount-* plans); from his height down to the ball's top while standing on it.
 const MOUNT_DX = 15;
@@ -110,21 +125,24 @@ export const REACH = {
   overhead: {
     note: 'the overhead kick in the air, tick by tick',
     fits: ({ ahead, dz }, { t }) => {
-      if (dz < (t >= OVERHEAD_LOW_FROM ? OVERHEAD_LOW_DZ_MIN : HIT_DZ_MIN)) return false;
+      if (dz < overheadLow(t, ahead > OVERHEAD_NEAR)) return false;
       if (t === 4 && dz > OVERHEAD_T4_DZ_MAX) return false;
       if (ahead >= 0) {
+        if (t > 4 && ahead <= OVERHEAD_LOW_AHEAD && dz <= OVERHEAD_LOW_AHEAD_DZ_MAX) return true;
         return ahead <= (t <= 4 ? OVERHEAD_AHEAD_EARLY : OVERHEAD_AHEAD)
-          && dz <= (ahead > OVERHEAD_NEAR ? OVERHEAD_FAR_DZ_MAX : OVERHEAD_DZ_MAX);
+          && dz <= (ahead > OVERHEAD_NEAR ? farTop(t) : OVERHEAD_DZ_MAX);
       }
       return -ahead <= OVERHEAD_BEHIND && dz <= (-ahead <= OVERHEAD_NEAR_BEHIND ? OVERHEAD_DZ_MAX : OVERHEAD_BEHIND_DZ_MAX);
     },
     shapes: ({ t }) => {
-      const low = t >= OVERHEAD_LOW_FROM ? OVERHEAD_LOW_DZ_MIN : HIT_DZ_MIN;
+      const low = overheadLow(t, false);
+      const farLow = overheadLow(t, true);
       const cap = (max) => (t === 4 ? Math.min(max, OVERHEAD_T4_DZ_MAX) : max);
       const front = t <= 4 ? OVERHEAD_AHEAD_EARLY : OVERHEAD_AHEAD;
       return [
         { ahead: [0, Math.min(front, OVERHEAD_NEAR)], dz: [low, cap(OVERHEAD_DZ_MAX)] },
-        ...(front > OVERHEAD_NEAR ? [{ ahead: [OVERHEAD_NEAR, front], dz: [low, cap(OVERHEAD_FAR_DZ_MAX)] }] : []),
+        ...(front > OVERHEAD_NEAR ? [{ ahead: [OVERHEAD_NEAR, front], dz: [farLow, cap(farTop(t))] }] : []),
+        ...(t > 4 ? [{ ahead: [OVERHEAD_NEAR, OVERHEAD_LOW_AHEAD], dz: [farLow, OVERHEAD_LOW_AHEAD_DZ_MAX] }] : []),
         { ahead: [-OVERHEAD_NEAR_BEHIND, 0], dz: [low, cap(OVERHEAD_DZ_MAX)] },
         { ahead: [-OVERHEAD_BEHIND, -OVERHEAD_NEAR_BEHIND], dz: [low, cap(OVERHEAD_BEHIND_DZ_MAX)] },
       ];
@@ -181,6 +199,12 @@ export const REACH = {
     fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= KEEP_UP_Z,
     shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, KEEP_UP_Z] }],
   },
+  // z here: where the ball moves next.
+  swing: {
+    note: 'A without the ball swings at a low one, also well ahead',
+    fits: ({ ahead, z }) => ahead >= -SWING_BEHIND && ahead <= SWING_AHEAD && z <= SWING_Z,
+    shapes: () => [{ ahead: [-SWING_BEHIND, SWING_AHEAD], z: [-Infinity, SWING_Z] }],
+  },
   header: {
     note: 'A heading up a ball that has come down to him (it must be falling)',
     fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= HEADER_Z,
@@ -193,13 +217,13 @@ export const REACH = {
   },
   juggle: {
     note: 'running under a falling ball knocks it up again (judged before either moves)',
-    fits: ({ dx, z }) => z >= 1 && z <= JUGGLE_MAX_Z && abs(dx) <= JUGGLE_DX,
-    shapes: () => [{ ahead: [-JUGGLE_DX, JUGGLE_DX], z: [1, JUGGLE_MAX_Z] }],
+    fits: ({ dx, ahead, z }) => z >= 1 && ((z <= JUGGLE_MAX_Z && abs(dx) <= JUGGLE_DX) || (z <= JUGGLE_LOW_Z && ahead >= 0 && ahead <= JUGGLE_LOW_AHEAD)),
+    shapes: () => [{ ahead: [-JUGGLE_DX, JUGGLE_DX], z: [1, JUGGLE_MAX_Z] }, { ahead: [0, JUGGLE_LOW_AHEAD], z: [1, JUGGLE_LOW_Z] }],
   },
-  catch: {
-    note: 'a ball in flight caught in the air, just ahead (judged before either moves)',
-    fits: ({ ahead, dz, z }) => z >= 1 && ahead >= 0 && ahead <= AIR_CATCH_DX && dz >= AIR_CATCH_DZ_MIN && dz <= CAPTURE_DZ,
-    shapes: () => [{ ahead: [0, AIR_CATCH_DX], dz: [AIR_CATCH_DZ_MIN, CAPTURE_DZ], z: [1, Infinity] }],
+  carry: {
+    note: 'a ball in flight met in the air goes with him (judged before either moves)',
+    fits: ({ ahead, dz, z }) => z >= 1 && ahead >= -CARRY_BEHIND && ahead <= CARRY_AHEAD && dz >= CARRY_DZ_MIN,
+    shapes: () => [{ ahead: [-CARRY_BEHIND, CARRY_AHEAD], dz: [CARRY_DZ_MIN, Infinity], z: [1, Infinity] }],
   },
   // ctx.air: in the air (from where he is) or on the ground (whole pixels, before either moved).
   take: {
@@ -207,22 +231,17 @@ export const REACH = {
     fits: ({ dx }, { air }) => abs(dx) <= (air ? CAPTURE_DX : GROUND_CAPTURE_DX),
     shapes: ({ air }) => [{ ahead: [-(air ? CAPTURE_DX : GROUND_CAPTURE_DX), air ? CAPTURE_DX : GROUND_CAPTURE_DX] }],
   },
-  // ctx.trapping: already trapping it (then no height limit).
+  // ctx.trapping: already trapping it (then no limit).
   trap: {
     note: 'trapping a ball coming down at his feet (judged before either moves)',
-    fits: ({ dx, z }, { trapping }) => (trapping || (z >= 1 && z <= TRAP_MAX_Z)) && abs(dx) <= TRAP_DX,
-    shapes: ({ trapping }) => [{ ahead: [-TRAP_DX, TRAP_DX], ...(trapping ? {} : { z: [1, TRAP_MAX_Z] }) }],
-  },
-  head: {
-    note: 'a ball dropping onto his head as he rises (it must drop below the top of it next)',
-    fits: ({ ahead, dz }) => abs(ahead) <= HEAD_DX && dz >= HEAD_Z,
-    shapes: () => [{ ahead: [-HEAD_DX, HEAD_DX], dz: [HEAD_Z, Infinity] }],
+    fits: ({ dx, z }, { trapping }) => trapping || (z >= 1 && z <= TRAP_MAX_Z && abs(dx) <= TRAP_DX),
+    shapes: ({ trapping }) => [trapping ? {} : { ahead: [-TRAP_DX, TRAP_DX], z: [1, TRAP_MAX_Z] }],
   },
   // rel.dz here: the ball's (lying) height from him, minus his height.
   mount: {
     note: 'dropping onto a ball lying below lands on it',
-    fits: ({ dx, dz }) => abs(dx) <= MOUNT_DX && dz < 0 && dz >= -RIDE_Z,
-    shapes: () => either(MOUNT_DX, [-RIDE_Z, 0]),
+    fits: ({ dx, dz }) => abs(dx) <= MOUNT_DX && dz < 0 && dz > -RIDE_Z - 1,
+    shapes: () => either(MOUNT_DX, [-RIDE_Z - 1, 0]),
   },
 };
 
