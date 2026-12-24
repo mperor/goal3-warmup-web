@@ -67,14 +67,9 @@ const PASS_TARGET = { x: 2.4, depth: 160, reach: 172 };
 const AIMED_PASS_SPEED = 6;
 const GRAVITY = 0.5;
 const DIAGONAL_PASS = { v: 0x2cc / 256, vz: 5.75 };
-// B with the ball and Up or Down: the shot curves into the depth, 0.5 px/tick more on each of its
-// first ticks (vy before the first; measured once each way, the ball-*-b plans).
-const SHOT_CURVE = {
-  up: { vx: 8, vy: 0, step: -0.5, ticks: 7 },
-  down: { vx: 0x7f8 / 256, vy: 0x78 / 256, step: 0.5, ticks: 8 },
-  downAhead: { vx: 8, vy: 0, step: 0.5, ticks: 8 },
-};
-const OVERHEAD_T4_DZ_MAX = 7.5;
+// B with the ball and Down, but not Right: the shot starts into the depth already, a little slower
+// ahead (the ball-*-d-b plans). From there on it is steered like any shot (ball.js).
+const SHOT_DOWN = { vx: 0x7f8 / 256, vy: 0x78 / 256 };
 // Bouncing off the head: the roll off it (the reach: reach.js).
 const HEAD_FAR = 12;
 const HEAD_DRIFT = 0.5;
@@ -133,7 +128,7 @@ function release(s) {
   relate(s, 'free');
   s.noCapture = NO_CAPTURE_TICKS;
   s.ball.vy = 0;
-  s.ball.curve = null;
+  s.ball.shot = false;
 }
 
 // Whether the kick in the air under way reaches the ball (reach.js).
@@ -159,6 +154,7 @@ function shoot(s, dir, by) {
   b.vx = SHOT_SPEED * dir;
   b.vz = 0;
   b.hang = SHOT_HANG_TICKS + 1; // counted down on the shot tick already
+  b.shot = true;
 }
 
 function chip(s, by) {
@@ -258,11 +254,14 @@ function applyEvent(s, e) {
     b.vx = plain ? TOSS_VX[p.action.name] * sign(p) : TOSS_TURNED_VX;
     b.vz = TOSS_VZ;
   } else if (event === 'pass' && p.hasBall) {
-    note(s, 'kick', p.kick.vertical ? `pass ${p.kick.vertical}` : 'pass');
+    // What is held as the ball leaves the foot counts, not as the kick started (the original,
+    // tools/simulate.py: the pass-turned and pass-late-down plans).
+    const { prevDir: dir, upDown: v } = p.input;
+    const way = dir || sign(p);
+    note(s, 'kick', v ? `pass ${v}` : 'pass');
     release(s);
-    const v = p.kick.vertical;
     const dx = PASS_TARGET.x - b.x;
-    const aimed = v === 'up' && (p.kick.dir === 0 ? Math.abs(dx) <= PASS_TARGET.reach : p.kick.dir < 0 && dx <= 0);
+    const aimed = v === 'up' && (dir === 0 ? Math.abs(dx) <= PASS_TARGET.reach : dir < 0 && dx <= 0);
     if (aimed) {
       // Never flatter than 45°.
       const ax = Math.max(-PASS_TARGET.depth, Math.min(PASS_TARGET.depth, dx));
@@ -272,11 +271,11 @@ function applyEvent(s, e) {
       b.vz = (Math.ceil(Math.hypot(dx, PASS_TARGET.depth) / AIMED_PASS_SPEED) * GRAVITY) / 2;
       s.ballSteps = 0;
     } else if (v) {
-      b.vx = DIAGONAL_PASS.v * sign(p);
+      b.vx = DIAGONAL_PASS.v * way;
       b.vy = DIAGONAL_PASS.v * (v === 'up' ? -1 : 1);
       b.vz = DIAGONAL_PASS.vz;
     } else {
-      b.vx = CHIP_VX * sign(p);
+      b.vx = CHIP_VX * way;
       b.vz = PASS_VZ;
     }
     b.hang = 0;
@@ -290,12 +289,8 @@ function applyEvent(s, e) {
     b.hang = 0;
   } else if (event === 'shot' && p.hasBall) {
     groundShot(s, 'shot');
-    const curve = p.kick.vertical && SHOT_CURVE[p.kick.vertical === 'up' ? 'up' : p.kick.dir > 0 ? 'downAhead' : 'down'];
-    if (curve) {
-      b.vx = curve.vx;
-      b.vy = curve.vy;
-      b.curve = { step: curve.step, ticks: curve.ticks };
-    }
+    // Read as the ball leaves the foot, as for the pass (tools/simulate.py: shot-late-down).
+    if (p.input.upDown === 'down' && p.input.prevDir <= 0) Object.assign(b, SHOT_DOWN);
   } else if (event === 'strike' && !p.hasBall) {
     strike(s, e.kind, e.t);
   } else if (event === 'dive' && !p.hasBall && REACH.dive.fits(relation(p, b), { backward: Math.sign(p.vx) === -sign(p) })) {
@@ -487,7 +482,8 @@ function withPlayer(s, before) {
 // The ball on its own: flying, bouncing, rolling.
 function byItself(s) {
   const b = s.ball;
-  for (let i = 0; i < s.ballSteps; i++) if (tickBall(b)) note(s, 'bounce');
+  const steer = { up: -1, down: 1 }[s.player.input.upDown] ?? 0;
+  for (let i = 0; i < s.ballSteps; i++) if (tickBall(b, steer)) note(s, 'bounce');
   // A lifted ball is let drop to the ground before it can be trapped.
   if (s.lifted && b.grounded) s.lifted = false;
   s.ballSteps = s.ballSteps === 0 ? 2 : 1;
@@ -546,11 +542,13 @@ function takeOrTrap(s, before, input) {
   if (trapping && !wasTrapping) {
     // Low it is stopped with the foot, higher with the thigh. Taken before either moves this tick:
     // the player turns to the ball and brakes, the ball stops falling and rises a little, then is
-    // carried along the way he was going (or towards him from standing).
+    // carried along the way he was going; from standing to the right if it was ahead of him, to the
+    // left if behind, whichever way he faced (tools/simulate.py: the airhit-* and ball-left--ab plans).
+    const ahead = tdx * sign(p);
     startTrap(p, { low: tz < TRAP_FOOT_Z, facing: tdx < 0 ? 'left' : 'right', x: playerX, vx: playerVx });
     // A ball coming in from the side is pulled in to him instead.
     const carry = ballVx === 0 || s.contact.kind === 'juggled';
-    relate(s, 'trapped', { carry, dir: Math.sign(playerVx) || -Math.sign(tdx) });
+    relate(s, 'trapped', { carry, dir: Math.sign(playerVx) || Math.sign(ahead) });
     b.vx = carry ? p.vx + TRAP_PULL * s.contact.dir : 0;
     b.x = ballX + b.vx;
     b.z = ballZ + TRAP_PULL;

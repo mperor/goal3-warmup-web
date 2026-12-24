@@ -146,6 +146,15 @@ PLANS = {
     # kick (the original passes plainly, the game lobs into the depth).
     "dive-high-ball-far": (130, [(20, 24, "A"), (61, 107, "R"), (86, 88, "AB"), (99, 101, "B")]),
     "pass-up-let-go": (130, [(20, 22, "BR"), (72, 95, "U"), (92, 96, "A")]),
+    # The direction and Up or Down of a pass or a shot count as the ball leaves the foot, pressed after
+    # the button too: a pass back the other way, one into the depth, a curved shot (Up let go first).
+    "pass-turned": (130, [(24, 26, "A"), (30, 60, "L")]),
+    "pass-late-down": (130, [(24, 26, "A"), (34, 60, "D")]),
+    "shot-late-down": (130, [(24, 26, "B"), (28, 36, "U"), (38, 70, "D")]),
+    # A shot curves only while Up or Down is held: let go early, let go and pressed again, turned.
+    "shot-curve-let-go": (300, [(20, 87, "U"), *tap(60, "B", 2)]),
+    "shot-curve-again": (300, [(20, 87, "U"), (93, 140, "U"), *tap(60, "B", 2)]),
+    "shot-curve-turned": (300, [(20, 87, "U"), (87, 140, "D"), *tap(60, "B", 2)]),
     # B with Right walking after a high pass: Right let go before the next tick (a volley), held on
     # through it (a dive); and under a ball lifted right above him, held on (a dive too).
     "dive-let-go": (130, [(20, 24, "A"), (61, 103, "R"), (99, 101, "B")]),

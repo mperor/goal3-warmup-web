@@ -36,6 +36,25 @@ test('A with the ball passes it: a kick, it flies off forward, and it cannot be 
   assert.ok(next.every((t) => !t.hasBall), 'not his again on the next ticks');
 });
 
+test('a pass goes the way held as the ball leaves the foot, not the way held with A', () => {
+  const kick = firstWith(play([...tap(24, 'A'), [30, 60, 'L']], 100), 'kick');
+  assert.equal(kick.ball.vx, -3);
+  const deep = firstWith(play([...tap(24, 'A'), [34, 60, 'D']], 100), 'kick');
+  assert.equal(deep.ball.vx, 0x2cc / 256);
+});
+
+// Standing, facing right, a lifted ball dropping to him: walked under it by `steps` frames first.
+for (const [where, steps, way] of [['ahead of him goes on to the right', 3, 1], ['behind him to the left', 15, -1]]) {
+  test(`trapped from standing, a ball ${where}`, () => {
+    const trap = [];
+    runPlan([...tap(30, 'AB'), [49, 49 + steps, 'R']], 200, (s) => {
+      if (s.contact.kind === 'trapped') trap.push(s);
+      if (trap.length === 1) trap.vx ??= s.ball.vx;
+    });
+    assert.equal(trap.vx, 0.5 * way);
+  });
+}
+
 test('A+B standing with the ball lifts it straight up; it comes back down to him', () => {
   const ticks = play(tap(31, 'AB'), 300);
   const lifted = ticks.find((t) => t.action === 'lift' && !t.hasBall);

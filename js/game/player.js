@@ -134,8 +134,6 @@ export function createPlayer(x) {
     },
     // A or B alone waiting out the A+B window before it acts.
     press: { button: null, dir: 0, facing: 0, queued: false, released: false },
-    // The kick the window let go: the direction and Up or Down held with it.
-    kick: { dir: 0, vertical: null },
     run: {
       dir: 0,
       ticks: 0,
@@ -689,14 +687,11 @@ const kickReady = (p) => p.press.button && (p.mode === 'walk' || p.mode === 'run
   && (since(p, p.input.abTick) > AB_WINDOW_TICKS || p.press.released || (p.press.button === 'ab' && p.press.queued));
 
 // The A+B window has passed with one button: the caller picks the action ({ type: 'groundKick', button }).
-// The kick faces the direction held with the button, even if a skid came in between; that
-// direction, and Up or Down held as the kick goes (the original, tools/simulate.py: the
-// pass-up-let-go plan), stay in kick.dir and kick.vertical for the caller.
+// The kick faces the direction held with the button, even if a skid came in between; where the ball
+// goes is read as it leaves the foot (practice.js, 'pass' and 'shot').
 function kick(p) {
   const event = { type: 'groundKick', button: p.press.button === 'a' ? 'a' : 'b' };
   if (p.press.dir !== 0) p.facing = p.press.dir < 0 ? 'left' : 'right';
-  p.kick.dir = p.press.dir;
-  p.kick.vertical = p.input.upDown;
   p.mode = 'walk';
   p.press.button = null;
   return event;
