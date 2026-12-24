@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -9,11 +9,11 @@
   24 U   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
   27 U   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
   30 UAB P 121 4 air r pose 7r ball | B 133 4 v 0 0 f0 | jump
-  33 UAB P 121 7.500 air r pose 7r ball | B 133 7 v 0 0 f0
+  33 U   P 121 7.500 air r pose 7r ball | B 133 7 v 0 0 f0
   36 U   P 121 10.500 air r pose 7r ball | B 133 10 v 0 0 f0
   39 U   P 121 13 air r pose 7r ball | B 133 13 v 0 0 f0
   42 UA  P 121 17 air/jumpKick r pose 7r ball | B 133 17 v 0 0 f0
-  45 UA  P 121 20.500 air/jumpKick r pose 7r ball | B 133 20 v 0 0 f0
+  45 U   P 121 20.500 air/jumpKick r pose 7r ball | B 133 20 v 0 0 f0
   48 U   P 121 23.500 air/jumpKick r pose 8r ball | B 133 23 v 0 0 f0
   51 U   P 121 26 air/jumpKick r pose 8r | B 133 23 v -3.794 7.750 f0 | kick
   54 U   P 121 28 air/jumpKick r pose 8r | B 125.412 38 v -3.794 6.750 f3
@@ -75,7 +75,7 @@
  222 -   P 121 0 walk r pose 0r | B 55.586 0.844 v 1.645 -0.813 f4
  225 -   P 121 0 walk r pose 0r | B 57.230 0.031 v 1.645 -1.313 f4
  228 -   P 121 0 walk r pose 0r | B 58.875 0.719 v 1.645 -1.813 f4
- 231 -   P 121 0 walk r pose 0r | B 58.875 0.719 v 1.492 0 f4
+ 231 -   P 121 0 walk r pose 0r | B 58.875 0.719 v 1.492 0 f4 | bounce
  234 -   P 121 0 walk r pose 0r | B 60.234 0.719 v 1.359 0 f1
  237 -   P 121 0 walk r pose 0r | B 61.472 0.719 v 1.238 0 f1
  240 -   P 121 0 walk r pose 0r | B 62.601 0.719 v 1.129 0 f1

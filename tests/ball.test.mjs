@@ -49,8 +49,8 @@ test('dropped, it bounces lower each time and settles on the ground', () => {
 test('coming down at 2 px/tick it settles; just above, it bounces with no speed up left', () => {
   const at2 = ball({ z: 0.97, vx: 1, vz: -2 });
   const above = ball({ z: 0.97, vx: 1, vz: -513 / 256 });
-  assert.equal(tickBall(at2), false);
-  assert.equal(tickBall(above), true);
+  assert.equal(tickBall(at2), 'settle');
+  assert.equal(tickBall(above), 'bounce');
   assert.equal(at2.vz, 0);
   assert.equal(at2.x, 100, 'does not move as it settles');
   assert.ok(above.vz <= -0.5 && above.vz > -0.51, `falls on, vz ${above.vz}`);

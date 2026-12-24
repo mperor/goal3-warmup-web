@@ -7,14 +7,14 @@ import { doubleTap, runPlan, tap } from './harness.mjs';
 
 const IDLE = { left: false, right: false, up: false, down: false, a: false, b: false };
 
-// Every tick as { frame, mode, action, hasBall, ball: {x, z, vx, vz}, sounds }.
+// Every tick as { frame, mode, action, hasBall, ball: {x, z, vx, vz}, sounds, events }.
 function play(plan, frames) {
   const ticks = [];
   runPlan(plan, frames, (s, { frame }) => {
     const { player: p, ball: b } = s;
     ticks.push({
       frame, mode: p.mode, action: p.action?.name ?? null, hasBall: p.hasBall, x: p.x,
-      ball: { x: b.x, z: b.z, vx: b.vx, vz: b.vz }, sounds: [...s.sounds],
+      ball: { x: b.x, z: b.z, vx: b.vx, vz: b.vz }, sounds: [...s.sounds], events: s.events.map((e) => e.type),
     });
   });
   return ticks;
@@ -65,13 +65,13 @@ test('A+B standing with the ball lifts it straight up; it comes back down to him
   assert.equal(lifted.ball.vx, 0);
   const top = Math.max(...ticks.map((t) => t.ball.z));
   assert.ok(top > 60, `goes up high (${top} px)`);
-  const back = firstWith(ticks, 'pickup', lifted.frame);
+  const back = ticks.find((t) => t.frame >= lifted.frame && t.events.includes('pickup'));
   assert.ok(back, 'taken back');
 });
 
 test('A as the lifted ball drops to his foot knocks it up again', () => {
   const ticks = play([[40, 70, 'R'], ...tap(120, 'AB'), ...tap(208, 'A')], 330);
-  const keepUp = ticks.find((t) => t.action === 'keepUp' && t.sounds.includes('kick'));
+  const keepUp = ticks.find((t) => t.action === 'keepUp' && t.events.includes('kick'));
   assert.ok(keepUp, 'a kick while keeping it up');
   assert.ok(keepUp.ball.vz > 0, 'the ball goes up again');
   assert.equal(keepUp.hasBall, false);
@@ -79,7 +79,7 @@ test('A as the lifted ball drops to his foot knocks it up again', () => {
 
 test('A at a ball high above him heads it up as it comes down to him', () => {
   const ticks = play([...tap(31, 'AB'), ...tap(103, 'A')], 160);
-  const kick = ticks.find((t) => t.action === 'header' && t.sounds.includes('kick'));
+  const kick = ticks.find((t) => t.action === 'header' && t.events.includes('kick'));
   assert.ok(kick, 'met by the header');
   assert.ok(kick.ball.vz > 0 && kick.ball.vx === 0, 'straight up');
 });
@@ -125,13 +125,11 @@ test('the ball hits the ground with a bounce sound after a pass', () => {
   assert.ok(firstWith(ticks, 'bounce', 30));
 });
 
-test('the record of a tick says what made each kick and where the ball was; the sounds come from it', () => {
+test('the record of a tick says what made each kick and where the ball was', () => {
   const plan = [...tap(31, 'AB'), ...tap(115, 'A'), ...tap(181, 'AB'), ...tap(190, 'B')];
   const events = [];
   runPlan(plan, 330, (s) => {
     events.push(...s.events);
-    // Every kind of event so far has the sound of its name, in the order they happened.
-    assert.deepEqual(s.sounds, s.events.map((e) => e.type));
   });
   const keepUp = events.find((e) => e.type === 'kick' && e.by === 'keepUp');
   const overhead = events.find((e) => e.type === 'shot' && e.by === 'overhead');
@@ -154,3 +152,24 @@ test('A+B while trapping a ball at the thigh, the way he faces held: he takes it
   assert.ok(trapped.ball.z > 16, `trapped at the thigh (${trapped.ball.z} px up)`);
 });
 
+
+// The sounds of the original, logged over plans of tools/simulate.py (here a frame earlier, see
+// docs/fidelity.md) from their fifth frame on: frame, then the sounds.
+const SOUNDS = {
+  'keep-up-overhead': [[...tap(30, 'AB'), ...tap(114, 'A', 3), ...tap(180, 'AB', 3), ...tap(189, 'B', 3)], 230,
+    '126 touch, 180 jump, 216 shot'],
+  'kick-high-a-24': [[...tap(30, 'AB'), ...tap(102, 'A', 3)], 200, '117 touch'],
+  'mount-walk-51': [[...tap(9, 'A'), [299, 410, 'R'], ...tap(350, 'AB')], 400,
+    '24 kick, 126 bounce, 195 bounce, 219 bounce, 228 bounce, 351 jump, 387 mount'],
+  'mount-walk-72': [[...tap(9, 'A'), [299, 431, 'R'], ...tap(371, 'AB')], 430,
+    '24 kick, 126 bounce, 195 bounce, 219 bounce, 228 bounce, 372 jump, 381 touch, 420 land'],
+  'feint-u-tap': [[...doubleTap(29, 'U'), ...tap(47, 'U', 4)], 125,
+    '45 dribble, 48 dribble, 57 trick, 69 dribble, 72 dribble, 93 dribble, 96 dribble, 117 dribble, 120 dribble'],
+  'airhit-0-110': [tap(30, 'AB'), 150, '135 bounce+touch'],
+};
+for (const [name, [plan, frames, sounds]] of Object.entries(SOUNDS)) {
+  test(`the sounds of ${name} are the original's`, () => {
+    const heard = play(plan, frames).filter((t) => t.frame > 3 && t.sounds.length).map((t) => `${t.frame} ${t.sounds.join('+')}`);
+    assert.equal(heard.join(', '), sounds);
+  });
+}

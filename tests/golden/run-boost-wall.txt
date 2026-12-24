@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -13,16 +13,16 @@
   36 R   P 136.188 0 run r pose 0r ball | B 150 0 v 3.500 0 f1
   39 R   P 139.688 0 run r pose 0r ball | B 154 0 v 3.500 0 f1
   42 R   P 143.188 0 run r pose 3r ball | B 158 0 v 3.500 0 f5
-  45 R   P 146.688 0 run r pose 3r ball | B 158 0 v 3.500 0 f5
-  48 R   P 150.188 0 run r pose 0r ball | B 162 0 v 3.500 0 f3
+  45 R   P 146.688 0 run r pose 3r ball | B 158 0 v 3.500 0 f5 | dribble
+  48 R   P 150.188 0 run r pose 0r ball | B 162 0 v 3.500 0 f3 | dribble
   51 R   P 153.688 0 run r pose 0r ball | B 166 0 v 3.500 0 f3
   54 R   P 157.188 0 run r pose 3r ball | B 170 0 v 3.500 0 f4
   57 R   P 160.688 0 run r pose 3r ball | B 174 0 v 3.500 0 f4
   60 R   P 164.188 0 run r pose 0r ball | B 178 0 v 3.500 0 f1
   63 R   P 167.688 0 run r pose 0r ball | B 182 0 v 3.500 0 f1
   66 R   P 171.188 0 run r pose 3r ball | B 186 0 v 3.500 0 f5
-  69 R   P 174.688 0 run r pose 3r ball | B 186 0 v 3.500 0 f5
-  72 R   P 178.188 0 run r pose 0r ball | B 190 0 v 3.500 0 f3
+  69 R   P 174.688 0 run r pose 3r ball | B 186 0 v 3.500 0 f5 | dribble
+  72 R   P 178.188 0 run r pose 0r ball | B 190 0 v 3.500 0 f3 | dribble
   75 R   P 181.688 0 run r pose 0r ball | B 194 0 v 3.500 0 f3
   78 -   P 185.188 0 run r pose 3r ball | B 198 0 v 3.500 0 f4
   81 R   P 188.688 0 run r pose 3r ball | B 202 0 v 3.500 0 f4

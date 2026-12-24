@@ -37,13 +37,17 @@ SEAM_FRAMES = 120        # writes that must match one period later after the loo
 MUSIC_RUN = MUSIC_START + 3 * LOOP_FRAMES
 
 PASS = [(1000, 1003, {"a": True})]
+AB = {"a": True, "b": True}
 # name: (frames to run, plan of (from, to, buttons))
 RUNS = {
     "idle": (1500, []),
     "pass": (1500, PASS),                                     # A with the ball: kick, then the ball bounces
     "shot": (1500, [(1000, 1003, {"b": True})]),              # B with the ball
     "pass-jump": (1500, PASS + [(1300, 1304, {"a": True, "b": True})]),
-    "pass-run": (1500, PASS + [(1300, 1303, {"right": True}), (1306, 1340, {"right": True})]),
+    "run": (1100, [(869, 871, {"right": True}), (928, 931, {"right": True}), (936, 940, {"right": True}), (944, 948, {"right": True})]),  # and a boost
+    "header": (1100, [(880, 882, AB), (952, 955, {"a": True})]),       # lifted, then headed
+    "flick": (1100, [(1000, 1039, {"right": True}), (1021, 1023, {**AB, "right": True})]),
+    "mount": (1500, [(859, 861, {"a": True}), (1149, 1260, {"right": True}), (1200, 1202, {**AB, "right": True})]),
 }
 # effect: (run, run it is compared with, first frame, last frame, and which channels it plays on where
 # others differ too); found by diffing the runs
@@ -54,7 +58,10 @@ SFX = {
     "bounce": ("pass", "idle", 1186, 1194),
     "jump": ("pass-jump", "pass", 1300, 1309),
     "land": ("pass-jump", "pass", 1348, 1354),
-    "pickup": ("pass-run", "pass", 1375, 1396),  # running into the ball and taking it
+    "dribble": ("run", "idle", 943, 963),        # running with the ball: one tap of the two (a boost has none)
+    "touch": ("header", "idle", 967, 975, ("noise",)),  # the ball met with the head, the foot or the body
+    "trick": ("flick", "idle", 1021, 1026, ("noise",)),  # a flick, or a feint
+    "mount": ("mount", "idle", 1237, 1245, ("p2",)),     # dropping onto the ball
 }
 
 CHANNELS = {"p1": range(0x00, 0x04), "p2": range(0x04, 0x08), "tri": range(0x08, 0x0C),

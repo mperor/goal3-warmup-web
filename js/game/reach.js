@@ -107,9 +107,9 @@ const BODY_Z = { rising: 16.2, behind: 11.5, falling: 14.6, pushing: 9.5 };
 const TRAP_DX = 15;
 const TRAP_MAX_Z = 32;
 // Dropping onto a ball lying below: 14.8 px away landed on it, 15.6 px missed (tools/simulate.py,
-// the mount-* plans); from his height down to the ball's top while standing on it.
+// the mount-* plans); from less than this high above it (at 14 he does, at 15 not yet).
 const MOUNT_DX = 15;
-const RIDE_Z = 13;
+const MOUNT_Z = 15;
 
 const either = (d, dz) => [{ ahead: [-d, d], dz }];
 const abs = Math.abs;
@@ -240,8 +240,8 @@ export const REACH = {
   // rel.dz here: the ball's (lying) height from him, minus his height.
   mount: {
     note: 'dropping onto a ball lying below lands on it',
-    fits: ({ dx, dz }) => abs(dx) <= MOUNT_DX && dz < 0 && dz > -RIDE_Z - 1,
-    shapes: () => either(MOUNT_DX, [-RIDE_Z - 1, 0]),
+    fits: ({ dx, dz }) => abs(dx) <= MOUNT_DX && dz < 0 && dz > -MOUNT_Z,
+    shapes: () => either(MOUNT_DX, [-MOUNT_Z, 0]),
   },
 };
 

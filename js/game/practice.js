@@ -117,8 +117,19 @@ function relate(s, kind, data = {}) {
 
 const sign = (p) => (p.facing === 'left' ? -1 : 1);
 
-// The sound effect of each kind of event; the others make none.
-const SOUNDS = { kick: 'kick', shot: 'shot', bounce: 'bounce', jump: 'jump', land: 'land', pickup: 'pickup' };
+// The sound effect of each kind of event; the others make none (the original's, logged over all the plans of
+// tools/simulate.py). In this order when there are more on one tick: a later one is heard over an earlier one.
+const SOUNDS = { land: 'land', bounce: 'bounce', settle: 'bounce', dribble: 'dribble', trick: 'trick', kick: 'kick', shot: 'shot', jump: 'jump' };
+// These sound on the tick before what they do shows.
+const SOUNDS_AHEAD = { touch: 'touch', mount: 'mount', swing: 'kick' };
+const SOUND_ORDER = ['land', 'bounce', 'dribble', 'trick', 'touch', 'mount', 'kick', 'shot', 'jump'];
+// Kicks without a kick's sound: keeping the ball up is a touch, one off a ball lying there sounds
+// ahead, a push at it lying on the ground is silent.
+const OTHER_KICKS = ['keepUp', 'keepUpBehind', 'header', 'juggle', 'swing', 'crawl'];
+// Running with the ball he taps it on two ticks out of this many.
+const DRIBBLE_TICKS = 8;
+// A feint sounds as he stops.
+const FEINT_STOP_TICK = 3;
 
 // How far apart in whole pixels.
 const pixels = (from, to) => Math.floor(to) - Math.floor(from);
@@ -245,15 +256,15 @@ function toss(s, vz) {
   b.vz = vz - high / TOSS_TICKS;
 }
 
-// A pass, from the ground or a little lower in the air.
-function pass(s, air = false) {
+// A pass, from the ground or a little lower in the air; late: off a ball lying there without being his.
+function pass(s, { air = false, late = false } = {}) {
   const { player: p, ball: b } = s;
   const less = air ? AIR_PASS_LESS_VZ : 0;
   // What is held as the ball leaves the foot counts, not as the kick started (the original,
   // tools/simulate.py: the pass-turned and pass-late-down plans).
   const { prevDir: dir, upDown: v } = p.input;
   const way = dir || sign(p);
-  note(s, 'kick', air ? 'jumpKick' : v ? `pass ${v}` : 'pass');
+  note(s, 'kick', air ? 'jumpKick' : late ? 'swing' : v ? `pass ${v}` : 'pass');
   release(s);
   const dx = PASS_TARGET.x - b.x;
   const aimed = v === 'up' ? (dir === 0 ? Math.abs(dx) <= PASS_TARGET.reach : dir < 0 && dx <= 0)
@@ -289,7 +300,7 @@ function applyEvent(s, e) {
     b.vx = 0;
     b.vz = 8;
   } else if (event === 'jumpKick' && p.hasBall) {
-    pass(s, true);
+    pass(s, { air: true });
   } else if (event === 'flickUp' && s.contact.from === 'ride') {
     const { frac } = s.contact;
     relate(s, 'free');
@@ -309,11 +320,12 @@ function applyEvent(s, e) {
   } else if (event === 'toss' && (p.hasBall || s.contact.kind === 'carried')) {
     toss(s, TOSS_VZ);
   } else if ((event === 'pass' && (p.hasBall || (b.z >= 1 && swingReaches(p, b)) || s.contact.from === 'trapKick')) || (event === 'swing' && !p.hasBall && s.noCapture === 0 && swingReaches(p, b))) {
-    pass(s);
+    pass(s, { late: event === 'swing' });
   } else if (!p.hasBall && b.vz < 0 && ((event === 'keepUp' && REACH.keepUp.fits(relation(p, b)))
     || (event === 'header' && REACH.header.fits(relation(p, b))))) {
     struck(s);
     note(s, 'kick', p.action?.name ?? 'keepUp');
+    note(s, 'touch', p.action?.name ?? 'keepUp');
     s.lifted = true;
     b.vx = 0;
     b.vy = 0;
@@ -373,6 +385,7 @@ function carry(s, { playerZ, ballX, ballZ, ballVz, reachable }) {
   b.shot = false;
   b.grounded = false;
   const dz = ballZ - playerZ;
+  note(s, 'touch', 'carry');
   if (Math.floor(ballZ) - Math.floor(playerZ) < 1) {
     b.z = Math.floor(p.z) + (b.z - Math.floor(b.z));
     catchBall(p);
@@ -399,6 +412,7 @@ function juggle(s, { playerX, playerVx, ballX, ballZ, ballVz, wasRunning }) {
   if (s.juggleWait > 0) s.juggleWait -= 1;
   if (running && wasRunning && !s.juggleWait && !b.wild && s.contact.kind !== 'trapped' && ballVz <= JUGGLE_MAX_VZ && REACH.juggle.fits({ dx: ballX - playerX, ahead: (ballX - playerX) * Math.sign(playerVx), z: ballZ })) {
     note(s, 'kick', 'juggle');
+    note(s, 'touch', 'juggle');
     relate(s, 'juggled');
     s.juggleWait = JUGGLE_EVERY_TICKS;
     runOn(p);
@@ -419,7 +433,7 @@ function juggle(s, { playerX, playerVx, ballX, ballZ, ballVz, wasRunning }) {
   }
   // Slowed to a walk it stays with him until it can be knocked up, or trapped, again.
   if (!running && !(p.mode === 'walk' && !p.action && s.juggleWait > 0)) return false;
-  for (let i = 0; i < s.ballSteps; i++) if (tickBall(b)) note(s, 'bounce');
+  moveBall(s);
   s.ballSteps = 1;
   const vx = along();
   b.x += vx - b.vx;
@@ -427,18 +441,41 @@ function juggle(s, { playerX, playerVx, ballX, ballZ, ballVz, wasRunning }) {
   return true;
 }
 
+// The ball's own moves of this tick.
+function moveBall(s, steer) {
+  for (let i = 0; i < s.ballSteps; i++) {
+    const met = tickBall(s.ball, steer);
+    if (met) note(s, met);
+  }
+}
+
 // Advances one logic tick. s.events is what happened in it ({ type, by, dx, dz }: 'kick', 'shot',
-// 'bounce', 'jump', 'land', 'pickup'), s.sounds the sound effects that go with them.
+// 'bounce', 'settle', 'touch', 'jump', 'land', 'mount', 'pickup', 'dribble', 'trick'), s.sounds the sound effects
+// to play on it.
 export function tickPractice(s, input) {
+  happen(s, input);
+  const played = s.events.filter((e) => !(e.type === 'kick' && OTHER_KICKS.includes(e.by))).map((e) => SOUNDS[e.type]);
+  // What comes on the next tick if nothing changes on the pad.
+  const next = structuredClone(s);
+  happen(next, input);
+  played.push(...next.events.map((e) => SOUNDS_AHEAD[e.by === 'swing' ? 'swing' : e.type]));
+  // Taken as it comes down, the ball does not sound.
+  const taken = s.events.some((e) => e.type === 'pickup');
+  s.sounds = SOUND_ORDER.filter((name) => played.includes(name) && !(taken && name === 'bounce'));
+}
+
+function happen(s, input) {
   const p = s.player;
   const before = { mode: p.mode, landed: p.dive.landed, hasBall: p.hasBall };
   s.events = [];
   step(s, input);
   if (p.mode === 'air' && before.mode !== 'air' && p.vz > 0) note(s, 'jump');
-  if (before.mode === 'air' && p.mode === 'land') note(s, 'land', 'jump');
+  if (before.mode === 'air' && p.mode === 'land') note(s, p.onBall ? 'mount' : 'land', 'jump');
   else if (p.mode === 'dive' && p.dive.landed && !before.landed) note(s, 'land', 'dive');
   if (p.hasBall && !before.hasBall) note(s, 'pickup');
-  s.sounds = s.events.map((e) => SOUNDS[e.type]).filter(Boolean);
+  if (p.hasBall && isRunning(p) && p.tick % DRIBBLE_TICKS < 2) note(s, 'dribble');
+  if (p.action?.name === 'flick' && p.action.t === 1) note(s, 'trick', 'flick');
+  if (p.action?.name === 'feint' && p.action.t === FEINT_STOP_TICK + 1) note(s, 'trick', 'feint');
 }
 
 // One tick, phase by phase, in the order the original works in. What the reach checks need from
@@ -581,7 +618,7 @@ function body(s, { playerX, ballX, ballZ, ballVz }) {
 function byItself(s) {
   const b = s.ball;
   const steer = { up: -1, down: 1 }[s.player.input.upDown] ?? 0;
-  for (let i = 0; i < s.ballSteps; i++) if (tickBall(b, steer)) note(s, 'bounce');
+  moveBall(s, steer);
   // Flicked off a ride it stays there until the foot takes it up.
   if (s.contact.from === 'ride') b.z = RIDE_RELEASE_Z;
   // A lifted ball is let drop to the ground before it can be trapped.
@@ -614,6 +651,7 @@ function takeOrTrap(s, before, input) {
   if (s.noCapture === 0 && !kicking && (near || fromTrap) && reached) {
     if (p.mode === 'air' && b.z < 1) {
       // Taken up from the ground: on this tick it goes with the player.
+      note(s, 'touch', 'take');
       const vx = p.vx + drawn(p, ballX);
       Object.assign(b, { x: ballX + vx, z: Math.floor(p.z) + (b.z - Math.floor(b.z)), vx, vz: p.vz });
     }
@@ -645,6 +683,7 @@ function takeOrTrap(s, before, input) {
     // Low it is stopped with the foot, higher with the thigh. Taken before either moves this tick:
     // the player turns to the ball and brakes, the ball stops falling and rises a little, then is
     // drawn along with him (tools/simulate.py: the airhit-* and ball-left--ab plans).
+    note(s, 'touch', 'trap');
     startTrap(p, { low: tz < TRAP_FOOT_Z, facing: tdx < 0 ? 'left' : 'right', x: playerX, vx: playerVx });
     // Ahead of him is the way he was going, though he turns to face the ball.
     relate(s, 'trapped', { way: Math.sign(playerVx) || sign(p) });
