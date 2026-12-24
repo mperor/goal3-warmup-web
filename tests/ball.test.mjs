@@ -46,6 +46,31 @@ test('dropped, it bounces lower each time and settles on the ground', () => {
   assert.ok(b.z < 1, `lies a fraction up at most, z ${b.z}`);
 });
 
+test('coming down at 2 px/tick it settles; just above, it bounces with no speed up left', () => {
+  const at2 = ball({ z: 0.97, vx: 1, vz: -2 });
+  const above = ball({ z: 0.97, vx: 1, vz: -513 / 256 });
+  assert.equal(tickBall(at2), false);
+  assert.equal(tickBall(above), true);
+  assert.equal(at2.vz, 0);
+  assert.equal(at2.x, 100, 'does not move as it settles');
+  assert.ok(above.vz < -0.5 && above.vz > -0.51, `falls on, vz ${above.vz}`);
+  assert.ok(above.x > 100, 'goes on');
+});
+
+test('a shot is steered into the depth while Up or Down is held, to -3.5 or 4, not off a wall', () => {
+  const steered = (steers, props) => {
+    const b = ball({ vx: 8, z: 8, hang: 14, shot: true, grounded: false, x: 20, ...props });
+    steers.forEach((steer) => tickBall(b, steer));
+    return b.vy;
+  };
+  assert.equal(steered([-1, -1, 0, 0]), -1, 'let go, it keeps what it has');
+  assert.equal(steered(Array(12).fill(-1)), -3.5);
+  assert.equal(steered(Array(12).fill(1)), 4);
+  assert.equal(steered([-1, -1, 1, 1, 1]), 0.5, 'turned back');
+  assert.equal(steered([1, 1], { x: 256 }), 0, 'met the wall');
+  assert.equal(steered([1, 1], { shot: false }), 0, 'not a shot');
+});
+
 test('the left wall turns it below x 8: at 8.0 it flies on, at 7.48 it turns', () => {
   const at8 = ball({ x: 8, vx: -1, z: 10, grounded: false });
   const below = ball({ x: 7.48, vx: -1, z: 10, grounded: false });

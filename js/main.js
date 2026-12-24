@@ -28,6 +28,7 @@ showMuted(sound.muted);
 sound.onMutedChange(showMuted);
 toggle.addEventListener('click', () => sound.setMuted(!sound.muted));
 window.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.code === 'KeyM' && !event.repeat) sound.setMuted(!sound.muted);
 });
 

@@ -5,6 +5,13 @@
 // that way: kicks into the depth give it one, and friction works on both speeds together.
 const GRAVITY = 0.5;
 const BOUNCE_LOSS = 1 + 1 / 256;
+// Coming down no faster than this the ball settles; just above it, it bounces, though the loss
+// leaves it no speed up (tools/simulate.py: the ball-walk-left-d-b plan, -2.004 px/tick).
+const SETTLE_SPEED = 2;
+// A shot is steered into the depth with Up and Down while it hangs in the air, until it meets a wall:
+// this much a tick, up to where the whole-pixel byte of the speed says 4 (-3.5 is -4 there).
+const STEER = 0.5;
+const STEER_MAX = 4;
 const LEFT_WALL = 8; // off it below x 8: at 8.0 the ball flies on, at 7.48 it turns (tools/simulate.py)
 const RIGHT_WALL = 256;
 const WALL_SPEED = 2;
@@ -13,7 +20,7 @@ const SPIN = { left: [0, 3, 2, 1], right: [3, 4, 1, 5] };
 const SPIN_ENTRY = { left: 2, right: 4 };
 
 export function createBall(x) {
-  return { x, z: 0, vx: 0, vy: 0, vz: 0, hang: 0, curve: null, grounded: true, frame: 0, spin: 0 };
+  return { x, z: 0, vx: 0, vy: 0, vz: 0, hang: 0, shot: false, grounded: true, frame: 0, spin: 0 };
 }
 
 // On the original's 8.8 speeds: from 1 px/tick up, 3/32 of the speed off (shifted, so a negative
@@ -33,21 +40,21 @@ function rub(b) {
 
 const wallLift = (vz) => WALL_SPEED + ((Math.round(vz * 256) & 0xff) / 256);
 
+// steer: Up (-1) or Down (1) held, for a shot in flight.
 // Returns whether the ball bounced off the ground (and goes up again) on this tick.
 // Landing (dropping below the ground) the original zeroes only the whole-pixel byte of the height,
 // so the ball lies a fraction of a pixel up; it bounces on the next tick. Coming down exactly to 0
 // is not landing yet.
-export function tickBall(b) {
+export function tickBall(b, steer = 0) {
   let bounced = false;
   let settled = false;
   if (b.z >= 1) b.grounded = false;
   if (b.grounded && b.vz < 0) {
-    const vz = -b.vz / 2 - BOUNCE_LOSS;
-    b.vz = vz > 0 ? vz : 0;
+    // Too slow to bounce again: it settles, and does not move on that tick.
+    settled = -b.vz <= SETTLE_SPEED;
+    b.vz = settled ? 0 : -b.vz / 2 - BOUNCE_LOSS;
     rub(b);
-    bounced = vz > 0;
-    // Too low to bounce again: it settles, and does not move on that tick.
-    settled = !bounced;
+    bounced = !settled;
   } else if (b.grounded && b.vz === 0) {
     rub(b);
   }
@@ -58,17 +65,15 @@ export function tickBall(b) {
   if ((b.x >= RIGHT_WALL && b.vx > 0) || (b.x < LEFT_WALL && b.vx < 0)) {
     b.vx = b.vx > 0 ? -WALL_SPEED : WALL_SPEED;
     b.vz = wallLift(b.vz);
+    b.shot = false;
   } else if (b.x >= RIGHT_WALL) {
     b.vz = wallLift(b.vz);
   }
 
-  // A shot into the depth curves for its first few ticks.
-  if (b.curve && b.curve.ticks > 0) {
-    b.vy += b.curve.step;
-    b.curve.ticks -= 1;
-  }
+  if (b.hang === 0) b.shot = false;
+  if (b.shot && Math.floor(b.vy) * steer < STEER_MAX) b.vy += STEER * steer;
 
-  const airborne = !b.grounded || b.vz > 0;
+  const airborne = !b.grounded || b.vz > 0 || bounced;
   if (!settled) b.x += b.vx;
   const z = Math.round((b.z + b.vz) * 256);
   if (z < 0) {

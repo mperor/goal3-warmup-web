@@ -46,31 +46,45 @@ const AIR_VOLLEY_DZ_MAX = 30;
 const DIVE_DX = 17;
 const DIVE_DZ_MIN = -10;
 const DIVE_DZ_MAX = 17;
+// Further out only until he comes down, about level with him: hit 21.4 px away 3.9 up, missed 20.4 px away 15.9 up and
+// 19.3 px away 9.7 down (the lie-b-* plans).
+const DIVE_FAR_DX = 21.5;
+const DIVE_FAR_DZ = 6;
 // One backward dive recorded: hit 29.2 px ahead 17.3 px up, missed 27.2 px ahead 20.3 px up.
 const BACK_DIVE_AHEAD = 30;
 const BACK_DIVE_DZ_MAX = 18;
 // Kicks from the ground, from the recorded hits and misses. The overhead kick, once the leg is out
-// (tick 5 on), also reaches a ball lying ~19 px away.
+// (tick 5 on), also reaches a ball ~20 px away.
+const STRIKE_NEAR = 8;
 const STRIKES = {
   volley: { dx: 13, minZ: 0, maxZ: 32 },
-  volleyShot: { dx: 16, minZ: 12, maxZ: 32 },
-  overheadShot: { dx: 16, minZ: 0, maxZ: 12, farDx: 20, farFrom: 5 },
+  volleyShot: { dx: 16, minZ: 6, maxZ: 32, aheadFrom: 4 },
+  // Further ahead than STRIKE_NEAR it waits for the leg (tools/simulate.py: the kick-a-b-* plans, missed
+  // 10.5 px ahead; recorded hits up to 5.1).
+  overheadShot: { dx: 16, minZ: 0, maxZ: 12, farDx: 21, farFrom: 5, aheadFrom: 5 },
 };
 // Keeping the ball up with A: how far to the side, how low it has come.
 const KEEP_UP_DX = 14;
 const KEEP_UP_Z = 12;
+// The header: met at 29 px, not at 35 (the kick-high-a-* plans).
+const HEADER_Z = 32;
 // Juggling it on the run: reach before either moves.
 const JUGGLE_MAX_Z = 30;
 const JUGGLE_DX = 8;
 
-// Taking the ball: measured with tools/simulate.py (mount-* plans), taken 14.3 px away, not 15.7.
+// Taking the ball: measured with tools/simulate.py (mount-* and lie-* plans), taken with
+// 15 whole pixels between them, not 16.
 const CAPTURE_DX = 12;
 export const CAPTURE_DZ = 1.5;
-const GROUND_CAPTURE_DX = 14.5;
+const GROUND_CAPTURE_DX = 15;
 // A ball in flight caught by a player in the air: caught up to 13.2 px ahead and 14.0 px below,
 // missed at 15.5 px ahead and 14.1 px below.
 const AIR_CATCH_DX = 14;
 const AIR_CATCH_DZ_MIN = -14;
+// Lying and pushing along: how near the ball has to be, and how low after its next move (measured
+// over the lie-* and random plans; roughly, behind him).
+const BODY_DX = 24;
+const BODY_Z = { rising: 16.2, behind: 13.6, falling: 14.6, pushing: 9.5 };
 // Trapping: trapped up to 31.4 px recorded (judged before it moves).
 const TRAP_DX = 16;
 const TRAP_MAX_Z = 32;
@@ -84,6 +98,7 @@ const RIDE_Z = 13;
 
 const either = (d, dz) => [{ ahead: [-d, d], dz }];
 const abs = Math.abs;
+const bodyZ = ({ rising, pushing }) => (rising ? BODY_Z.rising : pushing ? BODY_Z.pushing : BODY_Z.falling);
 
 export const REACH = {
   hit: {
@@ -128,32 +143,48 @@ export const REACH = {
     fits: ({ dx, dz }) => abs(dx) <= AIR_VOLLEY_DX && dz >= HIT_DZ_MIN && dz <= AIR_VOLLEY_DZ_MAX,
     shapes: () => either(AIR_VOLLEY_DX, [HIT_DZ_MIN, AIR_VOLLEY_DZ_MAX]),
   },
-  // ctx.backward: diving the other way from the way he faces.
+  // ctx.backward: diving the other way from the way he faces; ctx.rising: not coming down yet.
   dive: {
     note: 'a dive; diving backwards it meets a ball well ahead of where he faces',
-    fits: ({ dx, ahead, dz }, { backward }) => (backward
+    fits: ({ dx, ahead, dz }, { backward, rising = false }) => (backward
       ? ahead >= 0 && ahead <= BACK_DIVE_AHEAD && dz >= DIVE_DZ_MIN && dz <= BACK_DIVE_DZ_MAX
-      : abs(dx) <= DIVE_DX && dz >= DIVE_DZ_MIN && dz <= DIVE_DZ_MAX),
-    shapes: ({ backward }) => (backward
+      : (abs(dx) <= DIVE_DX && dz >= DIVE_DZ_MIN && dz <= DIVE_DZ_MAX) || (rising && abs(dx) <= DIVE_FAR_DX && abs(dz) <= DIVE_FAR_DZ)),
+    shapes: ({ backward, rising = false }) => (backward
       ? [{ ahead: [0, BACK_DIVE_AHEAD], dz: [DIVE_DZ_MIN, BACK_DIVE_DZ_MAX] }]
-      : either(DIVE_DX, [DIVE_DZ_MIN, DIVE_DZ_MAX])),
+      : [...either(DIVE_DX, [DIVE_DZ_MIN, DIVE_DZ_MAX]), ...(rising ? either(DIVE_FAR_DX, [-DIVE_FAR_DZ, DIVE_FAR_DZ]) : [])]),
   },
   // ctx.kind: the kick (volley, volleyShot, overheadShot); ctx.t: its tick.
   strike: {
     note: 'a kick from the ground, until it meets the ball',
-    fits: ({ dx, dz }, { kind, t }) => {
+    fits: ({ dx, ahead, dz }, { kind, t }) => {
       const reach = STRIKES[kind];
+      if (t < reach.aheadFrom && ahead > STRIKE_NEAR) return false;
       return abs(dx) <= (t >= reach.farFrom ? reach.farDx : reach.dx) && dz >= reach.minZ && dz <= reach.maxZ;
     },
     shapes: ({ kind, t }) => {
       const reach = STRIKES[kind];
-      return either(t >= reach.farFrom ? reach.farDx : reach.dx, [reach.minZ, reach.maxZ]);
+      const d = t >= reach.farFrom ? reach.farDx : reach.dx;
+      return [{ ahead: [-d, t < reach.aheadFrom ? Math.min(STRIKE_NEAR, d) : d], dz: [reach.minZ, reach.maxZ] }];
     },
+  },
+  // ctx.rising: the ball; ctx.pushing: on the push itself. z here: where the ball moves next.
+  body: {
+    note: 'lying and pushing along he knocks the ball on',
+    fits: ({ ahead, z }, ctx) => abs(ahead) <= BODY_DX && z <= (ahead < 0 ? Math.min(BODY_Z.behind, bodyZ(ctx)) : bodyZ(ctx)),
+    shapes: (ctx) => [
+      { ahead: [-BODY_DX, 0], z: [-Infinity, Math.min(BODY_Z.behind, bodyZ(ctx))] },
+      { ahead: [0, BODY_DX], z: [-Infinity, bodyZ(ctx)] },
+    ],
   },
   keepUp: {
     note: 'A keeping the ball up, as it comes down low enough (it must be falling)',
     fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= KEEP_UP_Z,
     shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, KEEP_UP_Z] }],
+  },
+  header: {
+    note: 'A heading up a ball that has come down to him (it must be falling)',
+    fits: ({ dx, z }) => abs(dx) <= KEEP_UP_DX && z <= HEADER_Z,
+    shapes: () => [{ ahead: [-KEEP_UP_DX, KEEP_UP_DX], z: [-Infinity, HEADER_Z] }],
   },
   keepUpChoice: {
     note: 'A goes for keeping it up at a ball in the air above him (unless it is to be volleyed)',
@@ -170,7 +201,7 @@ export const REACH = {
     fits: ({ ahead, dz, z }) => z >= 1 && ahead >= 0 && ahead <= AIR_CATCH_DX && dz >= AIR_CATCH_DZ_MIN && dz <= CAPTURE_DZ,
     shapes: () => [{ ahead: [0, AIR_CATCH_DX], dz: [AIR_CATCH_DZ_MIN, CAPTURE_DZ], z: [1, Infinity] }],
   },
-  // ctx.air: in the air (from where he is) or on the ground (from where he was before he moved).
+  // ctx.air: in the air (from where he is) or on the ground (whole pixels, before either moved).
   take: {
     note: 'how far to the side the ball is taken (how high: practice.js, by how it comes)',
     fits: ({ dx }, { air }) => abs(dx) <= (air ? CAPTURE_DX : GROUND_CAPTURE_DX),

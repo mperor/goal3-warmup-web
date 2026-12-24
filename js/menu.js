@@ -24,6 +24,11 @@ export function setupMenu({ menu, close, sound }) {
     sound.start();
   }, true);
 
+  // A touch while playing brings back sound a phone has interrupted (keys do it above).
+  window.addEventListener('pointerup', () => {
+    if (started && !menu.open) sound.resume();
+  }, true);
+
   // A mouse click on the scene opens it (a touch does not: a thumb slips onto the scene easily, the
   // START button is there for it); a click on the backdrop (outside the box) closes it.
   const scene = document.querySelector('.scene');

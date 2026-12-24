@@ -110,8 +110,8 @@ function jsonUnsafe(o, path = '') {
 
 test('the state keeps the fields it starts with, and goes through JSON unchanged', () => {
   const start = createPractice(START.playerX, START.ballX);
-  // contact and curve hold what their state needs: only their presence is fixed.
-  const fixed = (keys) => keys.filter((k) => !/^(contact|ball\.curve)\./.test(k)).sort();
+  // contact holds what its state needs: only its presence is fixed.
+  const fixed = (keys) => keys.filter((k) => !k.startsWith('contact.')).sort();
   const expected = fixed(shape(start));
   assert.deepEqual(firstFailures((s) => {
     const out = [];

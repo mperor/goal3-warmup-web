@@ -37,6 +37,8 @@ export function createInput({ target = window, onStart = () => {} } = {}) {
       if (!value) set('keys', button, false);
       return;
     }
+    // The browser's own shortcuts (Alt+Left goes back) are left to it; letting go always counts.
+    if (value && (event.altKey || event.ctrlKey || event.metaKey)) return;
     event.preventDefault();
     set('keys', button, value);
   }
