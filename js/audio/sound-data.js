@@ -9,7 +9,10 @@ export const SOUND_DATA = {
     bounce: { channels: ['noise', 'p2'], frames: 'ARUPDgwwDkMOQw8ADDYE8ATwBYwGBwcEBYwGBwcEBP8BBPoCDDEE+QIMMAT4AgwwBPcCDDAE9gIMMAT1AQww' },
     jump: { channels: ['p2'], frames: 'ARUPCQTwBPAFiwYTBwUFiwYTBwUE/wAAAQTzAQT1AQT3AQT5AQT7' },
     land: { channels: ['noise'], frames: 'ARUPBQwwDkQORA8ADDcAAg5LDD8BDDcBDDMBDDA=' },
-    pickup: { channels: ['noise'], frames: 'ARUPBQwwDk4OTg8ADDwBDkoCDDAVDwUMMA5ODk4PAAw8AQ5KAQwwAAQOSg5KDwAMNgEOSAEMMAAEDkoOSg8ADDUBDkgBDDAABA5KDkoPAAwzAQ5IAQwwAAEMMA==' },
+    dribble: { channels: ['noise'], frames: 'ARUPBQwwDk4OTg8ADDwBDkoBDDAABA5KDkoPAAw2AQ5IAQwwAAQOSg5KDwAMNQEOSAEMMAAEDkoOSg8ADDMBDkgBDDAAAQww' },
+    touch: { channels: ['noise'], frames: 'ARUPBQwwDkgOSA8ADD8BDkkBDDAEDksOSw8ADDYBDDUBDDQBDDMBDDA=' },
+    trick: { channels: ['noise'], frames: 'ARUPBQwwDgUOBQ8ADDYCDgYMOAIOBww6Ag4IDDwBDDA=' },
+    mount: { channels: ['p2'], frames: 'ARUPCQQwBDAFhAbzBwAFhAbzBwAENwEEOQEEOwEEPQYEsAWEBlgHAQS6BYQBBLgBBLYBBLQ=' },
   },
   // DPCM samples by CPU address.
   samples: {

@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -9,11 +9,11 @@
   24 LU  P 117.719 0 walk l pose 1l ball | B 105 0 v -1.641 0 f0
   27 LU  P 116.078 0 walk l pose 0l ball | B 104 0 v -1.641 0 f0
   30 LUAB P 114.406 4 air l pose 7l ball | B 102 4 v -1.672 0 f3 | jump
-  33 LUAB P 112.703 7.500 air l pose 7l ball | B 100 7 v -1.703 0 f3
+  33 LU  P 112.703 7.500 air l pose 7l ball | B 100 7 v -1.703 0 f3
   36 LU  P 110.969 10.500 air l pose 7l ball | B 98 10 v -1.734 0 f3
   39 LU  P 109.203 13 air l pose 7l ball | B 97 13 v -1.766 0 f2
   42 LUB P 108.289 17 air/volleyOwnBall r pose 7r | B 98.461 19.500 v 1.461 6 f2
-  45 LUB P 107.344 20.500 air/volleyOwnBall r pose 7r | B 99.922 25.500 v 1.461 5.500 f2
+  45 LU  P 107.344 20.500 air/volleyOwnBall r pose 7r | B 99.922 25.500 v 1.461 5.500 f2
   48 LU  P 106.367 23.500 air/volleyOwnBall r pose 7r | B 101.383 31 v 1.461 5 f2
   51 LU  P 105.359 26 air/volleyOwnBall r pose 7r | B 102.844 36 v 1.461 4.500 f4
   54 LU  P 104.320 28 air/volleyOwnBall r pose 10r | B 104.305 40.500 v 1.461 4 f4
@@ -82,6 +82,6 @@
  243 -   P 88.195 0 walk r pose 0r | B 178.938 2.191 v -1.641 -0.875 f1
  246 -   P 88.195 0 walk r pose 0r | B 177.297 1.316 v -1.641 -1.375 f1
  249 -   P 88.195 0 walk r pose 0r | B 175.656 0.941 v -1.641 -1.875 f1
- 252 -   P 88.195 0 walk r pose 0r | B 175.656 0.941 v -1.480 0 f1
+ 252 -   P 88.195 0 walk r pose 0r | B 175.656 0.941 v -1.480 0 f1 | bounce
  255 -   P 88.195 0 walk r pose 0r | B 174.316 0.941 v -1.340 0 f0
  258 -   P 88.195 0 walk r pose 0r | B 173.105 0.941 v -1.211 0 f0

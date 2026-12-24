@@ -14,12 +14,13 @@ what it reports is a real difference.
 
 | Plan | What happens | The original | The game |
 |------|--------------|--------------|----------|
-| `trap-ab` (frame 136) | Turning round at the left wall at the end of a run | the running pose one frame longer | standing |
 | — | Left and right held together (a keyboard can, a pad cannot) | slows down (−2.48 px/tick from −3.5) | no direction: runs on |
-| `lob-*`, `ball-walk-left-u-a`, `up-down-ball-kick`, random plans | A pass aimed at the far side: the direction | from a table of angles, it seems: up to 0.15 px/tick off the exact one, a tick more or less in flight | the exact direction, so a pixel or two apart at the end of a long one |
-| `random-14`, `random-15` | A at a ball that has just bounced up right in front of him | the foot meets it a tick or two earlier | with the pass, on its fifth tick |
+| `random-13`, `random-14`, `random-15` | A at a ball that has just bounced up right in front of him, or that he was trapping | the foot meets it a tick or two earlier | on the kick's own tick |
+| `random-1`, `random-3`, `random-20` | Some passes with his own ball (why these is not known) | the ball is a tick late leaving the foot; in `random-3` it also goes another way | on the kick's own tick |
 | `random-18`, `random-48` | A boost started as the run ends at the wall, or the other way while juggling | starts at once | the run ends, or he skids, first |
-| `airhit-0-102`, `random-37`, `random-55` | The edges of the reach of a dive and of the overhead kick | a hit or a miss | the other, by a pixel or so |
+| `airhit-0-102`, `random-5`, `random-12`, `random-36`, `random-37` | The edges of the reach of a dive and of the overhead kick | a hit or a miss | the other, by a pixel or so |
+| `airhit-15-114`, `random-2` | A or B in the air with a ball he carries behind him | turned to it a tick later (B), or turned the other way with the ball (A) | turns at once, or not at all |
+| `random-47` | A as a falling ball reaches his thigh | he traps it | he knocks it up |
 | `random-29`, `random-4` | Which of two taps six ticks apart make a double tap | not these two | a run |
 | random plans | Lying and pushing along, how high behind him a ball is still knocked on, and on which tick a falling one is | depends on the tick of the push | limits fitted to about 200 cases (`BODY_Z` in reach.js); a few are a tick off |
 | `kick-high-a-33` | A at a ball lying a fraction up between landing and bouncing | knocks it up on two ticks running | on one |
@@ -57,4 +58,12 @@ what it reports is a real difference.
 | `run-juggle` (tests/plans.mjs), random plans | Juggling on the run | as he slows to a walk the ball stays with him; it cannot be trapped until it could be knocked up again; knocked up on the tick he would skid, he runs on |
 | `airhit-0-*` | The overhead kick's reach over 11 px ahead | highest, 11.25 px up, with the leg right up, ticks 7 to 10: this settles the recorded hit 12.3 px ahead and 11.2 px up, which disagreed with the plans |
 | `ball-walk-left-d-b` | The original's fractions of a pixel | a bounce rounds half up; a ball turns at a wall before it bounces; speeds with Up or Down are cut by shifts; riding the ball and taking it keep both fractions |
-| `tests/audio.test.mjs` | Sound effects over the music | pulse 2 goes back to the note the melody has by then (the game used to play one fixed note after every bounce and jump); a drum an effect gets in the way of is left out whole; a shot leaves pulse 2 to the melody; an effect cuts off the sample playing; a bounce or a landing is not heard over a shot |
+| `tests/audio.test.mjs` | Sound effects over the music | pulse 2 goes back to the note the melody has by then (the game used to play one fixed note after every bounce and jump); a drum an effect gets in the way of is left out whole; a shot leaves pulse 2 to the melody; an effect cuts off the sample playing; a bounce, a landing or a touch is not heard over a shot |
+| `tests/interaction.test.mjs`, every plan | Which sounds, and when | logged over all the plans: a touch as the ball meets his foot, thigh, head or body (a tick before it shows), a trick as he starts a flick or stops in a feint, a sound of its own for dropping onto the ball, a last bounce as the ball settles, two taps every 8 ticks as he runs with it; taking the ball is silent (the game used to have none of the first three, played the taps when he took the ball and a kick for keeping it up) |
+| `random-53` (frame 1669) | Dropping onto the ball fast | he lands on it from less than 15 px up (the game used to miss at 14) |
+| `lob-*`, `ball-walk-left-u-a`, `up-down-ball-kick` | A pass aimed at the far side | its direction from the original's table of 32 angles and its time in flight by the original's steps, read off its code (the game used to aim exactly, a pixel or two apart at the end of a long one) |
+| `mount-walk-84` | A+B with a direction on the tick he comes to a ball | he takes it and flicks it (the game used to jump with it) |
+| `lie-lb-163`, `random-35`, `random-50`, `random-51` | A direction pressed on the same tick as A or B as he lands or ends a move | he turns; with A+B he does not (the game had it the other way round) |
+| `random-8`, `random-11`, `random-6` | Which way he faces after dropping onto the ball, for A+B in the air and lifting out of a trap | the way held; the way held until then; the way he was going into the trap (the game used to leave him as he was) |
+| `random-9`, `random-27`, `random-43` | A let go early, in the last ticks of an overhead kick or sliding | still kicks (the game used to forget it, or push along if a direction was held) |
+| `air-a-*`, `trap-ab` (frame 136), `random-1` | Poses: a kick in a jump, the start of a skid, a run out of a trap, stopped by a wall in a boost | the leg goes out and back a tick later; the running pose is held; the running pose at once; the walk starts half a step later |

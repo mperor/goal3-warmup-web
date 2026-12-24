@@ -68,6 +68,6 @@ test('an effect cuts off the sample playing', () => {
 
 test('once the effects are over the music goes on as without them', () => {
   const plain = play(2200);
-  const busy = play(2200, { 1015: 'kick', 1117: 'bounce', 1300: 'jump', 1348: 'land', 1400: 'shot', 1600: 'pickup', 1750: 'bounce' });
+  const busy = play(2200, { 1015: 'kick', 1117: 'bounce', 1300: 'jump', 1348: 'land', 1400: 'shot', 1500: 'touch', 1550: 'trick', 1600: 'dribble', 1650: 'mount', 1750: 'bounce' });
   for (let f = 1900; f <= 2200; f++) assert.deepEqual(busy[f], plain[f], `frame ${f}`);
 });

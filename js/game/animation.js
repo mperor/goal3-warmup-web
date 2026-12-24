@@ -55,7 +55,7 @@ function currentAnimation(p) {
   if (p.mode === 'dive' && p.dive.crawlDir !== 0 && p.dive.crawlTicks > 0) return `action:${POSE.crawl}`;
   if (p.mode === 'dive') return `action:${p.vz >= 0 && !p.dive.landed ? POSE.dive : POSE.slide}`;
   if (p.juggleTicks > 0) return `action:${p.look.juggleLow ? POSE.lift : POSE.windUp}`;
-  if (p.trapping || p.look.trapCaught) return `action:${p.look.trapLow ? POSE.lift : POSE.windUp}`;
+  if ((p.trapping && p.mode !== 'run') || p.look.trapCaught) return `action:${p.look.trapLow ? POSE.lift : POSE.windUp}`;
   if (p.mode === 'skid') return p.look.skidPause ? p.anim.name : 'skid';
   if (p.look.skidHold > 0) return 'skid';
   // Sprint poses alternate each tick of a boost, the last tick repeating the second one.
@@ -64,7 +64,8 @@ function currentAnimation(p) {
   if (p.input.vertical) return p.anim.name === 'walk' || p.anim.name === 'stand' ? 'walk' : 'tread';
   if (p.input.prevDir === 0 || p.vx === 0) return 'stand';
   // Walking on straight out of a run (stopped by a wall) starts half a step later, like treading.
-  return p.anim.name === 'run' || p.anim.name === 'tread' ? 'tread' : 'walk';
+  const fromRun = ['run', 'tread', `action:${POSE.sprint1}`, `action:${POSE.sprint2}`].includes(p.anim.name);
+  return fromRun ? 'tread' : 'walk';
 }
 
 export function framePlayer(p) {
@@ -76,6 +77,8 @@ export function framePlayer(p) {
   }
   if (animation.startsWith('action:')) return Number(animation.slice(7));
   const { poses, frames } = ANIMATIONS[animation];
+  // Held still as a skid begins.
+  if (p.look.skidPause && p.anim.frame > 0) p.anim.frame -= 1;
   const pose = poses[Math.floor(p.anim.frame / frames) % poses.length];
   p.anim.frame += 1;
   return pose;

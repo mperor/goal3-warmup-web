@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -29,11 +29,11 @@
   84 -   P 121 0 walk r pose 0r | B 193 65 v 3 -2 f1
   87 -   P 121 0 walk r pose 0r | B 196 63 v 3 -2.500 f1
   90 AB  P 121 4 air r pose 7r | B 199 60.500 v 3 -3 f5 | jump
-  93 AB  P 121 7.500 air r pose 7r | B 202 57.500 v 3 -3.500 f5
+  93 -   P 121 7.500 air r pose 7r | B 202 57.500 v 3 -3.500 f5
   96 -   P 121 10.500 air r pose 7r | B 205 54 v 3 -4 f3
   99 -   P 121 13 air r pose 7r | B 208 50 v 3 -4.500 f3
  102 A   P 121 17 air/volley r pose 7r | B 211 45.500 v 3 -5 f4
- 105 A   P 121 20.500 air/volley r pose 10r | B 214 40.500 v 3 -5.500 f4
+ 105 -   P 121 20.500 air/volley r pose 10r | B 214 40.500 v 3 -5.500 f4
  108 -   P 121 23.500 air/volley r pose 10r | B 217 35 v 3 -6 f1
  111 -   P 121 26 air/volley r pose 10r | B 220 29 v 3 -6.500 f1
  114 -   P 121 28 air/volley r pose 10r | B 223 22.500 v 3 -7 f5
@@ -75,15 +75,15 @@
  222 -   P 121 0 walk r pose 0r | B 210.609 0.656 v -1.641 -0.254 f3 | bounce
  225 -   P 121 0 walk r pose 0r | B 208.969 0.402 v -1.641 -0.754 f3
  228 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.641 -1.254 f3
- 231 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.480 0 f3
+ 231 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.480 0 f3 | bounce
  234 -   P 121 0 walk r pose 0r | B 205.988 0.648 v -1.340 0 f2
  237 -   P 121 0 walk r pose 0r | B 204.777 0.648 v -1.211 0 f2
  240 AB  P 121 4 air r pose 7r | B 203.684 0.648 v -1.094 0 f2 | jump
- 243 AB  P 121 7.500 air r pose 7r | B 202.695 0.648 v -0.988 0 f2
+ 243 -   P 121 7.500 air r pose 7r | B 202.695 0.648 v -0.988 0 f2
  246 -   P 121 10.500 air r pose 7r | B 201.832 0.648 v -0.863 0 f2
  249 -   P 121 13 air r pose 7r | B 201.094 0.648 v -0.738 0 f2
  252 LB  P 121 17 air/bicycle l pose 7l | B 200.480 0.648 v -0.613 0 f1
- 255 B   P 121 20.500 air/bicycle l pose 7l | B 199.992 0.648 v -0.488 0 f1
+ 255 -   P 121 20.500 air/bicycle l pose 7l | B 199.992 0.648 v -0.488 0 f1
  258 -   P 121 23.500 air/bicycle l pose 10l | B 199.629 0.648 v -0.363 0 f1
  261 -   P 121 26 air/bicycle l pose 10l | B 199.391 0.648 v -0.238 0 f1
  264 -   P 121 28 air/bicycle l pose 10l | B 199.277 0.648 v -0.113 0 f1
@@ -129,11 +129,11 @@
  384 -   P 121 0 walk r pose 0r | B 199.277 0.648 v 0 0 f1
  387 -   P 121 0 walk r pose 0r | B 199.277 0.648 v 0 0 f1
  390 AB  P 121 4 air r pose 7r | B 199.277 0.648 v 0 0 f1 | jump
- 393 AB  P 121 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
+ 393 -   P 121 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  396 -   P 121 10.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  399 -   P 121 13 air r pose 7r | B 199.277 0.648 v 0 0 f1
  402 RB  P 121 17 air/volleyShotAir r pose 7r | B 199.277 0.648 v 0 0 f1
- 405 B   P 121 20.500 air/volleyShotAir r pose 10r | B 199.277 0.648 v 0 0 f1
+ 405 -   P 121 20.500 air/volleyShotAir r pose 10r | B 199.277 0.648 v 0 0 f1
  408 -   P 121 23.500 air/volleyShotAir r pose 10r | B 199.277 0.648 v 0 0 f1
  411 -   P 121 26 air/volleyShotAir r pose 10r | B 199.277 0.648 v 0 0 f1
  414 -   P 121 28 air/volleyShotAir r pose 10r | B 199.277 0.648 v 0 0 f1
@@ -179,11 +179,11 @@
  534 -   P 121 0 walk r pose 0r | B 199.277 0.648 v 0 0 f1
  537 -   P 121 0 walk r pose 0r | B 199.277 0.648 v 0 0 f1
  540 AB  P 121 4 air r pose 7r | B 199.277 0.648 v 0 0 f1 | jump
- 543 AB  P 121 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
+ 543 -   P 121 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  546 -   P 121 10.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  549 -   P 121 13 air r pose 7r | B 199.277 0.648 v 0 0 f1
  552 B   P 121 17 air/overhead r pose 7r | B 199.277 0.648 v 0 0 f1
- 555 B   P 121 20.500 air/overhead r pose 7r | B 199.277 0.648 v 0 0 f1
+ 555 -   P 121 20.500 air/overhead r pose 7r | B 199.277 0.648 v 0 0 f1
  558 -   P 121 23.500 air/overhead r pose 11r | B 199.277 0.648 v 0 0 f1
  561 -   P 121 26 air/overhead r pose 11r | B 199.277 0.648 v 0 0 f1
  564 -   P 121 28 air/overhead r pose 11r | B 199.277 0.648 v 0 0 f1

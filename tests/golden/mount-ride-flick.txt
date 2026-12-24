@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -75,7 +75,7 @@
  222 -   P 121 0 walk r pose 0r | B 210.609 0.656 v -1.641 -0.254 f3 | bounce
  225 -   P 121 0 walk r pose 0r | B 208.969 0.402 v -1.641 -0.754 f3
  228 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.641 -1.254 f3
- 231 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.480 0 f3
+ 231 -   P 121 0 walk r pose 0r | B 207.328 0.648 v -1.480 0 f3 | bounce
  234 -   P 121 0 walk r pose 0r | B 205.988 0.648 v -1.340 0 f2
  237 -   P 121 0 walk r pose 0r | B 204.777 0.648 v -1.211 0 f2
  240 -   P 121 0 walk r pose 0r | B 203.684 0.648 v -1.094 0 f2
@@ -109,7 +109,7 @@
  324 R   P 141.813 0 walk r pose 1r | B 199.277 0.648 v 0 0 f1
  327 R   P 144.125 0 walk r pose 1r | B 199.277 0.648 v 0 0 f1
  330 RAB P 146.484 4 air r pose 7r | B 199.277 0.648 v 0 0 f1 | jump
- 333 RAB P 148.891 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
+ 333 R   P 148.891 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  336 R   P 151.344 10.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
  339 R   P 153.844 13 air r pose 7r | B 199.277 0.648 v 0 0 f1
  342 R   P 156.391 15 air r pose 7r | B 199.277 0.648 v 0 0 f1
@@ -122,8 +122,8 @@
  363 R   P 175.531 15 air r pose 7r | B 199.277 0.648 v 0 0 f1
  366 R   P 178.453 13 air r pose 7r | B 199.277 0.648 v 0 0 f1
  369 R   P 181.422 10.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
- 372 R   P 184.438 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1
- 375 R   P 186.453 9.500 land r pose 9r onball | B 186.277 0 v 2.016 0 f1 | land
+ 372 R   P 184.438 7.500 air r pose 7r | B 199.277 0.648 v 0 0 f1 | mount
+ 375 R   P 186.453 9.500 land r pose 9r onball | B 186.277 0 v 2.016 0 f1
  378 R   P 187.469 9.500 land r pose 9r onball | B 187.277 0 v 1.016 0 f1
  381 R   P 187.484 9.500 land r pose 9r onball | B 187.277 0 v 0.016 0 f1
  384 R   P 187.484 9.500 land r pose 9r onball | B 187.277 0 v 0 0 f1
@@ -171,9 +171,9 @@
  510 -   P 224.172 13.500 walk r pose 0r onball | B 224.277 0 v 0 0 f4
  513 -   P 224.172 13.500 walk r pose 0r onball | B 224.277 0 v 0 0 f4
  516 -   P 224.172 13.500 walk r pose 0r onball | B 224.277 0 v 0 0 f4
- 519 RAB P 224.172 13.500 air/flick r pose 6r | B 224.277 7 v 0 0 f4
+ 519 RAB P 224.172 13.500 air/flick r pose 6r | B 224.277 7 v 0 0 f4 | trick
  522 RAB P 224.172 13.500 air/flick r pose 8r | B 224.277 7 v 0 -0.500 f4
- 525 AB  P 224.172 13 air/flick r pose 8r | B 224.277 7 v 0 -1 f4
+ 525 -   P 224.172 13 air/flick r pose 8r | B 224.277 7 v 0 -1 f4
  528 -   P 224.172 12 air/flick r pose 20r | B 212.277 22 v 0 0 f4
  531 -   P 224.172 10.500 air/flick r pose 20r | B 214.527 31 v 2.250 8.500 f1
  534 -   P 224.172 8.500 air/flick r pose 20r | B 216.777 39.500 v 2.250 8 f1
@@ -217,7 +217,7 @@
  648 -   P 224.172 0 walk r pose 0r | B 217.277 52 v -2 -8 f0
  651 -   P 224.172 0 walk r pose 0r | B 215.277 44 v -2 -8.500 f0
  654 -   P 224.172 0 walk r pose 0r | B 213.277 35.500 v -2 -9 f0
- 657 -   P 224.172 0 walk r pose 0r | B 211.277 26.500 v -2 -9.500 f3
+ 657 -   P 224.172 0 walk r pose 0r | B 211.277 26.500 v -2 -9.500 f3 | touch
  660 -   P 224.172 0 walk l pose 10l trap | B 211.777 27 v 0.500 0 f3
  663 -   P 224.172 0 walk l pose 10l trap | B 212.277 27 v 0.500 -0.500 f3
  666 -   P 224.172 0 walk l pose 10l trap | B 212.777 26.500 v 0.500 -1 f3
@@ -230,5 +230,5 @@
  687 -   P 224.172 0 walk l pose 10l trap | B 214.277 9 v 0 -4.500 f4
  690 -   P 224.172 0 walk l pose 10l trap | B 214.277 4.500 v 0 -5 f4
  693 -   P 224.172 0 walk l pose 10l trap | B 214.277 0.500 v 0 -5.500 f4
- 696 -   P 224.172 0 walk l pose 10l ball | B 212.277 0.500 v 0 0 f4 | bounce,pickup
+ 696 -   P 224.172 0 walk l pose 10l ball | B 212.277 0.500 v 0 0 f4
  699 -   P 224.172 0 walk l pose 0l ball | B 212.277 0.500 v 0 0 f4

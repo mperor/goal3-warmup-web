@@ -5,16 +5,17 @@ import { CPU_HZ, FRAME_CYCLES, createApu } from './apu.js';
 // effects started at different places in the song, tools/capture_audio.py):
 // - an effect takes a channel from the music while it plays on it, a newer one from an older one;
 // - pulse 2 goes back to the melody's note as it is by then;
-// - the drum that slides pulse 2 down over a noise burst is left out whole when an effect has either;
+// - the drum that slides pulse 2 down over a noise burst is left out whole when an effect has
+//   either already; a new note due after it starts in its place;
 // - each effect cuts off the sample playing;
-// - a bounce or a landing does not sound over a shot.
+// - a bounce, a landing or a touch does not sound over a shot.
 const CHANNEL_REGS = { p1: [0, 1, 2, 3], p2: [4, 5, 6, 7], tri: [8, 9, 10, 11], noise: [12, 13, 14, 15], dmc: [16, 17, 18, 19] };
 const ENABLE_BITS = { p1: 1, p2: 2, tri: 4, noise: 8, dmc: 16 };
 const CHANNEL_OF = [];
 Object.entries(CHANNEL_REGS).forEach(([ch, regs]) => regs.forEach((r) => (CHANNEL_OF[r] = ch)));
 
 // What does not sound while an effect plays (other pairs were not tried).
-const DROPPED_DURING = { shot: ['bounce', 'land'] };
+const DROPPED_DURING = { shot: ['bounce', 'land', 'touch'] };
 
 const SUBSTEPS = 4; // averaged per output sample against aliasing
 const DC_BLOCK = 0.995;
@@ -85,13 +86,19 @@ export function createSequencer(data, sampleRate, apu = null) {
       return;
     }
     const ch = CHANNEL_OF[reg];
-    let leftOut = part && drumLeftOut;
-    if (ch === 'p2' && (part === null || part === 'back')) {
-      // A note that began under a drum left out has not been heard yet.
-      if (part === 'back' && melody[reg - 4] !== value) leftOut = false;
+    if (ch === 'p2' && (part === null || part === 'back')) melody[reg - 4] = value;
+    if (!owner[ch] && !(part && drumLeftOut)) apu.write(reg, value);
+  }
+
+  // The note that would be written back after the drum starting now, if it is a new one.
+  function noteAfterDrum() {
+    const back = song[(position + DRUM_SLIDE) % song.length].filter(([, , part]) => part === 'back');
+    const note = back.filter(([reg]) => reg === 6 || reg === 7);
+    if (note.every(([reg, value]) => melody[reg - 4] === value)) return;
+    note.forEach(([reg, value]) => {
       melody[reg - 4] = value;
-    }
-    if (!owner[ch] && !leftOut) apu.write(reg, value);
+      if (!owner.p2) apu.write(reg, value);
+    });
   }
 
   // An effect holds a channel from its first to its last write to it.
@@ -115,6 +122,7 @@ export function createSequencer(data, sampleRate, apu = null) {
       [...effect.held].forEach((ch) => effect.spans[ch][1] < effect.position && giveBack(effect, ch));
       if (effect.position >= effect.frames.length) effects.splice(effects.indexOf(effect), 1);
     }
+    const held = Boolean(owner.p2 || owner.noise);
     // A channel an effect starts on this frame is its before the music writes to it.
     for (const effect of effects) {
       Object.entries(effect.spans).forEach(([ch, [first]]) => first === effect.position && take(effect, ch));
@@ -123,8 +131,10 @@ export function createSequencer(data, sampleRate, apu = null) {
     if (cutSample) apu.enable(ENABLE_BITS.dmc, 0);
     cutSample = false;
     if (playing) {
-      if (song[position].some(([, , part]) => part === 'start')) drumLeftOut = Boolean(owner.p2 || owner.noise);
+      const drum = song[position].some(([, , part]) => part === 'start');
+      if (drum) drumLeftOut = held;
       song[position].forEach(([reg, value, part]) => musicWrite(reg, value, part));
+      if (drum && drumLeftOut) noteAfterDrum();
       position = position + 1 < song.length ? position + 1 : data.intro.length;
     }
     for (const effect of effects) {

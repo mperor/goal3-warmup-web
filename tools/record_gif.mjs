@@ -134,14 +134,16 @@ async function record() {
   const render = createRenderer({ getContext: () => createContext(target) });
   const frames = [];
   let tapped = { a: false, b: false };
+  let before = { a: false, b: false };
   let pose = framePlayer(practice.player);
 
   for (let frame = 0; frame < FRAMES; frame++) {
     // Like js/game/input.js: a press between two ticks still reaches the next one.
     const held = heldAt(frame);
-    tapped = { a: tapped.a || held.a, b: tapped.b || held.b };
+    tapped = { a: tapped.a || (held.a && !before.a), b: tapped.b || (held.b && !before.b) };
+    before = held;
     if (frame % FRAMES_PER_TICK === 0) {
-      tickPractice(practice, { ...held, a: tapped.a, b: tapped.b });
+      tickPractice(practice, { ...held, a: held.a || tapped.a, b: held.b || tapped.b });
       tapped = { a: false, b: false };
     }
     pose = framePlayer(practice.player);

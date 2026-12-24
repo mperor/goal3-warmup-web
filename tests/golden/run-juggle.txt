@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -38,8 +38,8 @@
  111 R   P 127.125 0 run r pose 3r | B 133 45.500 v 0 -5 f0
  114 R   P 130.625 0 run r pose 0r | B 133 40.500 v 0 -5.500 f0
  117 R   P 134.125 0 run r pose 0r | B 133 35 v 0 -6 f0
- 120 R   P 137.625 0 run r pose 3r | B 133 29 v 0 -6.500 f0
- 123 R   P 141.125 0 run r pose 10r | B 136.688 32 v 3.688 2.500 f0 | kick
+ 120 R   P 137.625 0 run r pose 3r | B 133 29 v 0 -6.500 f0 | touch
+ 123 R   P 141.125 0 run r pose 10r | B 136.688 32 v 3.688 2.500 f0
  126 R   P 144.625 0 run r pose 10r | B 140.375 34.500 v 3.688 2 f0
  129 R   P 148.125 0 run r pose 10r | B 144.063 36.500 v 3.688 1.500 f4
  132 R   P 151.625 0 run r pose 3r | B 147.750 38 v 3.688 1 f4
@@ -53,8 +53,8 @@
  156 R   P 179.625 0 run r pose 3r | B 177.250 32 v 3.688 -3 f4
  159 R   P 183.125 0 run r pose 3r | B 180.938 29 v 3.688 -3.500 f1
  162 R   P 186.625 0 run r pose 0r | B 184.625 25.500 v 3.688 -4 f1
- 165 R   P 190.125 0 run r pose 0r | B 188.313 21.500 v 3.688 -4.500 f5
- 168 R   P 193.625 0 run r pose 10r | B 192 24.500 v 3.688 2.500 f5 | kick
+ 165 R   P 190.125 0 run r pose 0r | B 188.313 21.500 v 3.688 -4.500 f5 | touch
+ 168 R   P 193.625 0 run r pose 10r | B 192 24.500 v 3.688 2.500 f5
  171 R   P 197.125 0 run r pose 10r | B 195.688 27 v 3.688 2 f5
  174 R   P 200.625 0 run r pose 10r | B 199.375 29 v 3.688 1.500 f3
  177 R   P 204.125 0 run r pose 3r | B 203.063 30.500 v 3.688 1 f3
@@ -71,12 +71,12 @@
  210 -   P 224.625 0 walk r pose 0r | B 232.438 14 v 0 -4.500 f4
  213 -   P 224.625 0 walk r pose 0r | B 232.438 9.500 v 0 -5 f4
  216 -   P 224.625 0 walk r pose 0r | B 232.438 4.500 v 0 -5.500 f4
- 219 -   P 224.625 0 walk r pose 0r | B 232.438 0 v 0 -6 f4
+ 219 -   P 224.625 0 walk r pose 0r | B 232.438 0 v 0 -6 f4 | touch
  222 -   P 224.625 0 walk r pose 19r trap | B 232.938 0.500 v 0.500 0 f4 | bounce
  225 -   P 224.625 0 walk r pose 19r trap | B 233.438 0.500 v 0.500 -0.500 f4
  228 -   P 224.625 0 walk r pose 19r trap | B 233.938 0 v 0.500 -1 f4
  231 -   P 224.625 0 walk r pose 19r trap | B 234.438 0 v 0.500 -1.500 f4
- 234 -   P 224.625 0 walk r pose 19r ball | B 236.438 0 v 0 0 f4 | pickup
+ 234 -   P 224.625 0 walk r pose 19r ball | B 236.438 0 v 0 0 f4
  237 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
  240 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4
  243 -   P 224.625 0 walk r pose 0r ball | B 236.438 0 v 0 0 f4

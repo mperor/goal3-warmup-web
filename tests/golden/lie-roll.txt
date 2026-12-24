@@ -1,4 +1,4 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0 | pickup
+   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
    9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -75,22 +75,22 @@
  222 D   P 181.656 0 dive r pose 23l | B 210.609 0.656 v -1.641 -0.254 f3 | bounce
  225 D   P 181.656 0 dive r pose 28r | B 208.969 0.402 v -1.641 -0.754 f3
  228 D   P 181.656 0 dive r pose 28r | B 207.328 0.648 v -1.641 -1.254 f3
- 231 D   P 181.656 0 dive r pose 27l | B 207.328 0.648 v -1.480 0 f3
+ 231 D   P 181.656 0 dive r pose 27l | B 207.328 0.648 v -1.480 0 f3 | bounce
  234 D   P 181.656 0 dive r pose 27l | B 205.988 0.648 v -1.340 0 f2
  237 D   P 181.656 0 dive r pose 27l | B 204.777 0.648 v -1.211 0 f2
- 240 D   P 181.656 0 dive r pose 23l | B 204.777 2.148 v 0 1 f2 | kick
+ 240 D   P 181.656 0 dive r pose 23l | B 204.777 2.148 v 0 1 f2
  243 D   P 181.656 0 dive r pose 23l | B 204.777 3.148 v 0 0.500 f2
- 246 D   P 181.656 0 dive r pose 23l | B 204.777 4.648 v 0 1 f2 | kick
+ 246 D   P 181.656 0 dive r pose 23l | B 204.777 4.648 v 0 1 f2
  249 D   P 181.656 0 dive r pose 28r | B 204.777 5.648 v 0 0.500 f2
- 252 D   P 181.656 0 dive r pose 28r | B 204.777 7.148 v 0 1 f2 | kick
+ 252 D   P 181.656 0 dive r pose 28r | B 204.777 7.148 v 0 1 f2
  255 D   P 181.656 0 dive r pose 27l | B 204.777 8.148 v 0 0.500 f2
- 258 D   P 181.656 0 dive r pose 27l | B 204.777 9.648 v 0 1 f2 | kick
+ 258 D   P 181.656 0 dive r pose 27l | B 204.777 9.648 v 0 1 f2
  261 -   P 181.656 0 dive r pose 27l | B 204.777 10.648 v 0 0.500 f2
- 264 -   P 181.656 0 dive r pose 23l | B 204.777 12.148 v 0 1 f2 | kick
+ 264 -   P 181.656 0 dive r pose 23l | B 204.777 12.148 v 0 1 f2
  267 -   P 181.656 0 dive r pose 23l | B 204.777 13.148 v 0 0.500 f2
- 270 -   P 181.656 0 dive r pose 23l | B 204.777 14.648 v 0 1 f2 | kick
+ 270 -   P 181.656 0 dive r pose 23l | B 204.777 14.648 v 0 1 f2
  273 -   P 181.656 0 dive r pose 23l | B 204.777 15.648 v 0 0.500 f2
- 276 -   P 181.656 0 dive r pose 23l | B 204.777 17.148 v 0 1 f2 | kick
+ 276 -   P 181.656 0 dive r pose 23l | B 204.777 17.148 v 0 1 f2
  279 -   P 181.656 0 dive r pose 23l | B 204.777 18.148 v 0 0.500 f2
  282 -   P 181.656 0 dive r pose 23l | B 204.777 18.648 v 0 0 f2
  285 -   P 181.656 0 land r pose 9r | B 204.777 18.648 v 0 -0.500 f2
@@ -114,7 +114,7 @@
  339 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 -0.250 f2 | bounce
  342 -   P 181.656 0 walk r pose 0r | B 204.777 0.117 v 0 -0.750 f2
  345 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 -1.250 f2
- 348 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 0 f2
+ 348 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 0 f2 | bounce
  351 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 0 f2
  354 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 0 f2
  357 -   P 181.656 0 walk r pose 0r | B 204.777 0.367 v 0 0 f2

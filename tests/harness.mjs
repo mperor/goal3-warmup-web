@@ -22,7 +22,7 @@ export function heldAt(plan, frame) {
 
 // A run of the game, frame by frame: stepFrame(run, held) with the buttons held on its frame.
 export function createRun() {
-  return { s: createPractice(START.playerX, START.ballX), tapped: { a: false, b: false }, frame: 0 };
+  return { s: createPractice(START.playerX, START.ballX), tapped: { a: false, b: false }, held: { a: false, b: false }, frame: 0 };
 }
 
 // One frame: a logic tick on every 3rd, the pose on each. Returns { frame, input, pose, facing },
@@ -30,10 +30,12 @@ export function createRun() {
 export function stepFrame(run, held) {
   const { s } = run;
   const frame = run.frame;
-  run.tapped = { a: run.tapped.a || held.a, b: run.tapped.b || held.b };
+  // Only a new press waits for the next tick (js/game/input.js).
+  for (const c of ['a', 'b']) run.tapped[c] ||= held[c] && !run.held[c];
+  run.held = { a: held.a, b: held.b };
   let input = null;
   if (frame % FRAMES_PER_TICK === 0) {
-    input = { ...held, a: run.tapped.a, b: run.tapped.b };
+    input = { ...held, a: held.a || run.tapped.a, b: held.b || run.tapped.b };
     tickPractice(s, input);
     run.tapped = { a: false, b: false };
   }
