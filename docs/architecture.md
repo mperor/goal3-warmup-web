@@ -11,40 +11,31 @@ their output.
 
 ## Now
 
-One logic tick (every 3rd frame, as in the original) is `tickPractice` in `js/game/practice.js`:
+One logic tick (every 3rd frame, as in the original) is `tickPractice` in `js/game/practice.js`,
+which is the world of this screen:
 
 ```
 tickPractice(s, input)
-└─ step(s, input)
-   ├─ note what the reach checks need from before anyone moves (ballX, playerX, ...)
-   ├─ tickPlayer(player, input)        js/game/player.js
-   │  ├─ buttons: edges, the A+B window, double taps
-   │  ├─ by mode (walk, run, skid, air, land, dive): moves, actions (ACTIONS), jumps
-   │  └─ returns events for the ball as strings ('lift', 'strike:volley:5', 'kickA', ...)
-   ├─ chooseKick / applyEvent          kicks: reach checks (inReach, inKickReach, ...), the ball's new speed
-   ├─ the ball by who has it           at the feet, ridden, on the head (headBall), juggled (juggle),
-   │                                   in flight (tickBall), trapped, caught, taken up
-   └─ sounds pushed where things happen ('kick', 'shot', 'bounce')
-└─ sounds from comparing before and after ('jump', 'land', 'pickup')
+├─ step(s, input)
+│  ├─ look            what the contacts need from before anyone moves
+│  ├─ tickPlayer      js/game/player.js: the buttons (edges, the A+B window, double taps), then by
+│  │                  mode (walk, run, skid, air, land, dive) or action (ACTIONS); returns what he
+│  │                  asks of the ball ({ type: 'strike', kind, t }, 'groundKick', 'lift', ...)
+│  ├─ offTheRide      landed on the ball, or off it
+│  ├─ kickBall        which kick (chooseKick), and those that meet the ball (applyEvent)
+│  ├─ withPlayer      the ball at his feet, ridden, on his head, juggled
+│  ├─ body            knocked on as he pushes along the ground
+│  ├─ byItself        js/game/ball.js: flying, bouncing, rolling
+│  └─ takeOrTrap      caught, taken, trapped
+└─ s.events, s.sounds what happened, what did it, where the ball was; the sounds follow from it
 
-framePlayer(player)                    every frame: the pose, from a dozen flags (currentAnimation)
+framePlayer(player)   js/game/animation.js, every frame: the pose, from the state alone
 ```
 
-What makes it hard to follow:
+Who reaches what is a rule in `js/game/reach.js`; whose the ball is and how, `s.contact`.
 
-- **Four kinds of work in one pass.** What the player means, how things move, what reaches what,
-  and what is shown and heard are mixed in `tickPlayer` and `step`. A wrong pose may come from a
-  flag set by a reach check; a missing sound from the order of two `if`s.
-- **No owner for the ball's relation to the player.** Whether he has it, rides it, traps it, has it
-  on his head or juggles it is spread over nine fields of both objects (`hasBall`, `onBall`,
-  `trapping`, `juggleTicks`, `carried`, `headRide`, `lifted`, `flickFromRide`, `noCapture`). Nothing
-  keeps them from contradicting each other (one known case: `tests/invariants.test.mjs`, a trap
-  carried into a jump).
-- **The practice writes inside the player** (speed, facing, boost, taps) to carry out what the ball
-  did, so the player's state is not only the player's doing.
-- **Reach is code, not data.** The distances are measured and commented, but they live in a chain
-  of conditions whose order decides who wins; they cannot be listed, drawn or tested one by one.
-- **Events are strings, sounds have two sources**, so a tick has no single record of what happened.
+One thing to know when reading `player.js`: on the ground the original reads the pad a tick late
+as he goes into another state (`readLate`), so a short press just then is lost.
 
 ## The aim
 
