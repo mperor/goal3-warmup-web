@@ -1,12 +1,20 @@
 import { CPU_HZ, FRAME_CYCLES, createApu } from './apu.js';
 
 // Plays the captured register writes through the APU, one frame of writes per NES frame: the
-// song (intro once, then the loop) and sound effects. Like the game's sound engine, an effect takes
-// a channel from the music while it plays on it (the music's writes to it are held back).
+// song (intro once, then the loop) and sound effects. Like the game's sound engine (measured with
+// effects started at different places in the song, tools/capture_audio.py):
+// - an effect takes a channel from the music while it plays on it, a newer one from an older one;
+// - pulse 2 goes back to the melody's note as it is by then;
+// - the drum that slides pulse 2 down over a noise burst is left out whole when an effect has either;
+// - each effect cuts off the sample playing;
+// - a bounce or a landing does not sound over a shot.
 const CHANNEL_REGS = { p1: [0, 1, 2, 3], p2: [4, 5, 6, 7], tri: [8, 9, 10, 11], noise: [12, 13, 14, 15], dmc: [16, 17, 18, 19] };
 const ENABLE_BITS = { p1: 1, p2: 2, tri: 4, noise: 8, dmc: 16 };
 const CHANNEL_OF = [];
 Object.entries(CHANNEL_REGS).forEach(([ch, regs]) => regs.forEach((r) => (CHANNEL_OF[r] = ch)));
+
+// What does not sound while an effect plays (other pairs were not tried).
+const DROPPED_DURING = { shot: ['bounce', 'land'] };
 
 const SUBSTEPS = 4; // averaged per output sample against aliasing
 const DC_BLOCK = 0.995;
@@ -24,12 +32,39 @@ export function decodeFrames(base64) {
   return frames;
 }
 
+// Marks the writes of the pulse 2 drum in the song: it slides down for DRUM_SLIDE frames, then the melody's
+// note is written back, and its noise dies away over a few more. Per frame: [reg, value, part], part
+// 'start' (its first frame), 'drum', 'back' (the note written back) or none.
+const DRUM_SLIDE = 3;
+const DRUM_NOISE = 5;
+function markDrums(song) {
+  const marked = song.map((writes) => writes.map(([reg, value]) => [reg, value, null]));
+  const on = (i, ch) => (marked[i] ?? []).filter(([reg]) => CHANNEL_OF[reg] === ch);
+  marked.forEach((writes, i) => {
+    const p2 = on(i, 'p2');
+    if (!(p2.length > 2 && p2[0][0] === 4 && p2[1][0] === 4 && p2[2][0] === 5)) return;
+    for (const w of [...p2, ...on(i, 'noise')]) w[2] = 'start';
+    for (let k = 1; k < DRUM_SLIDE; k++) on(i + k, 'p2').forEach((w) => (w[2] = 'drum'));
+    on(i + DRUM_SLIDE, 'p2').slice(0, 4).forEach((w) => (w[2] = 'back'));
+    for (let k = 1; k <= DRUM_NOISE; k++) {
+      const tail = on(i + k, 'noise');
+      if (tail.some(([reg]) => reg === 0x0e)) break; // the next beat
+      tail.forEach((w) => (w[2] = 'drum'));
+    }
+  });
+  return marked;
+}
+
 // data: { intro, loop: frames; sfx: { name: { channels, frames } }; samples: { address: Uint8Array } }
-export function createSequencer(data, sampleRate) {
+// apu: the sound chip to play on (tests give their own, to see what is written to it).
+export function createSequencer(data, sampleRate, apu = null) {
   const memory = new Uint8Array(0x10000);
   Object.entries(data.samples).forEach(([address, bytes]) => memory.set(bytes, Number(address)));
-  const apu = createApu((address) => memory[address]);
-  const song = [...data.intro, ...data.loop];
+  apu ??= createApu((address) => memory[address]);
+  const song = markDrums([...data.intro, ...data.loop]);
+  const melody = [0, 8, 0, 0]; // pulse 2 as the melody has it, whoever has the channel
+  let drumLeftOut = false;
+  let cutSample = false;
   let shadowEnable = 0;
   const owner = {}; // channel -> playing effect
   const effects = [];
@@ -43,54 +78,63 @@ export function createSequencer(data, sampleRate) {
   const maskOf = (channels) => [...channels].reduce((m, ch) => m | ENABLE_BITS[ch], 0);
   const effectMask = () => effects.reduce((m, e) => m | maskOf(e.held), 0);
 
-  function musicWrite(reg, value) {
+  function musicWrite(reg, value, part) {
     if (reg === 0x15) {
       shadowEnable = value;
       apu.enable(0x1f & ~effectMask(), value);
       return;
     }
-    if (!owner[CHANNEL_OF[reg]]) apu.write(reg, value);
+    const ch = CHANNEL_OF[reg];
+    let leftOut = part && drumLeftOut;
+    if (ch === 'p2' && (part === null || part === 'back')) {
+      // A note that began under a drum left out has not been heard yet.
+      if (part === 'back' && melody[reg - 4] !== value) leftOut = false;
+      melody[reg - 4] = value;
+    }
+    if (!owner[ch] && !leftOut) apu.write(reg, value);
   }
 
-  // An effect holds a channel only from its first to its last write to it.
+  // An effect holds a channel from its first to its last write to it.
   function take(effect, ch) {
-    if (owner[ch] && owner[ch] !== effect) giveBack(owner[ch], ch);
+    owner[ch]?.held.delete(ch);
     owner[ch] = effect;
     effect.held.add(ch);
   }
 
-  // The music gets the channel back as it is: like the game's engine, nothing is written back, the
-  // music's next writes take over (checked against the original's writes for the shot).
+  // The music gets the channel back on the frame after: pulse 2 with the melody's note, the others as they are,
+  // for the music's next writes to take over.
   function giveBack(effect, ch) {
     effect.held.delete(ch);
-    if (owner[ch] !== effect) return;
     delete owner[ch];
     apu.enable(ENABLE_BITS[ch], playing ? shadowEnable : 0);
-  }
-
-  function end(effect) {
-    effects.splice(effects.indexOf(effect), 1);
-    [...effect.held].forEach((ch) => giveBack(effect, ch));
+    if (ch === 'p2' && playing) melody.forEach((value, i) => apu.write(4 + i, value));
   }
 
   function frame() {
+    for (const effect of [...effects]) {
+      [...effect.held].forEach((ch) => effect.spans[ch][1] < effect.position && giveBack(effect, ch));
+      if (effect.position >= effect.frames.length) effects.splice(effects.indexOf(effect), 1);
+    }
     // A channel an effect starts on this frame is its before the music writes to it.
-    effects.forEach((effect) => Object.entries(effect.spans)
-      .forEach(([ch, [first]]) => first === effect.position && take(effect, ch)));
+    for (const effect of effects) {
+      Object.entries(effect.spans).forEach(([ch, [first]]) => first === effect.position && take(effect, ch));
+      if (effect.position === 0) cutSample = true;
+    }
+    if (cutSample) apu.enable(ENABLE_BITS.dmc, 0);
+    cutSample = false;
     if (playing) {
-      song[position].forEach(([reg, value]) => musicWrite(reg, value));
+      if (song[position].some(([, , part]) => part === 'start')) drumLeftOut = Boolean(owner.p2 || owner.noise);
+      song[position].forEach(([reg, value, part]) => musicWrite(reg, value, part));
       position = position + 1 < song.length ? position + 1 : data.intro.length;
     }
-    for (const effect of [...effects]) {
+    for (const effect of effects) {
       const at = effect.position;
       effect.frames[at].forEach(([reg, value]) => {
         // Its channel switches are for the channels it still has to play on, that no other has.
         if (reg === 0x15) apu.enable(maskOf(Object.keys(effect.spans).filter((ch) => effect.spans[ch][1] >= at && (!owner[ch] || owner[ch] === effect))), value);
         else if (owner[CHANNEL_OF[reg]] === effect) apu.write(reg, value);
       });
-      Object.entries(effect.spans).forEach(([ch, [, last]]) => last === at && giveBack(effect, ch));
       effect.position += 1;
-      if (effect.position >= effect.frames.length) end(effect);
     }
   }
 
@@ -118,9 +162,11 @@ export function createSequencer(data, sampleRate) {
     playEffect(name) {
       const sfx = data.sfx[name];
       if (!sfx) return;
-      // A newer effect takes over from an older one on the same channels.
-      effects.filter((e) => e.channels.some((ch) => sfx.channels.includes(ch))).forEach(end);
-      effects.push({ channels: sfx.channels, spans: spansOf(sfx), held: new Set(), frames: sfx.frames, position: 0 });
+      if (effects.some((e) => DROPPED_DURING[e.name]?.includes(name))) {
+        cutSample = true;
+        return;
+      }
+      effects.push({ name, spans: spansOf(sfx), held: new Set(), frames: sfx.frames, position: 0 });
     },
     render(out) {
       for (let i = 0; i < out.length; i++) {

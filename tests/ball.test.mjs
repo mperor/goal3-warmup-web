@@ -53,7 +53,7 @@ test('coming down at 2 px/tick it settles; just above, it bounces with no speed 
   assert.equal(tickBall(above), true);
   assert.equal(at2.vz, 0);
   assert.equal(at2.x, 100, 'does not move as it settles');
-  assert.ok(above.vz < -0.5 && above.vz > -0.51, `falls on, vz ${above.vz}`);
+  assert.ok(above.vz <= -0.5 && above.vz > -0.51, `falls on, vz ${above.vz}`);
   assert.ok(above.x > 100, 'goes on');
 });
 

@@ -8,7 +8,8 @@ scripted action per run. The logs of the sound chip register writes give:
          every 72.2 s, notes now and then a frame off between passes; the loop starts where the
          register state and the following writes match one period later, so the seam is clean)
   sfx    the writes that differ from a run without the action, on the channels the effect takes
-         (the game's sound engine takes a channel from the music for the length of an effect)
+         (the game's sound engine takes a channel from the music for the length of an effect, then
+         sets pulse 2 back to the melody's note: that is js/audio/sequencer.js's to do)
 
 Needs your own ROM dump at rom/nsl-jp.nes and Mesen 2.2.1 (set MESEN or have `mesen` on PATH).
 Logs go to tools/.cache/audio/ (git-ignored). Python 3.10+, stdlib only.
@@ -44,11 +45,13 @@ RUNS = {
     "pass-jump": (1500, PASS + [(1300, 1304, {"a": True, "b": True})]),
     "pass-run": (1500, PASS + [(1300, 1303, {"right": True}), (1306, 1340, {"right": True})]),
 }
-# effect: (run, run it is compared with, first frame, last frame); found by diffing the runs
+# effect: (run, run it is compared with, first frame, last frame, and which channels it plays on where
+# others differ too); found by diffing the runs
 SFX = {
     "kick": ("pass", "idle", 1015, 1032),
-    "shot": ("shot", "idle", 1021, 1127),       # the kick and the ball's whoosh, fading out
-    "bounce": ("pass", "idle", 1117, 1125),
+    "shot": ("shot", "idle", 1021, 1127, ("noise",)),  # the kick and the whoosh, fading out; the song's drum
+                                             # is left out meanwhile, which shows on pulse 2
+    "bounce": ("pass", "idle", 1186, 1194),
     "jump": ("pass-jump", "pass", 1300, 1309),
     "land": ("pass-jump", "pass", 1348, 1354),
     "pickup": ("pass-run", "pass", 1375, 1396),  # running into the ball and taking it
@@ -158,7 +161,12 @@ def minus(a, b):
     return out
 
 
-def effect(runs, run, base, first, last):
+def gives_back(writes):
+    """Pulse 2 set back to the melody's note after an effect: part of the music, not of the effect."""
+    return [r for r, _ in writes[:4]] == [4, 5, 6, 7]
+
+
+def effect(runs, run, base, first, last, only=None):
     """The channels the effect takes, each from its first to its last frame that differs from the run
     without it, and in that span all the writes to it (the game holds the music's back, so these
     are the effect's own, even where one happens to equal the music's), plus the channel switches
@@ -167,7 +175,10 @@ def effect(runs, run, base, first, last):
     spans = {}
     for f in range(first, last + 1):
         for c in CHANNELS:
-            if [x for x in w[f] if channel(x[0]) == c] != [x for x in b[f] if channel(x[0]) == c]:
+            own = [x for x in w[f] if channel(x[0]) == c]
+            if only and c not in only or c == "p2" and gives_back(own):
+                continue
+            if own != [x for x in b[f] if channel(x[0]) == c]:
                 spans[c] = (spans[c][0], f) if c in spans else (f, f)
     chans = set(spans)
     frames = []

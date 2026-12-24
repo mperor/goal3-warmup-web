@@ -37,51 +37,51 @@
  108 -   P 121 15 air r pose 7r | B 133 50 v 0 -4.500 f0
  111 -   P 121 16.500 air r pose 7r | B 133 45.500 v 0 -5 f0
  114 -   P 121 17.500 air r pose 7r | B 132.500 46.500 v -0.500 0.500 f0
- 117 -   P 121 18 air r pose 7r | B 132.625 46.125 v 0.125 -0.875 f0
- 120 -   P 121 18 air r pose 7r | B 132.750 45.250 v 0.125 -1.375 f0
- 123 -   P 121 17.500 air r pose 7r | B 132.875 43.875 v 0.125 -1.875 f0
- 126 -   P 121 16.500 air r pose 7r | B 133 42 v 0.125 -2.375 f0
- 129 -   P 121 15 air r pose 7r | B 133.125 39.625 v 0.125 -2.875 f0
- 132 -   P 121 13 air r pose 7r | B 133.250 36.750 v 0.125 -3.375 f0
- 135 -   P 121 10.500 air r pose 7r | B 133.375 33.375 v 0.125 -3.875 f0
- 138 -   P 121 7.500 air r pose 7r | B 133.500 29.500 v 0.125 -4.375 f0
- 141 -   P 121 4 air r pose 7r | B 133.625 25.125 v 0.125 -4.875 f0
- 144 -   P 121 0 land r pose 7r | B 133.750 20.250 v 0.125 -5.375 f0 | land
- 147 -   P 121 0 land r pose 9r | B 133.875 14.875 v 0.125 -5.875 f0
- 150 -   P 121 0 land r pose 9r | B 134 9 v 0.125 -6.375 f0
- 153 -   P 121 0 land r pose 9r | B 134.125 2.625 v 0.125 -6.875 f0
- 156 -   P 121 0 land r pose 9r | B 134.250 0.750 v 0.125 -7.375 f0
- 159 -   P 121 0 land r pose 9r | B 134.250 3.434 v 0 2.184 f0 | bounce
- 162 -   P 121 0 walk r pose 19r trap | B 134.750 3.934 v 0.500 0 f0
- 165 -   P 121 0 walk r pose 19r trap | B 134.750 3.934 v 0 -0.500 f0
- 168 -   P 121 0 walk r pose 19r trap | B 134.750 3.434 v 0 -1 f0
- 171 -   P 121 0 walk r pose 19r trap | B 134.750 2.434 v 0 -1.500 f0
- 174 -   P 121 0 walk r pose 19r trap | B 134.750 0.934 v 0 -2 f0
- 177 -   P 121 0 walk r pose 19r trap | B 134.750 0.934 v 0 -2.500 f0
- 180 -   P 121 0 walk r pose 19r ball | B 133.750 0.934 v 0 0 f0 | bounce,pickup
- 183 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 186 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 189 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 192 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 195 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 198 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 201 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 204 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 207 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 210 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 213 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 216 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 219 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 222 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 225 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 228 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 231 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 234 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 237 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 240 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 243 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 246 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 249 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 252 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 255 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
- 258 -   P 121 0 walk r pose 0r ball | B 133.750 0.934 v 0 0 f0
+ 117 -   P 121 18 air r pose 7r | B 132 47 v -0.500 0 f0
+ 120 -   P 121 18 air r pose 7r | B 131.500 47 v -0.500 -0.500 f0
+ 123 -   P 121 17.500 air r pose 7r | B 131.500 46.500 v 0 -1 f0
+ 126 -   P 121 16.500 air r pose 7r | B 131.500 45.500 v 0 -1.500 f0
+ 129 -   P 121 15 air r pose 7r | B 131.500 44 v 0 -2 f0
+ 132 -   P 121 13 air r pose 7r | B 131.500 42 v 0 -2.500 f0
+ 135 -   P 121 10.500 air r pose 7r | B 131.500 39.500 v 0 -3 f0
+ 138 -   P 121 7.500 air r pose 7r | B 131.500 36.500 v 0 -3.500 f0
+ 141 -   P 121 4 air r pose 7r | B 131.500 33 v 0 -4 f0
+ 144 -   P 121 0 land r pose 7r trap | B 131.500 29 v 0 -4.500 f0 | land
+ 147 -   P 121 0 land r pose 9r trap | B 131.500 24.500 v 0 -5 f0
+ 150 -   P 121 0 land r pose 9r trap | B 131.500 19.500 v 0 -5.500 f0
+ 153 -   P 121 0 land r pose 9r trap | B 131.500 14 v 0 -6 f0
+ 156 -   P 121 0 land r pose 9r trap | B 131.500 8 v 0 -6.500 f0
+ 159 -   P 121 0 land r pose 9r trap | B 131.500 1.500 v 0 -7 f0
+ 162 -   P 121 0 walk r pose 10r trap | B 131.500 0.500 v 0 -7.500 f0
+ 165 -   P 121 0 walk r pose 10r ball | B 133.500 0.500 v 0 0 f0 | bounce,pickup
+ 168 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 171 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 174 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 177 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 180 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 183 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 186 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 189 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 192 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 195 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 198 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 201 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 204 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 207 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 210 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 213 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 216 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 219 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 222 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 225 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 228 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 231 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 234 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 237 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 240 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 243 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 246 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 249 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 252 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 255 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0
+ 258 -   P 121 0 walk r pose 0r ball | B 133.500 0.500 v 0 0 f0

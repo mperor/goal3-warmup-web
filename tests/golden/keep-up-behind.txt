@@ -60,28 +60,28 @@
  177 -   P 137.313 0 walk l pose 19l trap | B 129.500 7.473 v -0.500 -3 f0
  180 -   P 137.313 0 walk l pose 19l trap | B 129 4.473 v -0.500 -3.500 f0
  183 -   P 137.313 0 walk l pose 19l trap | B 128.500 0.973 v -0.500 -4 f0
- 186 -   P 137.313 0 walk l pose 19l trap | B 128.500 0.973 v 0 -4.500 f0
- 189 -   P 137.313 0 walk l pose 19l ball | B 125.500 0.973 v 0 0 f0 | bounce,pickup
- 192 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 195 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 198 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 201 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 204 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 207 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 210 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 213 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 216 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 219 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 222 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 225 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 228 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 231 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 234 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 237 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 240 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 243 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 246 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 249 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 252 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 255 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
- 258 -   P 137.313 0 walk l pose 0l ball | B 125.500 0.973 v 0 0 f0
+ 186 -   P 137.313 0 walk l pose 19l trap | B 128 0.973 v -0.500 -4.500 f0
+ 189 -   P 137.313 0 walk l pose 19l ball | B 125.625 0.973 v 0 0 f0 | bounce,pickup
+ 192 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 195 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 198 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 201 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 204 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 207 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 210 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 213 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 216 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 219 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 222 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 225 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 228 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 231 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 234 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 237 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 240 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 243 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 246 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 249 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 252 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 255 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
+ 258 -   P 137.313 0 walk l pose 0l ball | B 125.625 0.973 v 0 0 f0
