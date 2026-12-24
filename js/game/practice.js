@@ -308,6 +308,8 @@ function applyEvent(s, e) {
   const { player: p, ball: b } = s;
   const event = e.type;
   if (event === 'lift' && (p.hasBall || s.contact.from === 'trap')) {
+    // Out of a trap he turns back the way he was going into it.
+    if (s.contact.from === 'trap') faceBall(p, s.contact.way < 0 ? 'left' : 'right');
     release(s);
     s.lifted = true;
     b.vx = 0;
@@ -555,7 +557,7 @@ function kickBall(s, requests) {
   const liftTrapped = requests.some((e) => e.type === 'liftTrapped');
   if (liftTrapped) {
     setTrapping(s.player, false);
-    relate(s, 'free', { from: 'trap' });
+    relate(s, 'free', { from: 'trap', way: s.contact.way });
   }
   if (s.contact.from === 'trapKick' && (s.player.mode === 'air' || !s.player.action)) relate(s, 'free');
   // The ball he was trapping as he started a kick is still drawn to him.

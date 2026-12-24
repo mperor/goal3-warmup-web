@@ -14,7 +14,7 @@
   39 RD  P 132.742 13 air r pose 7r ball | B 144 13 v 1.758 0 f1
   42 RDA P 133.652 17 air/jumpKick r pose 7r ball | B 145 17 v 0.910 0 f1
   45 RD  P 134.594 20.500 air/jumpKick r pose 7r ball | B 146 20 v 0.941 0 f1
-  48 RD  P 135.566 23.500 air/jumpKick r pose 8r ball | B 147 23 v 0.973 0 f1
+  48 RD  P 135.566 23.500 air/jumpKick r pose 7r ball | B 147 23 v 0.973 0 f1
   51 RD  P 136.570 26 air/jumpKick r pose 8r | B 149.797 27.750 v 2.797 4.250 f5 | kick
   54 RD  P 137.605 28 air/jumpKick r pose 8r | B 152.594 32 v 2.797 3.750 f5
   57 RD  P 138.672 29.500 air/jumpKick r pose 8r | B 155.391 35.750 v 2.797 3.250 f3
@@ -22,7 +22,7 @@
   63 -   P 140.805 31 air/jumpKick r pose 8r | B 160.984 41.750 v 2.797 2.250 f4
   66 -   P 141.871 31 air/jumpKick r pose 8r | B 163.781 44 v 2.797 1.750 f4
   69 -   P 142.938 30.500 air/jumpKick r pose 8r | B 166.578 45.750 v 2.797 1.250 f1
-  72 -   P 144.004 29.500 air r pose 7r | B 169.375 47 v 2.797 0.750 f1
+  72 -   P 144.004 29.500 air/jumpKick r pose 8r | B 169.375 47 v 2.797 0.750 f1
   75 -   P 145.070 28 air r pose 7r | B 172.172 47.750 v 2.797 0.250 f5
   78 -   P 146.137 26 air r pose 7r | B 174.969 48 v 2.797 -0.250 f5
   81 -   P 147.203 23.500 air r pose 7r | B 177.766 47.750 v 2.797 -0.750 f3
