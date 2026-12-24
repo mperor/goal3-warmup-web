@@ -18,7 +18,7 @@
   51 D   P 121 0 walk/pass r pose 8r | B 144.188 20 v 2.797 3.750 f1
   54 D   P 121 0 walk/pass r pose 8r | B 146.984 23.750 v 2.797 3.250 f1
   57 D   P 121 0 walk r pose 0r | B 149.781 27 v 2.797 2.750 f5
-  60 -   P 121 0 walk r pose 0r | B 152.578 29.750 v 2.797 2.250 f5
+  60 -   P 121 0 walk r pose 1r | B 152.578 29.750 v 2.797 2.250 f5
   63 -   P 121 0 walk r pose 0r | B 155.375 32 v 2.797 1.750 f3
   66 -   P 121 0 walk r pose 0r | B 158.172 33.750 v 2.797 1.250 f3
   69 -   P 121 0 walk r pose 0r | B 160.969 35 v 2.797 0.750 f4

@@ -2,7 +2,10 @@
 // and which sounds go with it. Timings as in tests/plans.mjs (frames from the start of the screen).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createPractice, tickPractice } from '../js/game/practice.js';
 import { doubleTap, runPlan, tap } from './harness.mjs';
+
+const IDLE = { left: false, right: false, up: false, down: false, a: false, b: false };
 
 // Every tick as { frame, mode, action, hasBall, ball: {x, z, vx, vz}, sounds }.
 function play(plan, frames) {
@@ -74,12 +77,35 @@ test('A as the lifted ball drops to his foot knocks it up again', () => {
   assert.equal(keepUp.hasBall, false);
 });
 
+test('A at a ball high above him swings high and knocks it up as it comes down to the leg', () => {
+  const ticks = play([...tap(31, 'AB'), ...tap(103, 'A')], 160);
+  const kick = ticks.find((t) => t.action === 'highKick' && t.sounds.includes('kick'));
+  assert.ok(kick, 'met by the high kick');
+  assert.ok(kick.ball.vz > 0 && kick.ball.vx === 0, 'straight up');
+});
+
+test('A breaks off the volley B started, but not once it has met the ball', () => {
+  const kicks = (a) => play([...tap(31, 'AB'), ...tap(100, 'B'), ...tap(a, 'A')], 200).map((t) => t.action);
+  assert.ok(kicks(109).includes('keepUp'));
+  assert.deepEqual([...new Set(kicks(121))], [null, 'lift', 'volleyShot']);
+});
+
+test('pushing along on the ground he knocks a ball near him on the way he goes', () => {
+  const s = createPractice(100, 118);
+  Object.assign(s.player, { mode: 'dive', facing: 'right' });
+  s.player.dive.landed = true;
+  for (let i = 0; i < 8 && s.ball.vx === 0; i++) tickPractice(s, { ...IDLE, right: true });
+  assert.equal(s.ball.vx, 2.25);
+  assert.equal(s.ball.vz, 1);
+  assert.equal(s.events[0].by, 'crawl');
+});
+
 test('an overhead kick in a jump sends a dropping ball towards the goal at 8 px/tick', () => {
-  const plan = [[40, 70, 'R'], ...tap(120, 'AB'), ...tap(208, 'A'), ...tap(327, 'A'), ...tap(389, 'AB'), ...tap(398, 'B')];
-  const ticks = play(plan, 470);
-  const jump = firstWith(ticks, 'jump', 380);
-  const shot = firstWith(ticks, 'shot', 380);
-  const land = firstWith(ticks, 'land', 380);
+  const plan = [...tap(31, 'AB'), ...tap(115, 'A'), ...tap(181, 'AB'), ...tap(190, 'B')];
+  const ticks = play(plan, 330);
+  const jump = firstWith(ticks, 'jump', 181);
+  const shot = firstWith(ticks, 'shot', 181);
+  const land = firstWith(ticks, 'land', 181);
   assert.ok(jump && shot && land, 'jump, shot and landing sounds');
   assert.ok(jump.frame < shot.frame && shot.frame < land.frame, 'in that order');
   assert.equal(shot.action, 'overhead');
@@ -100,9 +126,9 @@ test('the ball hits the ground with a bounce sound after a pass', () => {
 });
 
 test('the record of a tick says what made each kick and where the ball was; the sounds come from it', () => {
-  const plan = [[40, 70, 'R'], ...tap(120, 'AB'), ...tap(208, 'A'), ...tap(327, 'A'), ...tap(389, 'AB'), ...tap(398, 'B')];
+  const plan = [...tap(31, 'AB'), ...tap(115, 'A'), ...tap(181, 'AB'), ...tap(190, 'B')];
   const events = [];
-  runPlan(plan, 470, (s) => {
+  runPlan(plan, 330, (s) => {
     events.push(...s.events);
     // Every kind of event so far has the sound of its name, in the order they happened.
     assert.deepEqual(s.sounds, s.events.map((e) => e.type));

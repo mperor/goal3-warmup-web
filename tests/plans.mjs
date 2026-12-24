@@ -17,6 +17,13 @@ export const PLANS = {
   'pass-late-down': [200, [...tap(24, 'A'), [34, 60, 'D']]],
   'shot-late-down': [200, [...tap(24, 'B'), [28, 36, 'U'], [38, 70, 'D']]],
   'shot-up-and-down': [600, [[20, 200, 'U'], ...tap(60, 'B'), [260, 400, 'L'], [300, 500, 'D'], ...tap(420, 'B')]],
+  // On the ground after a dive: rolling into the depth, pushing along diagonally, a dive from there.
+  'lie-roll': [400, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), [130, 200, 'U'], [200, 260, 'D']]],
+  'lie-diagonal': [300, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), [130, 200, 'LU'], [200, 250, 'RD']]],
+  'lie-b-163': [260, [...tap(10, 'A'), [97, 106, 'R'], ...tap(100, 'B'), ...tap(163, 'B')]],
+  // A at a ball high above him, meeting it; A breaking off the volley B started.
+  'kick-high-a-24': [260, [...tap(31, 'AB'), ...tap(103, 'A')]],
+  'kick-b-a-3': [260, [...tap(31, 'AB'), ...tap(100, 'B'), ...tap(109, 'A')]],
   'lob-up': [300, [[10, 30, 'L'], [100, 280, 'U'], ...tap(130, 'A')]],
   // The README GIF's moves: lift, keep it up twice, an overhead kick off the wall, a run and a volley.
   juggle: [800, [

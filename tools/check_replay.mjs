@@ -26,7 +26,7 @@ const RECORDINGS = {
       { name: 'overhead kick at the edge of reach', from: 3590, to: 3620,
         player: { mode: 'air', facing: 'right' } },
       { name: 'land, hold A, volley a dropping ball from the ground', from: 3944, to: 3990,
-        player: { mode: 'land', facing: 'right', land: { ticks: 2 } } },
+        player: { mode: 'land', facing: 'right', land: { ticks: 3 } } },
       { name: 'walk with A held, brake, high volley', from: 4040, to: 4100,
         player: { facing: 'right' } },
       { name: 'sprint with the ball, A+B+forward: skid and flick it over the head', from: 4871, to: 4900,
@@ -134,11 +134,11 @@ const RECORDINGS = {
   specials: {
     scenarios: [
       { name: 'dive into a slow ball: shot; push back on the ground, B: dive backwards, shot again', from: 218, to: 340,
-        poses: true, player: { mode: 'dive', facing: 'right', dive: { fromDive: true } } },
+        poses: true, player: { mode: 'dive', facing: 'right' } },
       { name: 'dive, then push along on the ground with taps', from: 635, to: 728, poses: true,
-        player: { mode: 'dive', facing: 'right', dive: { fromDive: true }, input: { prevB: true, prevDir: 1 } } },
+        player: { mode: 'dive', facing: 'right', input: { prevB: true, prevDir: 1 } } },
       { name: 'dive into a lying ball: shot; dive into it back off the wall, shot on landing', from: 1817, to: 1990,
-        poses: true, player: { mode: 'dive', facing: 'right', dive: { fromDive: true }, input: { prevB: true, prevDir: 1 } } },
+        poses: true, player: { mode: 'dive', facing: 'right', input: { prevB: true, prevDir: 1 } } },
       { name: 'jump onto a rolling ball, stand up, walk taps and a run on it, jump off', from: 1643, to: 1763,
         poses: true, player: { mode: 'air', facing: 'right' } },
       { name: 'jump, catch the ball back off the wall on the way down, land with it', from: 2470, to: 2540,
