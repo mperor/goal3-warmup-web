@@ -84,6 +84,7 @@ neither the ROM nor the recordings:
 | `tests/golden.test.mjs`       | the plans of `tests/plans.mjs` (every mode, sound and action but one) against the traces in `tests/golden/`, tick by tick |
 | `tests/invariants.test.mjs`   | 300 seeded random plans against rules that always hold (on the screen, one relation with the ball at a time, ...) |
 | `tests/interaction.test.mjs`  | what a press does with the ball, and its sounds                             |
+| `tests/audio.test.mjs`        | the sound effects over the music, against what the original writes to its sound chip |
 | `tests/ball.test.mjs`         | the ball's physics against the original's numbers                           |
 | `tests/reach.test.mjs`        | each reach rule (`js/game/reach.js`) against the hits and misses measured on the original, and its boxes against what it decides |
 | `tests/preload.test.mjs`      | the `modulepreload` list in `index.html`                                    |

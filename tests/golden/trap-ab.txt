@@ -48,20 +48,20 @@
  141 R   P 31.063 0 skid l pose 6l | B 45.750 43 v -2.250 -7.500 f0
  144 R   P 31.563 0 skid l pose 6l | B 43.500 35.500 v -2.250 -8 f3
  147 R   P 32.563 0 walk l pose 6l | B 41.250 27.500 v -2.250 -8.500 f3
- 150 R   P 32.563 0 walk r pose 10r trap | B 41.250 28 v 0 0 f3
- 153 R   P 32.563 0 walk r pose 10r trap | B 41.250 28 v -0.500 -0.500 f3
- 156 R   P 32.563 0 walk r pose 10r trap | B 40.750 27.500 v -0.500 -1 f2
- 159 R   P 32.563 0 walk r pose 10r trap | B 40.250 26.500 v -0.500 -1.500 f2
- 162 R   P 32.563 0 walk r pose 10r trap | B 39.750 25 v -0.500 -2 f2
- 165 RAB P 32.563 0 walk/flick r pose 6r ball | B 44.750 0 v 0 0 f2 | pickup
- 168 R   P 32.563 0 walk/flick r pose 8r ball | B 44.750 0 v 0 0 f2
- 171 R   P 32.563 0 walk/flick r pose 8r ball | B 44.750 0 v 0 0 f2
- 174 RA  P 32.563 0 walk/flick r pose 20r | B 20 10 v 0 0 f2
- 177 R   P 32.563 0 walk/flick r pose 20r | B 22.250 19 v 2.250 8.500 f2
- 180 R   P 32.563 0 walk/flick r pose 20r | B 24.500 27.500 v 2.250 8 f4
- 183 R   P 32.563 0 walk/flick r pose 20r | B 26.750 35.500 v 2.250 7.500 f4
- 186 R   P 32.563 0 walk r pose 0r | B 29 43 v 2.250 7 f4
- 189 R   P 34.875 0 walk r pose 1r | B 31.250 50 v 2.250 6.500 f1
- 192 R   P 37.188 0 walk r pose 1r | B 33.500 56.500 v 2.250 6 f1
- 195 R   P 39.500 0 walk r pose 0r | B 35.750 62.500 v 2.250 5.500 f1
- 198 R   P 41.813 0 walk r pose 0r | B 38 68 v 2.250 5 f5
+ 150 R   P 32.563 0 walk r pose 10r trap | B 41.750 28 v 0.500 0 f3
+ 153 R   P 32.563 0 walk r pose 10r trap | B 42.250 28 v 0.500 -0.500 f4
+ 156 R   P 32.563 0 walk r pose 10r trap | B 42.250 27.500 v 0 -1 f4
+ 159 R   P 32.563 0 walk r pose 10r trap | B 42.250 26.500 v 0 -1.500 f4
+ 162 R   P 32.563 0 walk r pose 10r trap | B 42.250 25 v 0 -2 f4
+ 165 RAB P 32.563 0 walk/flick r pose 6r ball | B 44.250 0 v 0 0 f4 | pickup
+ 168 R   P 32.563 0 walk/flick r pose 8r ball | B 44.250 0 v 0 0 f4
+ 171 R   P 32.563 0 walk/flick r pose 8r ball | B 44.250 0 v 0 0 f4
+ 174 RA  P 32.563 0 walk/flick r pose 20r | B 20.250 10 v 0 0 f4
+ 177 R   P 32.563 0 walk/flick r pose 20r | B 22.500 19 v 2.250 8.500 f4
+ 180 R   P 32.563 0 walk/flick r pose 20r | B 24.750 27.500 v 2.250 8 f1
+ 183 R   P 32.563 0 walk/flick r pose 20r | B 27 35.500 v 2.250 7.500 f1
+ 186 R   P 32.563 0 walk r pose 0r | B 29.250 43 v 2.250 7 f1
+ 189 R   P 34.875 0 walk r pose 1r | B 31.500 50 v 2.250 6.500 f5
+ 192 R   P 37.188 0 walk r pose 1r | B 33.750 56.500 v 2.250 6 f5
+ 195 R   P 39.500 0 walk r pose 0r | B 36 62.500 v 2.250 5.500 f5
+ 198 R   P 41.813 0 walk r pose 0r | B 38.250 68 v 2.250 5 f3

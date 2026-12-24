@@ -45,12 +45,12 @@
  132 -   P 121 0 walk r pose 0r | B 133 0 v 0 -8.500 f0
  135 -   P 121 0 walk r pose 0r | B 133 0.500 v 0 -9 f0
  138 -   P 121 0 walk r pose 0r | B 133 3.996 v 0 2.996 f0 | bounce
- 141 -   P 121 0 walk r pose 19r trap | B 133.500 4.496 v 0.500 0 f0
- 144 -   P 121 0 walk r pose 19r trap | B 133.500 4.496 v 0 -0.500 f0
- 147 -   P 121 0 walk r pose 19r trap | B 133.500 3.996 v 0 -1 f0
- 150 -   P 121 0 walk r pose 19r trap | B 133.500 2.996 v 0 -1.500 f0
- 153 -   P 121 0 walk r pose 19r trap | B 133.500 1.496 v 0 -2 f0
- 156 -   P 121 0 walk r pose 19r trap | B 133.500 0.496 v 0 -2.500 f0
+ 141 -   P 121 0 walk r pose 19r trap | B 132.500 4.496 v -0.500 0 f0
+ 144 -   P 121 0 walk r pose 19r trap | B 132 4.496 v -0.500 -0.500 f0
+ 147 -   P 121 0 walk r pose 19r trap | B 131.500 3.996 v -0.500 -1 f0
+ 150 -   P 121 0 walk r pose 19r trap | B 131.500 2.996 v 0 -1.500 f0
+ 153 -   P 121 0 walk r pose 19r trap | B 131.500 1.496 v 0 -2 f0
+ 156 -   P 121 0 walk r pose 19r trap | B 131.500 0.496 v 0 -2.500 f0
  159 -   P 121 0 walk r pose 19r ball | B 133.500 0.496 v 0 0 f0 | bounce,pickup
  162 -   P 121 0 walk r pose 0r ball | B 133.500 0.496 v 0 0 f0
  165 -   P 121 0 walk r pose 0r ball | B 133.500 0.496 v 0 0 f0

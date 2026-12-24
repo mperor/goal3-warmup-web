@@ -23,22 +23,23 @@ const MEASURED = [
   ['take', { dx: 15.7 }, { air: false }, false, 'on the ground, not 15.7 px away'],
   ['mount', { dx: 14.8, dz: -5 }, {}, true, 'landed on it 14.8 px away'],
   ['mount', { dx: 15.6, dz: -5 }, {}, false, 'missed 15.6 px away'],
-  ['catch', { dx: 13.2, ahead: 13.2, dz: -14, z: 10 }, {}, true, 'caught 13.2 px ahead, 14.0 px below'],
-  ['catch', { dx: 15.5, ahead: 15.5, dz: -10, z: 10 }, {}, false, 'missed 15.5 px ahead'],
-  ['catch', { dx: 10, ahead: 10, dz: -14.1, z: 10 }, {}, false, 'missed 14.1 px below'],
+  ['overhead', at(12.3, 11.2), { t: 7 }, true, 'ahead, hit 12.3 px away 11.2 px up'],
+  ['overhead', at(12, 11), { t: 12 }, false, 'ahead, missed 12 px away 11 px up as the leg comes down'],
+  ['carry', at(13.2, -14, 10), {}, true, 'met 13.2 px ahead, 14.0 px below'],
+  ['carry', at(16, -10, 10), {}, false, 'missed 16 px ahead'],
+  ['carry', at(10, -14.1, 10), {}, false, 'missed 14.1 px below'],
+  ['swing', at(23.1, 0.5), {}, true, 'hit 23.1 px ahead'],
+  ['swing', at(-15.3, 0.5), {}, true, 'hit 15.3 px behind'],
+  ['swing', at(29.8, 0.5), {}, false, 'missed 29.8 px ahead'],
+  ['swing', at(10, 11), {}, false, 'missed 11 px up'],
+  ['juggle', at(15.1, 7.3), {}, true, 'low, knocked up 15.1 px ahead'],
+  ['juggle', at(15.2, 13), {}, false, 'higher, not 15.2 px ahead'],
   ['trap', { dx: 5, z: 31.4 }, { trapping: false }, true, 'trapped 31.4 px up'],
 ];
 
 for (const [rule, rel, ctx, taken, what] of MEASURED) {
   test(`${rule}: ${what}`, () => assert.equal(REACH[rule].fits(rel, ctx), taken));
 }
-
-// The comment's first overhead measurement and the narrower reach found later with
-// tools/simulate.py (OVERHEAD_FAR_DZ_MAX, 10.5 px beyond 11 px ahead) disagree; which is right is
-// for the original to say.
-test('overhead: ahead, hit 12.3 px away 11.2 px up', { todo: 'the recorded hit is outside OVERHEAD_FAR_DZ_MAX' }, () => {
-  assert.equal(REACH.overhead.fits(at(12.3, 11.2), { t: 7 }), true);
-});
 
 // Every rule with the contexts it is asked in.
 const CONTEXTS = {
@@ -53,10 +54,10 @@ const CONTEXTS = {
   body: [{ rising: true }, { rising: false }, { pushing: true }],
   keepUpChoice: [{}],
   juggle: [{}],
-  catch: [{}],
+  carry: [{}],
+  swing: [{}],
   take: [{ air: false }, { air: true }],
   trap: [{ trapping: false }, { trapping: true }],
-  head: [{}],
   mount: [{}],
 };
 

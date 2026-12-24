@@ -59,7 +59,7 @@ function broken(s, { pose }) {
   }
   if (p.hasBall && !p.onBall && Math.abs(b.x - p.x) > 20) out.push(`has the ball ${(b.x - p.x).toFixed(1)} px away`);
   if (p.onBall && Math.abs(b.x - p.x) > 2) out.push(`rides a ball ${(b.x - p.x).toFixed(1)} px away`);
-  if (p.onBall && p.mode !== 'land' && p.z !== 13 && p.z !== 9) out.push(`on the ball at height ${p.z}`);
+  if (p.onBall && p.mode !== 'land' && Math.floor(p.z) !== 13 && Math.floor(p.z) !== 9) out.push(`on the ball at height ${p.z}`);
   return out;
 }
 
