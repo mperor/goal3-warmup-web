@@ -17,26 +17,27 @@ which is the world of this screen:
 ```
 tickPractice(s, input)
 ├─ step(s, input)
-│  ├─ look            what the contacts need from before anyone moves
-│  ├─ tickPlayer      js/game/player.js: the buttons (edges, the A+B window, double taps), then by
-│  │                  mode (walk, run, skid, air, land, dive) or action (ACTIONS); returns what he
-│  │                  asks of the ball ({ type: 'strike', kind, t }, 'groundKick', 'lift', ...)
-│  ├─ offTheRide      landed on the ball, or off it
-│  ├─ kickBall        which kick (chooseKick), and those that meet the ball (applyEvent)
-│  ├─ withPlayer      the ball at his feet, ridden, on his head, juggled
-│  ├─ body            knocked on as he pushes along the ground
-│  ├─ byItself        js/game/ball.js: flying, bouncing, rolling
-│  └─ takeOrTrap      caught, taken, trapped
-└─ s.events, s.sounds what happened, what did it, where the ball was; the sounds follow from it, some
-                      from what the next tick brings (it is played ahead on a copy of the state)
+│  ├─ seeBall         js/game/player.js: whose the ball is and where, from before anyone moves
+│  ├─ tickPlayer      the pad (A and B, the A+B window, double taps) gives the state he is to go
+│  │                  into; his present one (STATES) lets it or not; the state then moves him.
+│  │                  Returns what he does to his own ball on this tick ('lift', 'pass', ...)
+│  ├─ offTheRide      jumping off the ball, or flicking it up from there
+│  ├─ struck          his kick met the ball at the end of the last tick: now it goes
+│  ├─ act             what he does to his own ball
+│  ├─ followOrFly     the ball at his feet, ridden, drawn to him, juggled; or js/game/ball.js:
+│  │                  flying, bouncing, rolling
+│  └─ meet            whether they meet now, by the box he has on this tick (js/game/reach.js):
+│                     he takes the ball, or his kick has met it (`touch`, for the next tick)
+└─ s.events, s.sounds what happened, what did it, where the ball was; the sounds follow from it
 
 framePlayer(player)   js/game/animation.js, every frame: the pose, from the state alone
 ```
 
-Who reaches what is a rule in `js/game/reach.js`; whose the ball is and how, `s.contact`.
+Where he meets the ball is a box in `js/game/reach.js`; whose the ball is and how, `s.contact`.
 
-One thing to know when reading `player.js`: on the ground the original reads the pad a tick late
-as he goes into another state (`readLate`), so a short press just then is lost.
+One thing to know when reading `player.js`: what a state goes over into at the end of a tick is
+`fresh` until its first own tick. He still looks as before then, and what the pad asks for waits; the
+pad is not read again until that is settled, so a short press just then is lost, as in the original.
 
 ## The aim
 
@@ -96,6 +97,7 @@ traces, `check_replay` and `compare_sim` give the same output before and after.
 | 3 | The world's phases over the player and the ball, in today's order (`practice.js` is the world of this screen) | `step` reads as its phases: look, the player, off the ride, kicks, with the player, by itself, take or trap; `practice.js` writes nothing inside the player, it calls what `player.js` offers for it (`seeBall`, `takeBall`, `juggled`, `startTrap`, ...) |
 | 4 | Contacts as data: kicks, traps, the head, catching, taking up, mounting as rules with shapes and a priority | every reach check is a rule in `js/game/reach.js` (`fits` decides, `shapes` gives the same as boxes, a test checks they agree); the measured hits and misses from the comments are unit tests (the one that disagreed was settled on the original); the order the rules are tried in is still that of `practice.js` |
 | 5 | The ball's relation as one state in the world | `s.contact` in `practice.js` is the one relation (free, feet, ridden, trapped, carried, juggled, with what each needs); seven fields are gone, what the world remembers whatever the relation (`noCapture`, `lifted`, `juggleWait`) stays apart; the player's `hasBall`, `onBall`, `trapping` are his view of it, and a test checks they always agree; the trap-into-a-jump case was settled first against the original (`trap-ab`, `docs/fidelity.md`) |
+| 5b | The player's state machine and the contacts as the original has them, read off its code | one table of states (`STATES` in `player.js`: priority, how long, what next, poses, what he does to his ball); contacts judged once, at the end of the tick, by the original's boxes (`BOXES` in `reach.js`); the fitted limits and what the world remembered (`noCapture`, `lifted`, `juggleWait`) are gone; every plan as on the original |
 | 6 | Only if the project grows to more players: controllers for each, the world deciding which player reaches the ball first | — |
 
 ## For the inspector
