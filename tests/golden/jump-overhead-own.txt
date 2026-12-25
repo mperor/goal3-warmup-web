@@ -1,0 +1,87 @@
+   0 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   3 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   9 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  21 R   P 123.313 0 walk r pose 1r ball | B 135 0 v 2.313 0 f0
+  24 -   P 124.875 0 stand r pose 0r ball | B 136 0 v 1.563 0 f0
+  27 -   P 125.688 0 stand r pose 0r ball | B 137 0 v 0.813 0 f0
+  30 R   P 129.188 0 run r pose 3r ball | B 142 0 v 3.500 0 f4
+  33 R   P 132.688 0 run r pose 3r ball | B 146 0 v 3.500 0 f4
+  36 R   P 136.188 0 run r pose 0r ball | B 150 0 v 3.500 0 f1
+  39 R   P 139.688 0 run r pose 0r ball | B 154 0 v 3.500 0 f1
+  42 R   P 143.188 0 run r pose 3r ball | B 158 0 v 3.500 0 f5
+  45 R   P 146.688 0 run r pose 3r ball | B 158 0 v 3.500 0 f5 | dribble
+  48 R   P 150.188 0 run r pose 0r ball | B 162 0 v 3.500 0 f3 | dribble
+  51 R   P 153.688 0 run r pose 0r ball | B 166 0 v 3.500 0 f3
+  54 R   P 157.188 0 run r pose 3r ball | B 170 0 v 3.500 0 f4
+  57 R   P 160.688 0 run r pose 3r ball | B 174 0 v 3.500 0 f4
+  60 AB  P 164.234 4 jump r pose 7r ball | B 176 4 v 3.547 0 f1 | jump
+  63 -   P 167.781 7.500 jump r pose 7r ball | B 179 7 v 3.547 0 f1
+  66 -   P 171.328 10.500 jump r pose 7r ball | B 183 10 v 3.547 0 f5
+  69 -   P 174.875 13 jump r pose 7r ball | B 186 13 v 3.547 0 f5
+  72 B   P 176.648 17 overheadOwnBall r pose 7r | B 188.023 16.500 v 2.023 3 f3
+  75 -   P 178.422 20.500 overheadOwnBall r pose 7r | B 190.047 19.500 v 2.023 2.500 f3
+  78 -   P 180.195 23.500 overheadOwnBall r pose 7r | B 192.070 22 v 2.023 2 f3
+  81 -   P 181.969 26 overheadOwnBall r pose 7r | B 194.094 24 v 2.023 1.500 f4
+  84 -   P 183.742 28 overheadOwnBall r pose 11r | B 196.117 25.500 v 2.023 1 f4
+  87 -   P 185.516 29.500 overheadOwnBall r pose 11r | B 198.141 26.500 v 2.023 0.500 f4
+  90 -   P 187.289 30.500 overheadOwnBall r pose 11r | B 200.164 27 v 2.023 0 f1
+  93 -   P 189.063 31 overheadOwnBall r pose 12r | B 202.188 27 v 2.023 -0.500 f1
+  96 -   P 190.836 31 overheadOwnBall r pose 13r | B 226.188 27 v 8 0 f5 | shot
+  99 -   P 192.609 30.500 overheadOwnBall r pose 13r | B 234.188 27 v 8 0 f3
+ 102 -   P 194.383 29.500 overheadOwnBall r pose 13r | B 242.188 27 v 8 0 f4
+ 105 -   P 196.156 28 overheadOwnBall r pose 13r | B 250.188 27 v 8 0 f1
+ 108 -   P 197.930 26 overheadOwnBall r pose 13r | B 258.188 27 v 8 0 f5
+ 111 -   P 199.703 23.500 overheadOwnBall r pose 13r | B 256.188 29 v -2 2 f5
+ 114 -   P 201.477 20.500 overheadOwnBall r pose 13r | B 254.188 31 v -2 2 f5
+ 117 -   P 203.250 17 fall r pose 7r | B 252.188 33 v -2 2 f2
+ 120 -   P 205.023 13 fall r pose 7r | B 250.188 35 v -2 2 f2
+ 123 -   P 206.797 8.500 fall r pose 7r | B 248.188 37 v -2 2 f2
+ 126 -   P 208.570 3.500 fall r pose 7r | B 246.188 39 v -2 2 f1
+ 129 -   P 210.344 0 fall r pose 7r | B 244.188 41 v -2 2 f1 | land
+ 132 -   P 211.117 0 land r pose 9r | B 242.188 43 v -2 2 f1
+ 135 -   P 211.117 0 land r pose 9r | B 240.188 45 v -2 2 f0
+ 138 -   P 211.117 0 land r pose 9r | B 238.188 47 v -2 1.500 f0
+ 141 -   P 211.117 0 land r pose 9r | B 236.188 48.500 v -2 1 f0
+ 144 -   P 211.117 0 land r pose 9r | B 234.188 49.500 v -2 0.500 f3
+ 147 -   P 211.117 0 stand r pose 0r | B 232.188 50 v -2 0 f3
+ 150 -   P 211.117 0 stand r pose 0r | B 230.188 50 v -2 -0.500 f3
+ 153 -   P 211.117 0 stand r pose 0r | B 228.188 49.500 v -2 -1 f2
+ 156 -   P 211.117 0 stand r pose 0r | B 226.188 48.500 v -2 -1.500 f2
+ 159 -   P 211.117 0 stand r pose 0r | B 224.188 47 v -2 -2 f2
+ 162 -   P 211.117 0 stand r pose 0r | B 222.188 45 v -2 -2.500 f1
+ 165 -   P 211.117 0 stand r pose 0r | B 220.188 42.500 v -2 -3 f1
+ 168 -   P 211.117 0 stand r pose 0r | B 218.188 39.500 v -2 -3.500 f1
+ 171 -   P 211.117 0 stand r pose 0r | B 216.188 36 v -2 -4 f0
+ 174 -   P 211.117 0 stand r pose 0r | B 214.188 32 v -2 -4.500 f0
+ 177 -   P 211.117 0 stand r pose 0r | B 212.188 27.500 v -2 -5 f0
+ 180 -   P 211.117 0 stand r pose 0r | B 210.188 22.500 v -2 -5.500 f3
+ 183 -   P 211.117 0 stand r pose 0r | B 208.188 17 v -2 -6 f3
+ 186 -   P 211.117 0 stand r pose 0r | B 206.188 11 v -2 -6.500 f3
+ 189 -   P 211.117 0 stand r pose 0r | B 204.188 4.500 v -2 -7 f2
+ 192 -   P 211.117 0 stand r pose 0r | B 202.188 0.500 v -2 -7.500 f2
+ 195 -   P 211.117 0 stand l pose 0r drawn | B 200.375 3.246 v -1.813 2.246 f2 | bounce,touch
+ 198 -   P 211.117 0 trap l pose 19l drawn | B 200.875 3.746 v 0.500 0 f2
+ 201 -   P 211.117 0 trap l pose 19l drawn | B 201.375 3.746 v 0.500 -0.500 f2
+ 204 -   P 211.117 0 trap l pose 19l drawn | B 201.375 3.246 v 0 -1 f2
+ 207 -   P 211.117 0 trap l pose 19l drawn | B 201.375 2.246 v 0 -1.500 f2
+ 210 -   P 211.117 0 trap l pose 19l drawn | B 201.375 0.746 v 0 -2 f2
+ 213 -   P 211.117 0 trap l pose 19l ball | B 201.375 0.746 v 0 -2.500 f2
+ 216 -   P 211.117 0 trap l pose 19l ball | B 199.375 0.746 v 0 0 f2
+ 219 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 222 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 225 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 228 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 231 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 234 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 237 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 240 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 243 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 246 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 249 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 252 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 255 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2
+ 258 -   P 211.117 0 stand l pose 0l ball | B 199.375 0.746 v 0 0 f2

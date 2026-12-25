@@ -1,43 +1,43 @@
-   0 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-   3 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-   6 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-   9 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  12 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  15 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  18 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  21 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  24 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  27 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  30 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  33 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  36 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  39 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  42 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  45 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  48 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  51 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  54 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  57 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  60 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  63 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  66 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  69 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  72 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  75 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  78 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  81 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  84 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  87 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  90 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  93 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  96 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
-  99 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 102 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 105 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 108 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 111 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 114 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 117 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+   0 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   3 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   9 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  21 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  24 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  27 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  30 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  33 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  36 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  39 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  42 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  45 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  48 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  51 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  54 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  57 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  60 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  63 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  66 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  69 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  72 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  75 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  78 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  81 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  84 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  87 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  90 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  93 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  96 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  99 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 102 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 105 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 108 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 111 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 114 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 117 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
  120 U   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
  123 U   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
  126 U   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -78,26 +78,26 @@
  231 U   P 121 0 walk r pose 2r ball | B 133 0 v 0 0 f0
  234 U   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
  237 U   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 240 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 243 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 246 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 249 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 252 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 255 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 258 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 261 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 264 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 267 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 270 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 273 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 276 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 279 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 282 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 285 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 288 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 291 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 294 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 297 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+ 240 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 243 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 246 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 249 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 252 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 255 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 258 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 261 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 264 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 267 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 270 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 273 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 276 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 279 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 282 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 285 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 288 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 291 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 294 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 297 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
  300 D   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
  303 D   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
  306 D   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
@@ -138,41 +138,41 @@
  411 D   P 121 0 walk r pose 2r ball | B 133 0 v 0 0 f0
  414 D   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
  417 D   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 420 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 423 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 426 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 429 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 432 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 435 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 438 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 441 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 444 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 447 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 450 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 453 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 456 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 459 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 462 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 465 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 468 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 471 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 474 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
- 477 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+ 420 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 423 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 426 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 429 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 432 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 435 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 438 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 441 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 444 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 447 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 450 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 453 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 456 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 459 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 462 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 465 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 468 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 471 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 474 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+ 477 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
  480 U   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
  483 U   P 121 0 walk r pose 1r ball | B 133 0 v 0 0 f0
- 486 -   P 121 0 walk r pose 0r ball | B 133 0 v 0 0 f0
+ 486 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
  489 U   P 123.473 0 run r pose 3r ball | B 137 0 v 2.473 0 f0
  492 -   P 126.973 0 run r pose 3r ball | B 140 0 v 3.500 0 f4
  495 -   P 130.473 0 run r pose 0r ball | B 145 0 v 3.500 0 f4
  498 -   P 133.973 0 run r pose 0r ball | B 148 0 v 3.500 0 f1
- 501 U   P 136.801 0 run/feint r pose 0r ball | B 148 0 v 2.828 0 f1 | dribble
- 504 U   P 139.629 0 run/feint r pose 25r ball | B 151 0 v 2.828 0 f5 | dribble
- 507 U   P 142.457 0 run/feint r pose 22r ball | B 155 0 v 2.828 0 f5
- 510 U   P 142.457 0 run/feint r pose 22r ball | B 155 0 v 0 0 f5 | trick
- 513 U   P 142.457 0 run/feint r pose 22r ball | B 156 0 v 0 0 f5
- 516 U   P 142.457 0 run/feint r pose 7r ball | B 156 0 v 0 0 f5
- 519 U   P 153.770 0 run/feint r pose 26r ball | B 168 0 v 11.313 0 f3
- 522 U   P 165.082 0 run/feint r pose 26r ball | B 180 0 v 11.313 0 f4
+ 501 U   P 136.801 0 feint r pose 0r ball | B 148 0 v 2.828 0 f1 | dribble
+ 504 U   P 139.629 0 feint r pose 25r ball | B 151 0 v 2.828 0 f5 | dribble
+ 507 U   P 142.457 0 feint r pose 22r ball | B 155 0 v 2.828 0 f5
+ 510 U   P 142.457 0 feint r pose 22r ball | B 155 0 v 0 0 f5 | trick
+ 513 U   P 142.457 0 feint r pose 22r ball | B 156 0 v 0 0 f5
+ 516 U   P 142.457 0 feint r pose 7r ball | B 156 0 v 0 0 f5
+ 519 U   P 153.770 0 feint r pose 26r ball | B 168 0 v 11.313 0 f3
+ 522 U   P 165.082 0 feint r pose 26r ball | B 180 0 v 11.313 0 f4
  525 U   P 167.555 0 run r pose 3r ball | B 179 0 v 2.473 0 f4 | dribble
  528 U   P 170.027 0 run r pose 3r ball | B 182 0 v 2.473 0 f4 | dribble
  531 U   P 172.500 0 run r pose 0r ball | B 185 0 v 2.473 0 f1
@@ -197,38 +197,38 @@
  588 U   P 219.480 0 run r pose 3r ball | B 233 0 v 2.473 0 f3
  591 U   P 221.953 0 run r pose 0r ball | B 236 0 v 2.473 0 f3
  594 U   P 224.426 0 run r pose 0r ball | B 239 0 v 2.473 0 f4
- 597 U   P 226.148 0 walk r pose 0r ball | B 238 0 v 1.723 0 f4
- 600 -   P 225.121 0 walk r pose 0r ball | B 237 0 v 0.973 0 f4
- 603 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0.223 0 f4
- 606 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 609 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 612 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 615 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 618 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 621 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 624 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 627 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 630 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 633 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 636 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 639 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 642 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 645 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 648 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 651 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 654 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 657 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 660 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 663 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 666 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 669 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 672 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 675 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 678 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 681 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 684 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 687 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 690 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 693 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 696 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
- 699 -   P 224.344 0 walk r pose 0r ball | B 236 0 v 0 0 f4
+ 597 U   P 226.148 0 stand r pose 0r ball | B 238 0 v 1.723 0 f4
+ 600 -   P 225.121 0 stand r pose 0r ball | B 237 0 v 0.973 0 f4
+ 603 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0.223 0 f4
+ 606 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 609 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 612 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 615 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 618 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 621 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 624 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 627 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 630 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 633 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 636 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 639 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 642 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 645 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 648 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 651 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 654 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 657 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 660 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 663 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 666 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 669 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 672 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 675 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 678 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 681 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 684 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 687 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 690 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 693 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 696 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4
+ 699 -   P 224.344 0 stand r pose 0r ball | B 236 0 v 0 0 f4

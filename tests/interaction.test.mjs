@@ -7,13 +7,13 @@ import { doubleTap, runPlan, tap } from './harness.mjs';
 
 const IDLE = { left: false, right: false, up: false, down: false, a: false, b: false };
 
-// Every tick as { frame, mode, action, hasBall, ball: {x, z, vx, vz}, sounds, events }.
+// Every tick as { frame, state, hasBall, ball: {x, z, vx, vz}, sounds, events }.
 function play(plan, frames) {
   const ticks = [];
   runPlan(plan, frames, (s, { frame }) => {
     const { player: p, ball: b } = s;
     ticks.push({
-      frame, mode: p.mode, action: p.action?.name ?? null, hasBall: p.hasBall, x: p.x,
+      frame, state: p.look.state, hasBall: p.hasBall, x: p.x,
       ball: { x: b.x, z: b.z, vx: b.vx, vz: b.vz }, sounds: [...s.sounds], events: s.events.map((e) => e.type),
     });
   });
@@ -34,7 +34,7 @@ test('A with the ball passes it: a kick, it flies off forward, and it cannot be 
   assert.ok(kick, 'a kick sound');
   assert.equal(kick.hasBall, false);
   assert.ok(kick.ball.vx > 0 && kick.ball.vz > 0, 'forward and up');
-  assert.equal(kick.action, 'pass');
+  assert.equal(kick.state, 'pass');
   const next = ticks.filter((t) => t.frame > kick.frame).slice(0, 9);
   assert.ok(next.every((t) => !t.hasBall), 'not his again on the next ticks');
 });
@@ -51,16 +51,15 @@ for (const [where, steps, way] of [['ahead of him goes on to the right', 3, 1], 
   test(`trapped from standing, a ball ${where}`, () => {
     const trap = [];
     runPlan([...tap(30, 'AB'), [49, 49 + steps, 'R']], 200, (s) => {
-      if (s.contact.kind === 'trapped') trap.push(s);
-      if (trap.length === 1) trap.vx ??= s.ball.vx;
+      if (s.player.look.state === 'trap') trap.push(s.ball.vx);
     });
-    assert.equal(trap.vx, 0.5 * way);
+    assert.equal(trap[0], 0.5 * way);
   });
 }
 
 test('A+B standing with the ball lifts it straight up; it comes back down to him', () => {
   const ticks = play(tap(31, 'AB'), 300);
-  const lifted = ticks.find((t) => t.action === 'lift' && !t.hasBall);
+  const lifted = ticks.find((t) => t.state === 'lift' && !t.hasBall);
   assert.ok(lifted, 'the lift lets go of the ball');
   assert.equal(lifted.ball.vx, 0);
   const top = Math.max(...ticks.map((t) => t.ball.z));
@@ -71,33 +70,34 @@ test('A+B standing with the ball lifts it straight up; it comes back down to him
 
 test('A as the lifted ball drops to his foot knocks it up again', () => {
   const ticks = play([[40, 70, 'R'], ...tap(120, 'AB'), ...tap(208, 'A')], 330);
-  const keepUp = ticks.find((t) => t.action === 'keepUp' && t.events.includes('kick'));
+  const keepUp = ticks.find((t) => t.state === 'keepUp' && t.events.includes('kick'));
   assert.ok(keepUp, 'a kick while keeping it up');
-  assert.ok(keepUp.ball.vz > 0, 'the ball goes up again');
-  assert.equal(keepUp.hasBall, false);
+  const next = ticks[ticks.indexOf(keepUp) + 1];
+  assert.ok(next.ball.vz > 0, 'the ball goes up again');
+  assert.equal(next.hasBall, false);
 });
 
 test('A at a ball high above him heads it up as it comes down to him', () => {
   const ticks = play([...tap(31, 'AB'), ...tap(103, 'A')], 160);
-  const kick = ticks.find((t) => t.action === 'header' && t.events.includes('kick'));
+  const kick = ticks.find((t) => t.state === 'header' && t.events.includes('kick'));
   assert.ok(kick, 'met by the header');
-  assert.ok(kick.ball.vz > 0 && kick.ball.vx === 0, 'straight up');
+  const { ball } = ticks[ticks.indexOf(kick) + 1];
+  assert.ok(ball.vz > 0 && ball.vx === 0, 'straight up');
 });
 
 test('A breaks off the volley B started, but not once it has met the ball', () => {
-  const kicks = (a) => play([...tap(31, 'AB'), ...tap(100, 'B'), ...tap(a, 'A')], 200).map((t) => t.action);
+  const kicks = (a) => play([...tap(31, 'AB'), ...tap(100, 'B'), ...tap(a, 'A')], 200).map((t) => t.state);
   assert.ok(kicks(109).includes('keepUp'));
-  assert.deepEqual([...new Set(kicks(121))], [null, 'lift', 'volleyShot']);
+  assert.deepEqual([...new Set(kicks(121))], ['stand', 'lift', 'volleyShot']);
 });
 
 test('pushing along on the ground he knocks a ball near him on the way he goes', () => {
   const s = createPractice(100, 118);
-  Object.assign(s.player, { mode: 'dive', facing: 'right' });
-  s.player.dive.landed = true;
+  Object.assign(s.player, { state: 'lie', t: 1 });
   for (let i = 0; i < 8 && s.ball.vx === 0; i++) tickPractice(s, { ...IDLE, right: true });
   assert.equal(s.ball.vx, 2.25);
   assert.equal(s.ball.vz, 1);
-  assert.equal(s.events[0].by, 'crawl');
+  assert.equal(s.events[0].by, 'push');
 });
 
 test('an overhead kick in a jump sends a dropping ball towards the goal at 8 px/tick', () => {
@@ -108,14 +108,14 @@ test('an overhead kick in a jump sends a dropping ball towards the goal at 8 px/
   const land = firstWith(ticks, 'land', 181);
   assert.ok(jump && shot && land, 'jump, shot and landing sounds');
   assert.ok(jump.frame < shot.frame && shot.frame < land.frame, 'in that order');
-  assert.equal(shot.action, 'overhead');
+  assert.equal(shot.state, 'overhead');
   assert.equal(shot.ball.vx, 8);
 });
 
 test('a double tap starts a run with the ball; the other way then skids', () => {
   const ticks = play([...doubleTap(60, 'L'), [72, 95, 'L'], [95, 125, 'R']], 160);
-  const run = ticks.find((t) => t.mode === 'run');
-  const skid = ticks.find((t) => t.mode === 'skid');
+  const run = ticks.find((t) => t.state === 'run');
+  const skid = ticks.find((t) => t.state === 'skid');
   assert.ok(run && skid && run.frame < skid.frame, 'a run, then a skid');
   assert.equal(run.hasBall, true);
 });
@@ -135,8 +135,8 @@ test('the record of a tick says what made each kick and where the ball was', () 
   const overhead = events.find((e) => e.type === 'shot' && e.by === 'overhead');
   assert.ok(keepUp, 'the keep-up is a kick by keepUp');
   assert.ok(overhead, 'the overhead kick is a shot by overhead');
-  // Met within the overhead kick's reach (practice.js: 13 px ahead, 11.25 px up).
-  assert.ok(overhead.dx > 0 && overhead.dx <= 13 && overhead.dz <= 11.25, `met at dx ${overhead.dx}, dz ${overhead.dz}`);
+  // Met within the overhead kick's reach (reach.js: less than 24 px ahead, 12 px up).
+  assert.ok(overhead.dx > 0 && overhead.dx < 24 && overhead.dz < 12, `met at dx ${overhead.dx}, dz ${overhead.dz}`);
 });
 
 test('A+B while trapping a ball at the thigh, the way he faces held: he takes it and flicks it, staying down', () => {
@@ -144,11 +144,11 @@ test('A+B while trapping a ball at the thigh, the way he faces held: he takes it
     [96, 133, 'L'], [133, 137, 'R'], [141, 145, 'R'], [145, 199, 'R'], ...tap(164, 'AB')];
   const ticks = play(plan, 200);
   const trapped = ticks.filter((t) => t.frame < 165).at(-1);
-  const flick = ticks.find((t) => t.frame > 160 && t.action === 'flick');
+  const flick = ticks.find((t) => t.frame > 160 && t.state === 'flick');
   assert.ok(flick, 'a flick');
   assert.equal(flick.frame, 165);
   assert.equal(flick.hasBall, true, 'the ball taken on that tick');
-  assert.ok(ticks.every((t) => t.frame < 160 || t.mode !== 'air'), 'no jump');
+  assert.ok(ticks.every((t) => t.frame < 160 || t.state !== 'jump'), 'no jump');
   assert.ok(trapped.ball.z > 16, `trapped at the thigh (${trapped.ball.z} px up)`);
 });
 
