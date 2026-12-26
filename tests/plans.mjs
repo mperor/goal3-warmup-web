@@ -1,7 +1,7 @@
 // Input plans for the golden traces (tests/golden.test.mjs): one situation each, after the plans
 // of tools/simulate.py. Frames from the first frame of the screen; the player starts at x 121
-// facing right with the ball at his feet. Together they go through every mode and sound and every
-// action but the ground volley (a high ball coming in from the side, which check_replay covers).
+// facing right with the ball at his feet. Together they go through every sound and every
+// state but the ground volley (a high ball coming in from the side, which check_replay covers).
 import { doubleTap, tap } from './harness.mjs';
 
 export const PLANS = {
@@ -27,6 +27,14 @@ export const PLANS = {
   'kick-high-a-24': [260, [...tap(31, 'AB'), ...tap(103, 'A')]],
   'kick-b-a-3': [260, [...tap(31, 'AB'), ...tap(100, 'B'), ...tap(109, 'A')]],
   'lob-up': [300, [[10, 30, 'L'], [100, 280, 'U'], ...tap(130, 'A')]],
+  // A ball trapped at the thigh, volleyed from there with B and with A.
+  'trap-high-shot': [200, [...tap(31, 'AB'), [114, 123, 'R'], ...tap(129, 'B')]],
+  'trap-high-pass': [200, [...tap(31, 'AB'), [114, 123, 'R'], ...tap(129, 'A')]],
+  // Met high up in a jump, volleyed there with A; one at his feet with the overhead kick.
+  'jump-high-kick': [260, [...tap(31, 'AB'), ...tap(78, 'AB'), ...tap(114, 'A')]],
+  'jump-overhead-own': [260, [...doubleTap(20, 'R'), [32, 60, 'R'], ...tap(60, 'AB'), ...tap(72, 'B')]],
+  'swing': [200, [...tap(10, 'A'), ...tap(111, 'A')]],
+  'keep-up-heel': [260, [...tap(31, 'AB'), [40, 66, 'R'], ...tap(111, 'A')]],
   // The README GIF's moves: lift, keep it up twice, an overhead kick off the wall, a run and a volley.
   juggle: [800, [
     [40, 70, 'R'], ...tap(120, 'AB'), ...tap(208, 'A'), ...tap(327, 'A'), ...tap(389, 'AB'), ...tap(398, 'B'),

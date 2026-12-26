@@ -29,12 +29,14 @@ def export(rec, out):
     # The pad as the game logic read it on the tick (a press between two ticks is lost; the logged
     # input of a recording can be a frame off from what the game read).
     held = {f: d.pad(f) for f in tick_frames}
+    # The logic of a tick can run on into its next frame (as a kick is worked out), so the state is
+    # read a frame later.
     ticks = [{
         "f": f, **inputs(held[f]), "it": d.ram(f, ITERATION),
-        "px": rec.x(f, PLAYER), "pz": rec.z(f, PLAYER), "pvx": rec.vx(f, PLAYER), "pvz": rec.vz(f, PLAYER),
-        "bx": rec.x(f, BALL), "bz": rec.z(f, BALL), "bvx": rec.vx(f, BALL), "bvz": rec.vz(f, BALL),
-        "hang": d.ram(f, HANG + BALL),
-    } for f in tick_frames]
+        "px": rec.x(g, PLAYER), "pz": rec.z(g, PLAYER), "pvx": rec.vx(g, PLAYER), "pvz": rec.vz(g, PLAYER),
+        "bx": rec.x(g, BALL), "bz": rec.z(g, BALL), "bvx": rec.vx(g, BALL), "bvz": rec.vz(g, BALL),
+        "hang": d.ram(g, HANG + BALL),
+    } for f in tick_frames for g in [min(f + 1, len(d) - 1)]]
     frames = [{
         "f": f, **inputs(d.p1(f)), "x": rec.x(f, PLAYER),
         "pose": rec.timeline[f][0] if rec.timeline[f] else None,

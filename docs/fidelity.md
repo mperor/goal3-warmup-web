@@ -12,18 +12,11 @@ what it reports is a real difference.
 
 ## Open
 
-| Plan | What happens | The original | The game |
-|------|--------------|--------------|----------|
-| — | Left and right held together (a keyboard can, a pad cannot) | slows down (−2.48 px/tick from −3.5) | no direction: runs on |
-| `random-13`, `random-14`, `random-15` | A at a ball that has just bounced up right in front of him, or that he was trapping | the foot meets it a tick or two earlier | on the kick's own tick |
-| `random-1`, `random-3`, `random-20` | Some passes with his own ball (why these is not known) | the ball is a tick late leaving the foot; in `random-3` it also goes another way | on the kick's own tick |
-| `random-18`, `random-48` | A boost started as the run ends at the wall, or the other way while juggling | starts at once | the run ends, or he skids, first |
-| `airhit-0-102`, `random-5`, `random-12`, `random-36`, `random-37` | The edges of the reach of a dive and of the overhead kick | a hit or a miss | the other, by a pixel or so |
-| `airhit-15-114`, `random-2` | A or B in the air with a ball he carries behind him | turned to it a tick later (B), or turned the other way with the ball (A) | turns at once, or not at all |
-| `random-47` | A as a falling ball reaches his thigh | he traps it | he knocks it up |
-| `random-29`, `random-4` | Which of two taps six ticks apart make a double tap | not these two | a run |
-| random plans | Lying and pushing along, how high behind him a ball is still knocked on, and on which tick a falling one is | depends on the tick of the push | limits fitted to about 200 cases (`BODY_Z` in reach.js); a few are a tick off |
-| `kick-high-a-33` | A at a ball lying a fraction up between landing and bouncing | knocks it up on two ticks running | on one |
+None known: every plan of `tools/simulate.py` with its first 460 random ones, those of
+`tests/plans.mjs` played a frame later, and every recorded scenario go as on the original, by position
+and pose, and by sound in the plans whose sounds were logged. What no plan has come across yet may
+still differ: of the last 200 random plans, played only once the others all went as they should, 8
+found something.
 
 ## Settled
 
@@ -67,3 +60,18 @@ what it reports is a real difference.
 | `random-8`, `random-11`, `random-6` | Which way he faces after dropping onto the ball, for A+B in the air and lifting out of a trap | the way held; the way held until then; the way he was going into the trap (the game used to leave him as he was) |
 | `random-9`, `random-27`, `random-43` | A let go early, in the last ticks of an overhead kick or sliding | still kicks (the game used to forget it, or push along if a direction was held) |
 | `air-a-*`, `trap-ab` (frame 136), `random-1` | Poses: a kick in a jump, the start of a skid, a run out of a trap, stopped by a wall in a boost | the leg goes out and back a tick later; the running pose is held; the running pose at once; the walk starts half a step later |
+| every plan | The player as a whole | the original's own machine, read off its code: the pad is read into a state he is to go into, which breaks off the present one only by its priority; a state begun by the end of another shows a tick later, and what is asked for on that tick waits one more. This settles the last differences in timing: kicks a tick late, boosts and skids at a wall, presses as he lands |
+| every plan | Where he meets the ball | the original's boxes, in whole pixels, judged at the end of the tick; what comes of it shows on the next (the limits used to be fitted to measured hits and misses) |
+| `both-ways-*` | Left and right, or up and down, held together (a keyboard can, a pad cannot) | counts as Up alone (the game used to take it for no direction) |
+| `random-4` (frame 1711) | Two directions pressed at once, then one of them again | a double tap only if that one was pressed the time before too |
+| `random-3`, `random-44` | A ball turning at the left wall | thrown up again on every tick it is still past the wall, as at the right one |
+| `random-17`, `random-36` | A shot right at the wall | the head start of its first tick comes after the wall is judged, so it goes further past it |
+| `random-21` (frame 379) | The ball he juggles coming down as he lets go of it | it does not bounce until the tick after next |
+| `mount-walk-84` | A flick | the ball slows down in going up from its second tick on |
+| `tools/export_trace.py` | The state of a tick | read a frame later than its input, when all of it has been written (some differences were the exporter's) |
+| `random-79`, `random-68` | B with a ball trapped at the thigh; A in a jump with one high above him | the volley goes on its second tick; he goes up with the ball and kicks it on the ninth |
+| `random-128`, `random-150` | Jumping off the ball | it stays his for a tick or two more, so A kicks it off with him |
+| `random-118`, `random-156` | A ball juggled or tossed up past a wall | goes on with him: the wall does not turn it until he lets go of it |
+| `random-385` | A pass aimed at the far side from close to its line (x under 32) | slower, 5 px/tick |
+| `random-446` | Coming down from the bicycle kick | reaches less far ahead than behind |
+| `random-432` | A at a lifted ball that has just come down | he swings at it, he does not keep it up |
