@@ -296,7 +296,7 @@ main {
   align-items: center;
 }
 
-/* Poses & actions: the list, and the one chosen */
+/* Poses & states: the list, and the one chosen */
 
 .catalog:not([hidden]) {
   display: flex;

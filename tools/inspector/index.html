@@ -11,7 +11,7 @@
     <h1>Goal 3 Inspector</h1>
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-tab="timeline">Timeline</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="gallery">Poses &amp; actions</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="gallery">Poses &amp; states</button>
       <button type="button" role="tab" aria-selected="false" data-tab="sounds">Sounds</button>
     </nav>
   </header>
@@ -57,11 +57,11 @@
             </select></label>
             <label><input type="checkbox" id="sound"> Sound</label>
             <label><input type="checkbox" id="marks" checked> Labels</label>
-            <label title="The reach rules that can act now (js/game/reach.js); lit where the ball is in one"><input type="checkbox" id="reach" checked> Reach</label>
+            <label title="The box he meets the ball by now (js/game/reach.js); lit when the ball is in it"><input type="checkbox" id="reach" checked> Reach</label>
             <span id="position" class="position"></span>
           </div>
           <input type="range" id="frame" min="0" max="0" value="0" aria-label="Frame">
-          <canvas id="strip" height="50" aria-label="The whole plan: presses, sounds, action, mode, marks"></canvas>
+          <canvas id="strip" height="50" aria-label="The whole plan: presses, sounds, action, move, marks"></canvas>
           <div class="detail-bar">
             <span>Around the frame:</span>
             <label><select id="zoom">
@@ -70,7 +70,7 @@
               <option value="180">180 frames</option>
             </select></label>
           </div>
-          <canvas id="detail" height="226" aria-label="Frames around the current one: buttons held, mode, action, sounds, marks, poses"></canvas>
+          <canvas id="detail" height="226" aria-label="Frames around the current one: buttons held, move, action, sounds, marks, poses"></canvas>
           <p class="legend" id="legend"></p>
 
           <h3 class="marks-title">Marks
@@ -85,8 +85,8 @@
       </div>
     </section>
 
-    <section id="gallery" class="tab catalog" aria-label="Poses and actions" hidden>
-      <nav id="catalog-list" class="catalog-list" aria-label="Actions, animations and poses"></nav>
+    <section id="gallery" class="tab catalog" aria-label="Poses and states" hidden>
+      <nav id="catalog-list" class="catalog-list" aria-label="States and poses"></nav>
       <div id="catalog-detail" class="catalog-detail"></div>
     </section>
 

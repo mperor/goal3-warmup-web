@@ -1,10 +1,11 @@
 // The inspector: a plan (from tests/plans.mjs, edited, or recorded from the keyboard) played
 // through the game logic frame by frame, with the whole state, marks on the moments that look
-// wrong, the poses, actions and sounds. Serve the repository and open /tools/inspector/ (it is
+// wrong, the poses, states and sounds. Serve the repository and open /tools/inspector/ (it is
 // not published with the page).
 import { createSound } from '../../js/audio/sound.js';
 import { SOUND_DATA } from '../../js/audio/sound-data.js';
-import { REACH, relation } from '../../js/game/reach.js';
+import { STATES } from '../../js/game/player.js';
+import { BOXES, boxOf, inBox, reachOf } from '../../js/game/reach.js';
 import { createRenderer } from '../../js/game/render.js';
 import { createRun, FRAMES_PER_TICK, heldAt, planOf, runPlan, stepFrame } from '../../tests/harness.mjs';
 import { PLANS } from '../../tests/plans.mjs';
@@ -17,7 +18,18 @@ const MAX_RECORD_FRAMES = 60 * 60;
 const STORAGE_KEY = 'goal3-inspector:plans';
 const KEYS = { ArrowLeft: ['left'], ArrowRight: ['right'], ArrowUp: ['up'], ArrowDown: ['down'], KeyX: ['a'], KeyZ: ['b'], Space: ['a', 'b'] };
 const BUTTONS = [['L', 'left', '#9ad'], ['R', 'right', '#9ad'], ['U', 'up', '#b9e'], ['D', 'down', '#b9e'], ['A', 'a', '#ffd34d'], ['B', 'b', '#ff8a5a']];
-const MODE_COLORS = { walk: '#3f8f5a', run: '#7cc35a', skid: '#c8873f', air: '#4f8fff', land: '#2fb3b3', dive: '#b05cc8' };
+// The states that are only a way of moving, and the colour of each; a kick or a trick is drawn over
+// one of the two at the end.
+const MOVE_COLORS = {
+  stand: '#3b6b4a', walk: '#3f8f5a', run: '#7cc35a', boost: '#b4e36a', skid: '#c8873f', jump: '#4f8fff', fall: '#4f8fff', land: '#2fb3b3',
+  dive: '#b05cc8', lie: '#8a4a9c', push: '#8a4a9c', roll: '#8a4a9c',
+};
+const ON_THE_GROUND = '#3b6b4a';
+const IN_THE_AIR = '#4f8fff';
+const moveColor = ({ state }) => MOVE_COLORS[state] ?? (STATES[state].air ? IN_THE_AIR : ON_THE_GROUND);
+// The kick, trick or touch he was at on the last tick (p.look), or null.
+const actionOf = (p) => (MOVE_COLORS[p.look.state] ? null : p.look);
+const stateText = ({ state, t }) => `${state} ${t}${Number.isFinite(STATES[state].ticks) ? `/${STATES[state].ticks}` : ''}`;
 const SOUND_COLORS = { kick: '#ffd34d', shot: '#ff5a5a', bounce: '#9aa0aa', jump: '#8fd3ff', land: '#2fb3b3', pickup: '#6fdc6f' };
 const MARK_COLOR = '#ff4d6d';
 const SOUND_NOTES = {
@@ -131,68 +143,31 @@ function draw(s, pose, facing) {
   overlay.fillStyle = '#fff';
   overlay.shadowColor = '#000';
   overlay.shadowBlur = 3;
-  const action = p.action ? ` ${p.action.name} ${p.action.t}` : '';
-  overlay.fillText(`${p.mode}${action}`, px - 30, py - 120);
+  overlay.fillText(stateText(p.look), px - 30, py - 120);
   overlay.fillText(`dx ${(b.x - p.x).toFixed(1)}  dz ${(b.z - p.z).toFixed(1)}`, bx + 10, by - 10);
   overlay.shadowBlur = 0;
   if ($('#reach').checked) drawReach(s);
 }
 
-// The reach rules (js/game/reach.js) that can act in the player's state, as boxes of where the
-// ball (its mark) has to be: lit when it is there now. What else they need (falling, rising, ...)
-// is not drawn.
-function reachNow(s) {
-  const { player: p, ball: b } = s;
-  const a = p.action;
-  if (a?.strike) return [['strike', { kind: a.strike, t: a.t }]];
-  if (a?.name === 'overhead') return [['overhead', { t: a.t }]];
-  if (a?.name === 'bicycle') return [['bicycle', {}]];
-  if (a?.name === 'volleyShotAir') return [['volleyShotAir', {}]];
-  if (a?.name === 'volley') return [['hit', {}]];
-  if (a?.name === 'keepUp' || a?.name === 'keepUpBehind') return [['keepUp', {}]];
-  if (a?.name === 'header') return [['header', {}]];
-  if (a?.name === 'pass' && !p.hasBall) return [['swing', {}]];
-  if (p.mode === 'dive' && p.dive.landed) {
-    const { crawlDir, crawlDepth, crawlTicks, pushed, slide } = p.dive;
-    return crawlDir || crawlDepth ? [['body', { rising: b.vz > 0, pushing: pushed && slide === 0 && crawlTicks === 0 }]] : [];
-  }
-  if (p.mode === 'dive') return [['dive', { backward: Math.sign(p.vx) === -(p.facing === 'left' ? -1 : 1), rising: p.vz >= 0 }]];
-  if (p.mode === 'air' && !a) {
-    return [['carry', {}], ['take', { air: true }], ...(p.ballBelow !== null ? [['mount', {}]] : [])];
-  }
-  if (p.hasBall || p.onBall || a) return [];
-  return [['take', { air: false }], ['trap', { trapping: p.trapping }], ...(p.mode === 'run' ? [['juggle', {}]] : [])];
-}
-
+// The box he meets the ball by at the end of this tick (js/game/reach.js): where the ball has to be
+// for it, lit when it is there. Whether anything comes of it is up to the ball too (its state is
+// written by the name).
 function drawReach(s) {
   const { player: p, ball: b } = s;
+  const box = boxOf(p);
+  if (!box || p.hasBall || p.onBall) return;
+  const fits = inBox(p, b, box);
+  const { ahead, dz } = reachOf(box);
   const sign = p.facing === 'left' ? -1 : 1;
-  const ballY = (z) => (158 - z) * SCALE; // where the ball's mark is drawn at height z
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const [x0, x1] = ahead.map((v) => (Math.floor(p.x) + v * sign) * SCALE).sort((m, n) => m - n);
+  const [y0, y1] = dz.map((v) => (158 - Math.floor(p.z) - v) * SCALE).sort((m, n) => m - n);
+  overlay.fillStyle = fits ? 'rgba(80, 220, 120, 0.25)' : 'hsla(200, 80%, 60%, 0.13)';
+  overlay.strokeStyle = fits ? 'rgba(80, 220, 120, 0.9)' : 'hsla(200, 80%, 70%, 0.7)';
+  overlay.fillRect(x0, y0, x1 - x0, y1 - y0);
+  overlay.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0, y1 - y0);
   overlay.font = '11px ui-monospace, Consolas, monospace';
-  reachNow(s).forEach(([name, ctx], i) => {
-    const rule = REACH[name];
-    // mount: the ball lies below; its rule goes by his height above it.
-    const rel = name === 'mount' ? { dx: p.ballBelow - p.x, dz: -p.z } : relation(p, b);
-    const fits = rule.fits(rel, ctx);
-    const hue = [200, 140, 280, 30, 330][i % 5];
-    rule.shapes(ctx).forEach((box) => {
-      const [a0, a1] = box.ahead ?? [-300, 300];
-      const xs = [p.x + a0 * sign, p.x + a1 * sign].map((v) => clamp(v, -8, 264) * SCALE);
-      let ys;
-      if (box.z) ys = box.z.map((z) => ballY(clamp(z, -20, 200)));
-      else if (box.dz) ys = box.dz.map((d) => ballY(clamp(p.z + d, -20, 200)));
-      else ys = [ballY(-20), ballY(200)];
-      const x0 = Math.min(...xs);
-      const y0 = Math.min(...ys);
-      overlay.fillStyle = fits ? 'rgba(80, 220, 120, 0.25)' : `hsla(${hue}, 80%, 60%, 0.13)`;
-      overlay.strokeStyle = fits ? 'rgba(80, 220, 120, 0.9)' : `hsla(${hue}, 80%, 70%, 0.7)`;
-      overlay.fillRect(x0, y0, Math.abs(xs[1] - xs[0]), Math.abs(ys[1] - ys[0]));
-      overlay.strokeRect(x0 + 0.5, y0 + 0.5, Math.abs(xs[1] - xs[0]), Math.abs(ys[1] - ys[0]));
-    });
-    overlay.fillStyle = fits ? '#7ff0a0' : `hsl(${hue}, 80%, 75%)`;
-    overlay.fillText(`${name}${ctx.t !== undefined ? ` t${ctx.t}` : ''}${fits ? ' ✓' : ''}`, 10, overlay.canvas.height - 12 - i * 14);
-  });
+  overlay.fillStyle = fits ? '#7ff0a0' : 'hsl(200, 80%, 75%)';
+  overlay.fillText(`${box}: ${BOXES[box].note}${fits ? ` ✓ (ball: ${b.state})` : ''}`, 10, overlay.canvas.height - 12);
 }
 
 // A pad in the corner: what is held lit in its colour; A or B the tick took after it was let go,
@@ -457,7 +432,7 @@ function drawStrip() {
   const n = timeline.length;
   const fw = strip.width / Math.max(1, n);
   const x = (f) => f * fw;
-  // Presses, at least 2 px wide however short (on top), then sounds, action, mode.
+  // Presses, at least 2 px wide however short (on top), then sounds, action, move.
   timeline.forEach((entry, f) => {
     const before = timeline[f - 1]?.held;
     BUTTONS.forEach(([, key, color]) => {
@@ -472,11 +447,12 @@ function drawStrip() {
       ctx.fillStyle = SOUND_COLORS[s] ?? '#fff';
       ctx.fillRect(x(f), 8 + k * 4, Math.max(2, fw * 3), 3);
     });
-    if (p.action) {
-      ctx.fillStyle = `hsl(${hash(p.action.name) % 360} 60% 55%)`;
+    const action = actionOf(p);
+    if (action) {
+      ctx.fillStyle = `hsl(${hash(action.state) % 360} 60% 55%)`;
       ctx.fillRect(x(f), 18, Math.ceil(fw * 3), 10);
     }
-    ctx.fillStyle = MODE_COLORS[p.mode] ?? '#666';
+    ctx.fillStyle = moveColor(p.look);
     ctx.fillRect(x(f), 30, Math.ceil(fw * 3), 18);
   });
   // The marks, and the window the detail below shows.
@@ -517,7 +493,7 @@ scrubbing(strip, (x) => Math.round((x / strip.clientWidth) * (timeline.length - 
 
 const detail = $('#detail');
 const GUTTER = 30;
-const ROWS = { input: 18, notes: 38, mode: 54, action: 66, sounds: 84, marks: 110, height: 124, poses: 154, ball: 198 };
+const ROWS = { input: 18, notes: 38, move: 54, action: 66, sounds: 84, marks: 110, height: 124, poses: 154, ball: 198 };
 const HEIGHT_PX = 26; // the height row: 0 to 104 px up, 4 px a row pixel
 // A press this short is a tap; two taps of a direction this close a double tap (6 ticks, as the
 // game counts them: DOUBLE_TAP_TICKS in js/game/player.js).
@@ -538,7 +514,7 @@ function drawDetail() {
   ctx.font = '10px ui-monospace, Consolas, monospace';
   // Rows' names.
   ctx.fillStyle = '#8a909c';
-  [['in', ROWS.input + 12], ['mode', ROWS.mode + 8], ['act', ROWS.action + 10], ['evt', ROWS.sounds + 9], ['mark', ROWS.marks + 8],
+  [['in', ROWS.input + 12], ['move', ROWS.move + 8], ['act', ROWS.action + 10], ['evt', ROWS.sounds + 9], ['mark', ROWS.marks + 8],
     ['z', ROWS.height + 16], ['pose', ROWS.poses + 12], ['ball', ROWS.ball + 10]].forEach(([t, y]) => ctx.fillText(t, 0, y));
   // The current frame; the ticks (every 3rd frame) as faint lines; a ruler every 30 frames.
   ctx.fillStyle = 'rgba(255, 211, 77, 0.15)';
@@ -556,13 +532,14 @@ function drawDetail() {
       ctx.fillRect(x(f), 12, 1, 4);
     }
     const p = entry.s.player;
-    ctx.fillStyle = MODE_COLORS[p.mode] ?? '#666';
-    ctx.fillRect(x(f), ROWS.mode, Math.ceil(cw), 8);
-    if (p.action) {
-      ctx.fillStyle = `hsl(${hash(p.action.name) % 360} 60% 40%)`;
+    ctx.fillStyle = moveColor(p.look);
+    ctx.fillRect(x(f), ROWS.move, Math.ceil(cw), 8);
+    const action = actionOf(p);
+    if (action) {
+      ctx.fillStyle = `hsl(${hash(action.state) % 360} 60% 40%)`;
       ctx.fillRect(x(f), ROWS.action, Math.ceil(cw), 14);
-      const before = timeline[f - 1]?.s.player.action;
-      if (f === from || !before || before.name !== p.action.name || before.t > p.action.t) labels.push([p.action.name, x(f)]);
+      const before = timeline[f - 1]?.s.player.look;
+      if (f === from || !before || before.state !== action.state || before.t > action.t) labels.push([action.state, x(f)]);
     }
     entry.events.forEach((e, k) => {
       ctx.fillStyle = SOUND_COLORS[e.type] ?? '#fff';
@@ -674,7 +651,7 @@ scrubbing(detail, (px) => {
 window.addEventListener('resize', redraw);
 
 $('#legend').innerHTML = [
-  ...Object.entries(MODE_COLORS).map(([mode, color]) => `<span><i style="background:${color}"></i>${mode}</span>`),
+  ...Object.entries(MOVE_COLORS).map(([state, color]) => `<span><i style="background:${color}"></i>${state}</span>`),
   ...Object.entries(SOUND_COLORS).map(([s, color]) => `<span><i style="background:${color}"></i>${s}</span>`),
   `<span><i style="background:${MARK_COLOR}"></i>mark</span>`,
   '<br><span><b>in</b>: what is held, a stripe and a letter per button</span>',
@@ -750,10 +727,10 @@ function report() {
       return {
         frame, tick: Math.floor(frame / FRAMES_PER_TICK), note, pose: POSE_NAMES[pose],
         player: {
-          x: p.x, z: p.z, vx: p.vx, vz: p.vz, facing: p.facing, mode: p.mode,
-          action: p.action && `${p.action.name} ${p.action.t}`, hasBall: p.hasBall, onBall: p.onBall, trapping: p.trapping,
+          x: p.x, z: p.z, vx: p.vx, vz: p.vz, facing: p.facing,
+          state: stateText(p.look), next: p.fresh ? p.state : null, hasBall: p.hasBall, onBall: p.onBall,
         },
-        ball: { x: b.x, z: b.z, vx: b.vx, vz: b.vz },
+        ball: { x: b.x, z: b.z, vx: b.vx, vz: b.vz, state: b.state, contact: s.contact.kind },
       };
     }),
   };
@@ -799,13 +776,6 @@ function fields(obj, prev, skip = []) {
   }).join('');
 }
 
-function actionText(a) {
-  if (!a) return '—';
-  const total = a.steps.reduce((n, [, ticks]) => n + ticks, 0);
-  const flags = ['struck', 'turned'].filter((k) => a[k]);
-  return `${a.name} ${a.t}/${total}${a.hitTick !== null ? ` hit@${a.hitTick}` : ''}${flags.length ? ` (${flags.join(', ')})` : ''}`;
-}
-
 // An event of the tick's record: what, what did it, where the ball was from him.
 const eventText = (e) => `${e.type}${e.by ? ` ${e.by}` : ''} (${e.dx}, ${e.dz})`;
 
@@ -824,9 +794,9 @@ function showState(entry, prevEntry) {
       <dt>sounds</dt><dd class="tags">${tags(sounds)}</dd>
       <dt>events</dt><dd>${entry.events.map(eventText).map(escape).join('<br>') || '—'}</dd>
       <dt>pose</dt><dd>${pose} ${POSE_NAMES[pose] ?? ''} (${facing})</dd>
-      <dt>action</dt><dd>${escape(actionText(player.action))}</dd>
+      <dt>state</dt><dd>${escape(stateText(player.look))}${player.fresh ? `, then ${escape(player.state)}` : ''}</dd>
     </dl>
-    <h3>Player</h3><dl>${fields(player, prev?.player, ['action'])}</dl>
+    <h3>Player</h3><dl>${fields(player, prev?.player)}</dl>
     <h3>Ball</h3><dl>${fields(ball, prev?.ball)}</dl>
     <h3>Practice</h3><dl>${fields(practice, prev ? (({ player: _p, ball: _b, ...rest }) => rest)(prev) : null, ['sounds'])}</dl>`;
 }
@@ -942,4 +912,4 @@ catalog = initCatalog({
 restore();
 fillPlans('juggle');
 load('juggle');
-catalog.select('action:lift');
+catalog.select('state:lift');
