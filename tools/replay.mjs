@@ -25,12 +25,15 @@ export function runScenario({ ticks, frames }, sc) {
   const s = createPractice(t0.px, t0.bx);
   merge(s.player, { tick: t0.it, z: t0.pz, vx: t0.pvx, vz: t0.pvz });
   merge(s.player, sc.player ?? {});
-  if (sc.tapAgo !== undefined) s.player.input.tapTick = t0.it - sc.tapAgo;
+  const { state, t, facing } = s.player;
+  Object.assign(s.player.look, { state, t, facing });
+  if (sc.tapAgo !== undefined) s.player.input.tapAge = sc.tapAgo;
   Object.assign(s.ball, { z: t0.bz < 1 ? 0 : t0.bz, vx: t0.bvx, vz: t0.bvz, hang: t0.hang });
   // The ball's relation as the player's state says, unless the scenario gives it.
-  s.contact = s.player.onBall ? { kind: 'ridden', frac: 0 } : s.player.hasBall ? { kind: 'feet' } : { kind: 'free' };
+  s.contact = s.player.onBall ? { kind: 'ridden' } : s.player.hasBall ? { kind: 'feet' } : { kind: 'free' };
+  s.ball.state = s.contact.kind !== 'free' ? 'held' : t0.bz >= 1 ? 'fly' : 'roll';
+  Object.assign(s.ball, sc.ball);
   Object.assign(s, sc.practice);
-  framePlayer(s.player);
   const off = [];
   let poses = 0;
   let poseFrames = 0;

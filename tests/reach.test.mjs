@@ -1,89 +1,54 @@
-// The reach rules (js/game/reach.js): the hits and misses measured on the original, and the boxes
-// each rule gives for drawing agreeing with what it decides.
+// Where he meets the ball (js/game/reach.js): the edges of the boxes, and what the inspector draws of
+// them agreeing with what they decide. That they are the original's is checked by its RAM dumps
+// (tools/compare_sim.mjs).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { REACH } from '../js/game/reach.js';
+import { BOXES, KICK_BOXES, boxOf, inBox, reachOf } from '../js/game/reach.js';
+import { STATES, createPlayer } from '../js/game/player.js';
 
-// The ball from a player standing facing right: `ahead` px ahead, `dz` px up.
-const at = (ahead, dz, z = dz) => ({ dx: ahead, ahead, dz, z });
+const player = (facing) => ({ ...createPlayer(100.5), z: 40.25, facing });
+// The ball's foot so many whole px ahead of him and up.
+const ballAt = (p, ahead, dz) => ({ x: 100.75 + (p.facing === 'left' ? -ahead : ahead), z: 40.5 + dz, under: 0 });
 
-// From the comments in reach.js: [rule, where, context, taken or not].
-const MEASURED = [
-  ['overhead', at(13.6, 11.5), { t: 7 }, false, 'ahead, missed 13.6 px away 11.5 px up'],
-  ['overhead', at(-13.1, 5.9), { t: 7 }, true, 'behind, hit 13.1 px away 5.9 px up'],
-  ['overhead', at(-13.1, 10.9), { t: 7 }, false, 'behind, missed 10.9 px up'],
-  ['bicycle', at(12, 22.3), {}, true, 'hit 22.3 px up'],
-  ['bicycle', at(12, 23.5), {}, false, 'missed 23.5 px up'],
-  ['volleyShotAir', at(-12, 28), {}, true, 'hit 12 px behind 28 px up'],
-  ['volleyShotAir', at(-12, 32.6), {}, false, 'not 32.6 px up'],
-  ['dive', at(20.6, -10.2), { backward: false }, false, 'missed 20.6 px away 10.2 px below'],
-  ['dive', at(29.2, 17.3), { backward: true }, true, 'backwards, hit 29.2 px ahead 17.3 px up'],
-  ['dive', at(27.2, 20.3), { backward: true }, false, 'backwards, missed 27.2 px ahead 20.3 px up'],
-  ['take', { dx: 14.3 }, { air: false }, true, 'on the ground, taken 14.3 px away'],
-  ['take', { dx: 15.7 }, { air: false }, false, 'on the ground, not 15.7 px away'],
-  ['mount', { dx: 14.8, dz: -5 }, {}, true, 'landed on it 14.8 px away'],
-  ['mount', { dx: 15.6, dz: -5 }, {}, false, 'missed 15.6 px away'],
-  ['overhead', at(12.3, 11.2), { t: 7 }, true, 'ahead, hit 12.3 px away 11.2 px up'],
-  ['overhead', at(12, 11), { t: 12 }, false, 'ahead, missed 12 px away 11 px up as the leg comes down'],
-  ['carry', at(13.2, -14, 10), {}, true, 'met 13.2 px ahead, 14.0 px below'],
-  ['carry', at(16, -10, 10), {}, false, 'missed 16 px ahead'],
-  ['carry', at(10, -14.1, 10), {}, false, 'missed 14.1 px below'],
-  ['swing', at(23.1, 0.5), {}, true, 'hit 23.1 px ahead'],
-  ['swing', at(-15.3, 0.5), {}, true, 'hit 15.3 px behind'],
-  ['swing', at(29.8, 0.5), {}, false, 'missed 29.8 px ahead'],
-  ['swing', at(10, 11), {}, false, 'missed 11 px up'],
-  ['juggle', at(15.1, 7.3), {}, true, 'low, knocked up 15.1 px ahead'],
-  ['juggle', at(15.2, 13), {}, false, 'higher, not 15.2 px ahead'],
-  ['trap', { dx: 5, z: 31.4 }, { trapping: false }, true, 'trapped 31.4 px up'],
+// [box, ahead, up, met or not]
+const EDGES = [
+  ['body', 15, 0, true], ['body', 16, 0, false], ['body', -15, 31, true], ['body', 0, 32, false], ['body', 0, -15, true], ['body', 0, -16, false],
+  ['jump', 0, -14, true], ['jump', 0, -15, false],
+  ['overhead', 23, 11, true], ['overhead', 24, 11, false], ['overhead', -15, 11, true], ['overhead', 0, 12, false],
+  ['swing', 23, 0, true], ['swing', 24, 0, false], ['volley', 19, 31, true], ['volley', -12, 31, false],
 ];
-
-for (const [rule, rel, ctx, taken, what] of MEASURED) {
-  test(`${rule}: ${what}`, () => assert.equal(REACH[rule].fits(rel, ctx), taken));
+for (const [name, ahead, dz, met] of EDGES) {
+  test(`${name}: a ball ${ahead} px ahead, ${dz} px up is ${met ? 'met' : 'missed'}`, () => {
+    for (const facing of ['left', 'right']) {
+      const p = player(facing);
+      assert.equal(inBox(p, ballAt(p, ahead, dz), name), met, facing);
+    }
+  });
 }
 
-// Every rule with the contexts it is asked in.
-const CONTEXTS = {
-  hit: [{}],
-  overhead: Array.from({ length: 14 }, (_, t) => ({ t })),
-  bicycle: [{}],
-  volleyShotAir: [{}],
-  dive: [{ backward: false }, { backward: true }],
-  strike: ['volley', 'volleyShot', 'overheadShot'].flatMap((kind) => [1, 4, 5, 9].map((t) => ({ kind, t }))),
-  keepUp: [{}],
-  header: [{}],
-  body: [{ rising: true }, { rising: false }, { pushing: true }],
-  keepUpChoice: [{}],
-  juggle: [{}],
-  carry: [{}],
-  swing: [{}],
-  take: [{ air: false }, { air: true }],
-  trap: [{ trapping: false }, { trapping: true }],
-  mount: [{}],
-};
-
-const inside = (box, rel) => ['ahead', 'dz', 'z'].every((axis) => !box[axis] || (rel[axis] >= box[axis][0] && rel[axis] <= box[axis][1]));
-
-test('every rule is tried here, with a note', () => {
-  assert.deepEqual(Object.keys(CONTEXTS).sort(), Object.keys(REACH).sort());
-  for (const rule of Object.values(REACH)) assert.ok(rule.note);
+test('every box has a note, and every kick one of them on each tick', () => {
+  for (const [name, { note }] of Object.entries(BOXES)) assert.ok(note, name);
+  for (const [state, boxes] of Object.entries(KICK_BOXES)) {
+    assert.ok(STATES[state], state);
+    for (const [, name] of boxes) assert.ok(name === null || BOXES[name], `${state}: ${name}`);
+  }
+  for (const state of Object.keys(STATES)) {
+    const name = boxOf({ ...createPlayer(0), state, t: 5 });
+    assert.ok(name === null || BOXES[name], `${state}: ${name}`);
+  }
 });
 
-// On a grid off the ends of the boxes (where an end is in or out does not show in a drawing).
-test('the boxes of every rule cover what it takes and nothing else', () => {
-  const wrong = [];
-  for (const [name, contexts] of Object.entries(CONTEXTS)) {
-    for (const ctx of contexts) {
-      const boxes = REACH[name].shapes(ctx);
-      for (let ahead = -40.13; ahead <= 40; ahead += 0.5) {
-        for (let dz = -30.07; dz <= 45; dz += 0.5) {
-          const rel = at(ahead, dz);
-          const fits = REACH[name].fits(rel, ctx);
-          if (fits !== boxes.some((box) => inside(box, rel)) && wrong.length < 5) {
-            wrong.push(`${name} ${JSON.stringify(ctx)} at ahead ${ahead.toFixed(2)}, dz ${dz.toFixed(2)}: fits ${fits}`);
-          }
+test('what is drawn of a box is what it decides', () => {
+  for (const name of Object.keys(BOXES)) {
+    const { ahead: [near, far], dz: [low, high] } = reachOf(name);
+    for (const facing of ['left', 'right']) {
+      const p = player(facing);
+      for (let ahead = -40; ahead <= 40; ahead++) {
+        for (let dz = -30; dz <= 45; dz++) {
+          const drawn = ahead >= near && ahead <= far && dz >= low && dz <= high;
+          assert.equal(inBox(p, ballAt(p, ahead, dz), name), drawn, `${name}, ${facing}, ${ahead} ahead, ${dz} up`);
         }
       }
     }
   }
-  assert.deepEqual(wrong, []);
 });

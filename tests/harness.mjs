@@ -77,8 +77,8 @@ export function traceLine(s, { frame, input, pose, facing }) {
   const keys = Object.entries(input).filter(([, v]) => v).map(([k]) => k[0].toUpperCase()).join('') || '-';
   return [
     String(frame).padStart(4), keys.padEnd(3),
-    `P ${n(p.x)} ${n(p.z)} ${p.mode}${p.action ? `/${p.action.name}` : ''} ${p.facing[0]} pose ${pose}${facing[0]}`,
-    `${p.hasBall ? 'ball' : ''}${p.onBall ? 'onball' : ''}${p.trapping ? 'trap' : ''}`,
+    `P ${n(p.x)} ${n(p.z)} ${p.look.state} ${p.facing[0]} pose ${pose}${facing[0]}`,
+    `${p.hasBall ? 'ball' : ''}${p.onBall ? 'onball' : ''}${s.contact.kind === 'drawn' ? 'drawn' : ''}`,
     `| B ${n(b.x)} ${n(b.z)} v ${n(b.vx)} ${n(b.vz)} f${b.frame}`,
     s.sounds.length ? `| ${s.sounds.join(',')}` : '',
   ].filter(Boolean).join(' ');

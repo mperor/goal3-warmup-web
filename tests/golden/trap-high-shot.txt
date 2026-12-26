@@ -1,0 +1,67 @@
+   0 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   3 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   9 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  21 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  24 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  27 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  30 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  33 AB  P 121 0 lift r pose 19r ball | B 133 0 v 0 0 f0
+  36 -   P 121 0 lift r pose 19r | B 133 8 v 0 7.500 f0
+  39 -   P 121 0 lift r pose 19r | B 133 15.500 v 0 7 f0
+  42 -   P 121 0 lift r pose 19r | B 133 22.500 v 0 6.500 f0
+  45 -   P 121 0 lift r pose 19r | B 133 29 v 0 6 f0
+  48 -   P 121 0 stand r pose 0r | B 133 35 v 0 5.500 f0
+  51 -   P 121 0 stand r pose 0r | B 133 40.500 v 0 5 f0
+  54 -   P 121 0 stand r pose 0r | B 133 45.500 v 0 4.500 f0
+  57 -   P 121 0 stand r pose 0r | B 133 50 v 0 4 f0
+  60 -   P 121 0 stand r pose 0r | B 133 54 v 0 3.500 f0
+  63 -   P 121 0 stand r pose 0r | B 133 57.500 v 0 3 f0
+  66 -   P 121 0 stand r pose 0r | B 133 60.500 v 0 2.500 f0
+  69 -   P 121 0 stand r pose 0r | B 133 63 v 0 2 f0
+  72 -   P 121 0 stand r pose 0r | B 133 65 v 0 1.500 f0
+  75 -   P 121 0 stand r pose 0r | B 133 66.500 v 0 1 f0
+  78 -   P 121 0 stand r pose 0r | B 133 67.500 v 0 0.500 f0
+  81 -   P 121 0 stand r pose 0r | B 133 68 v 0 0 f0
+  84 -   P 121 0 stand r pose 0r | B 133 68 v 0 -0.500 f0
+  87 -   P 121 0 stand r pose 0r | B 133 67.500 v 0 -1 f0
+  90 -   P 121 0 stand r pose 0r | B 133 66.500 v 0 -1.500 f0
+  93 -   P 121 0 stand r pose 0r | B 133 65 v 0 -2 f0
+  96 -   P 121 0 stand r pose 0r | B 133 63 v 0 -2.500 f0
+  99 -   P 121 0 stand r pose 0r | B 133 60.500 v 0 -3 f0
+ 102 -   P 121 0 stand r pose 0r | B 133 57.500 v 0 -3.500 f0
+ 105 -   P 121 0 stand r pose 0r | B 133 54 v 0 -4 f0
+ 108 -   P 121 0 stand r pose 0r | B 133 50 v 0 -4.500 f0
+ 111 -   P 121 0 stand r pose 0r | B 133 45.500 v 0 -5 f0
+ 114 R   P 123.313 0 walk r pose 1r | B 133 40.500 v 0 -5.500 f0
+ 117 R   P 125.625 0 walk r pose 1r | B 133 35 v 0 -6 f0
+ 120 R   P 127.938 0 walk r pose 0r drawn | B 133 29 v 0 -6.500 f0 | touch
+ 123 -   P 129.250 0 trap r pose 10r drawn | B 134.813 29.500 v 1.813 0 f0
+ 126 -   P 129.563 0 trap r pose 10r drawn | B 135.625 29.500 v 0.813 -0.500 f0
+ 129 B   P 129.563 0 trap r pose 10r drawn | B 136.125 29 v 0.500 -1 f0
+ 132 -   P 129.563 0 highShot r pose 10r drawn | B 136.625 28 v 0.500 -1.500 f0
+ 135 -   P 129.563 0 highShot r pose 20r | B 160.625 28 v 8 0 f4 | shot
+ 138 -   P 129.563 0 highShot r pose 20r | B 168.625 28 v 8 0 f1
+ 141 -   P 129.563 0 highShot r pose 20r | B 176.625 28 v 8 0 f5
+ 144 -   P 129.563 0 highShot r pose 20r | B 184.625 28 v 8 0 f3
+ 147 -   P 129.563 0 highShot r pose 20r | B 192.625 28 v 8 0 f4
+ 150 -   P 129.563 0 highShot r pose 20r | B 200.625 28 v 8 0 f1
+ 153 -   P 129.563 0 stand r pose 0r | B 208.625 28 v 8 0 f5
+ 156 -   P 129.563 0 stand r pose 0r | B 216.625 28 v 8 0 f3
+ 159 -   P 129.563 0 stand r pose 0r | B 224.625 28 v 8 0 f4
+ 162 -   P 129.563 0 stand r pose 0r | B 232.625 28 v 8 0 f1
+ 165 -   P 129.563 0 stand r pose 0r | B 240.625 28 v 8 0 f5
+ 168 -   P 129.563 0 stand r pose 0r | B 248.625 28 v 8 0 f3
+ 171 -   P 129.563 0 stand r pose 0r | B 256.625 28 v 8 0 f4
+ 174 -   P 129.563 0 stand r pose 0r | B 254.625 30 v -2 2 f4
+ 177 -   P 129.563 0 stand r pose 0r | B 252.625 32 v -2 1.500 f4
+ 180 -   P 129.563 0 stand r pose 0r | B 250.625 33.500 v -2 1 f2
+ 183 -   P 129.563 0 stand r pose 0r | B 248.625 34.500 v -2 0.500 f2
+ 186 -   P 129.563 0 stand r pose 0r | B 246.625 35 v -2 0 f2
+ 189 -   P 129.563 0 stand r pose 0r | B 244.625 35 v -2 -0.500 f1
+ 192 -   P 129.563 0 stand r pose 0r | B 242.625 34.500 v -2 -1 f1
+ 195 -   P 129.563 0 stand r pose 0r | B 240.625 33.500 v -2 -1.500 f1
+ 198 -   P 129.563 0 stand r pose 0r | B 238.625 32 v -2 -2 f0

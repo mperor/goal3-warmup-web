@@ -1,0 +1,87 @@
+   0 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   3 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   6 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+   9 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  12 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  15 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  18 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  21 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  24 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  27 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  30 -   P 121 0 stand r pose 0r ball | B 133 0 v 0 0 f0
+  33 AB  P 121 0 lift r pose 19r ball | B 133 0 v 0 0 f0
+  36 -   P 121 0 lift r pose 19r | B 133 8 v 0 7.500 f0
+  39 -   P 121 0 lift r pose 19r | B 133 15.500 v 0 7 f0
+  42 -   P 121 0 lift r pose 19r | B 133 22.500 v 0 6.500 f0
+  45 -   P 121 0 lift r pose 19r | B 133 29 v 0 6 f0
+  48 -   P 121 0 stand r pose 0r | B 133 35 v 0 5.500 f0
+  51 -   P 121 0 stand r pose 0r | B 133 40.500 v 0 5 f0
+  54 -   P 121 0 stand r pose 0r | B 133 45.500 v 0 4.500 f0
+  57 -   P 121 0 stand r pose 0r | B 133 50 v 0 4 f0
+  60 -   P 121 0 stand r pose 0r | B 133 54 v 0 3.500 f0
+  63 -   P 121 0 stand r pose 0r | B 133 57.500 v 0 3 f0
+  66 -   P 121 0 stand r pose 0r | B 133 60.500 v 0 2.500 f0
+  69 -   P 121 0 stand r pose 0r | B 133 63 v 0 2 f0
+  72 -   P 121 0 stand r pose 0r | B 133 65 v 0 1.500 f0
+  75 -   P 121 0 stand r pose 0r | B 133 66.500 v 0 1 f0
+  78 AB  P 121 4 jump r pose 7r | B 133 67.500 v 0 0.500 f0 | jump
+  81 -   P 121 7.500 jump r pose 7r | B 133 68 v 0 0 f0
+  84 -   P 121 10.500 jump r pose 7r | B 133 68 v 0 -0.500 f0
+  87 -   P 121 13 jump r pose 7r | B 133 67.500 v 0 -1 f0
+  90 -   P 121 15 jump r pose 7r | B 133 66.500 v 0 -1.500 f0
+  93 -   P 121 16.500 jump r pose 7r | B 133 65 v 0 -2 f0
+  96 -   P 121 17.500 jump r pose 7r | B 133 63 v 0 -2.500 f0
+  99 -   P 121 18 jump r pose 7r | B 133 60.500 v 0 -3 f0
+ 102 -   P 121 18 jump r pose 7r | B 133 57.500 v 0 -3.500 f0
+ 105 -   P 121 17.500 jump r pose 7r | B 133 54 v 0 -4 f0
+ 108 -   P 121 16.500 jump r pose 7r | B 133 50 v 0 -4.500 f0
+ 111 -   P 121 15 jump r pose 7r drawn | B 133 45.500 v 0 -5 f0 | touch
+ 114 A   P 121 19 highJumpKick r pose 7r drawn | B 132.500 49.500 v -0.500 3.500 f0
+ 117 -   P 121 22.500 highJumpKick r pose 7r drawn | B 132 53 v -0.500 3 f0
+ 120 -   P 121 25.500 highJumpKick r pose 7r drawn | B 131.500 56 v -0.500 2.500 f0
+ 123 -   P 121 28 highJumpKick r pose 10r drawn | B 131.500 58.500 v 0 2 f0
+ 126 -   P 121 30 highJumpKick r pose 10r drawn | B 131.500 60.500 v 0 1.500 f0
+ 129 -   P 121 31.500 highJumpKick r pose 10r drawn | B 131.500 62 v 0 1 f0
+ 132 -   P 121 32.500 highJumpKick r pose 10r drawn | B 131.500 63 v 0 0.500 f0
+ 135 -   P 121 33 highJumpKick r pose 10r drawn | B 131.500 63.500 v 0 0 f0
+ 138 -   P 121 33 highJumpKick r pose 20r | B 134.500 68.500 v 3 4.500 f0 | kick
+ 141 -   P 121 32.500 highJumpKick r pose 20r | B 137.500 73 v 3 4 f4
+ 144 -   P 121 31.500 highJumpKick r pose 20r | B 140.500 77 v 3 3.500 f4
+ 147 -   P 121 30 highJumpKick r pose 20r | B 143.500 80.500 v 3 3 f1
+ 150 -   P 121 28 highJumpKick r pose 20r | B 146.500 83.500 v 3 2.500 f1
+ 153 -   P 121 25.500 highJumpKick r pose 20r | B 149.500 86 v 3 2 f5
+ 156 -   P 121 22.500 highJumpKick r pose 20r | B 152.500 88 v 3 1.500 f5
+ 159 -   P 121 19 fall r pose 7r | B 155.500 89.500 v 3 1 f3
+ 162 -   P 121 15 fall r pose 7r | B 158.500 90.500 v 3 0.500 f3
+ 165 -   P 121 10.500 fall r pose 7r | B 161.500 91 v 3 0 f4
+ 168 -   P 121 5.500 fall r pose 7r | B 164.500 91 v 3 -0.500 f4
+ 171 -   P 121 0 fall r pose 7r | B 167.500 90.500 v 3 -1 f1 | land
+ 174 -   P 121 0 land r pose 9r | B 170.500 89.500 v 3 -1.500 f1
+ 177 -   P 121 0 land r pose 9r | B 173.500 88 v 3 -2 f5
+ 180 -   P 121 0 land r pose 9r | B 176.500 86 v 3 -2.500 f5
+ 183 -   P 121 0 land r pose 9r | B 179.500 83.500 v 3 -3 f3
+ 186 -   P 121 0 land r pose 9r | B 182.500 80.500 v 3 -3.500 f3
+ 189 -   P 121 0 stand r pose 0r | B 185.500 77 v 3 -4 f4
+ 192 -   P 121 0 stand r pose 0r | B 188.500 73 v 3 -4.500 f4
+ 195 -   P 121 0 stand r pose 0r | B 191.500 68.500 v 3 -5 f1
+ 198 -   P 121 0 stand r pose 0r | B 194.500 63.500 v 3 -5.500 f1
+ 201 -   P 121 0 stand r pose 0r | B 197.500 58 v 3 -6 f5
+ 204 -   P 121 0 stand r pose 0r | B 200.500 52 v 3 -6.500 f5
+ 207 -   P 121 0 stand r pose 0r | B 203.500 45.500 v 3 -7 f3
+ 210 -   P 121 0 stand r pose 0r | B 206.500 38.500 v 3 -7.500 f3
+ 213 -   P 121 0 stand r pose 0r | B 209.500 31 v 3 -8 f4
+ 216 -   P 121 0 stand r pose 0r | B 212.500 23 v 3 -8.500 f4
+ 219 -   P 121 0 stand r pose 0r | B 215.500 14.500 v 3 -9 f1
+ 222 -   P 121 0 stand r pose 0r | B 218.500 5.500 v 3 -9.500 f1
+ 225 -   P 121 0 stand r pose 0r | B 221.500 0 v 3 -10 f5
+ 228 -   P 121 0 stand r pose 0r | B 224.219 3.996 v 2.719 3.496 f5 | bounce
+ 231 -   P 121 0 stand r pose 0r | B 226.938 7.492 v 2.719 2.996 f3
+ 234 -   P 121 0 stand r pose 0r | B 229.656 10.488 v 2.719 2.496 f3
+ 237 -   P 121 0 stand r pose 0r | B 232.375 12.984 v 2.719 1.996 f4
+ 240 -   P 121 0 stand r pose 0r | B 235.094 14.980 v 2.719 1.496 f4
+ 243 -   P 121 0 stand r pose 0r | B 237.813 16.477 v 2.719 0.996 f1
+ 246 -   P 121 0 stand r pose 0r | B 240.531 17.473 v 2.719 0.496 f1
+ 249 -   P 121 0 stand r pose 0r | B 243.250 17.969 v 2.719 -0.004 f5
+ 252 -   P 121 0 stand r pose 0r | B 245.969 17.965 v 2.719 -0.504 f5
+ 255 -   P 121 0 stand r pose 0r | B 248.688 17.461 v 2.719 -1.004 f3
+ 258 -   P 121 0 stand r pose 0r | B 251.406 16.457 v 2.719 -1.504 f3

@@ -19,10 +19,20 @@ const ROTATE_EVERY_PX = 5;
 const SPIN = { left: [0, 3, 2, 1], right: [3, 4, 1, 5] };
 const SPIN_ENTRY = { left: 2, right: 4 };
 
-// shot: a shot still in its flight (it can be steered); wild: a shot that has not bounced off the
-// ground yet, also off a wall (it cannot be trapped).
+// state, as in the original (js/game/practice.js goes by it as they meet):
+//   roll, bounce (the tick it does), fly
+//   pass      kicked, still on its way up (until a wall)
+//   shot      a shot, until its power is gone (`power`: until it bounces, or has hung out its time
+//             without meeting a wall); shot: still flying straight (it can be steered)
+//   lift      lifted or kept up, until it lands
+//   push      pushed on by him lying (one tick)
+//   toss      tossed up for a kick in the air
+//   juggled   knocked up on the run and going along with him
+//   held      his: at his feet, under them, trapped, carried
+// leap: px a shot goes further on its first tick, unless it turns at a wall there.
+// under: whole pixels below the ground it came down to this tick, before it was put back on it.
 export function createBall(x) {
-  return { x, z: 0, vx: 0, vy: 0, vz: 0, hang: 0, shot: false, wild: false, grounded: true, frame: 0, spin: 0 };
+  return { x, z: 0, vx: 0, vy: 0, vz: 0, leap: 0, hang: 0, shot: false, power: false, state: 'roll', under: 0, grounded: true, frame: 0, spin: 0 };
 }
 
 // On the original's 8.8 speeds: from 1 px/tick up, 3/32 of the speed off (shifted, so a negative
@@ -50,6 +60,7 @@ const wallLift = (vz) => WALL_SPEED + ((Math.round(vz * 256) & 0xff) / 256);
 export function tickBall(b, steer = 0) {
   let bounced = false;
   let settled = false;
+  b.under = 0;
   if (b.z >= 1) b.grounded = false;
   // Past a wall it turns there, before any bounce.
   const atWall = (b.x >= RIGHT_WALL && b.vx > 0) || (b.x < LEFT_WALL && b.vx < 0);
@@ -60,19 +71,22 @@ export function tickBall(b, steer = 0) {
     b.vz = settled ? 0 : Math.ceil(Math.round(-b.vz * 256) / 2) / 256 - BOUNCE_LOSS;
     rub(b);
     bounced = !settled;
-    b.wild = false;
+    b.power = false;
+    b.state = 'bounce';
   } else if (b.grounded && b.vz === 0) {
     rub(b);
+    if (b.state === 'fly') b.state = 'roll';
   }
 
   // Off a wall the ball goes up at 2 px/tick plus the fraction it had: the original sets only the
   // whole-pixel byte of its 8.8 speed (-1.5 gives 2.5, 5 gives 2). It does so again on every tick
-  // it is still past the right wall on the way back.
+  // it is still past the wall on the way back.
   if (atWall) {
     b.vx = b.vx > 0 ? -WALL_SPEED : WALL_SPEED;
     b.vz = wallLift(b.vz);
     b.shot = false;
-  } else if (b.x >= RIGHT_WALL) {
+    if (b.state === 'pass') b.state = 'fly';
+  } else if (b.x >= RIGHT_WALL || b.x < LEFT_WALL) {
     b.vz = wallLift(b.vz);
   }
 
@@ -80,10 +94,12 @@ export function tickBall(b, steer = 0) {
   if (b.shot && Math.floor(b.vy) * steer < STEER_MAX) b.vy += STEER * steer;
 
   const airborne = !b.grounded || b.vz > 0 || bounced;
-  if (!settled) b.x += b.vx;
+  if (!settled) b.x += b.vx + (atWall ? 0 : b.leap);
+  b.leap = 0;
   const z = Math.round((b.z + b.vz) * 256);
   if (z < 0) {
     b.z = (z & 0xff) / 256;
+    b.under = -(z >> 8);
     b.grounded = true;
   } else {
     b.z = z / 256;
@@ -94,6 +110,17 @@ export function tickBall(b, steer = 0) {
 
   rollBall(b, b.vx);
   return bounced ? 'bounce' : settled ? 'settle' : null;
+}
+
+// Going along with him in the air: neither a wall nor the ground turns it.
+export function driftBall(b) {
+  b.x += b.vx;
+  b.z += b.vz;
+  if (b.z < 0) b.z -= Math.floor(b.z);
+  b.vz -= GRAVITY;
+  b.under = 0;
+  b.grounded = false;
+  rollBall(b, b.vx);
 }
 
 export function rollBall(b, dx) {

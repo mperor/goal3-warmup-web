@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BALL_FRAMES, PLAYER_POSES, START } from '../js/art/sprites.js';
+import { STATES } from '../js/game/player.js';
 import { createPractice } from '../js/game/practice.js';
 import { doubleTap, runPlan, tap } from './harness.mjs';
 
@@ -54,12 +55,15 @@ function broken(s, { pose }) {
   if (!(b.frame >= 0 && b.frame < BALL_FRAMES.length)) out.push(`no such ball frame ${b.frame}`);
   // The player's view of the ball agrees with the world's one relation (practice.js, contact).
   const kind = s.contact.kind;
-  if (p.hasBall !== (kind === 'feet') || p.onBall !== (kind === 'ridden') || p.trapping !== (kind === 'trapped')) {
-    out.push(`the ball is ${kind}, the player has hasBall ${p.hasBall}, onBall ${p.onBall}, trapping ${p.trapping}`);
+  if (p.hasBall !== (kind === 'feet') || p.onBall !== (kind === 'ridden')) {
+    out.push(`the ball is ${kind}, the player has hasBall ${p.hasBall}, onBall ${p.onBall}`);
   }
-  if (p.hasBall && !p.onBall && Math.abs(b.x - p.x) > 20) out.push(`has the ball ${(b.x - p.x).toFixed(1)} px away`);
-  if (p.onBall && Math.abs(b.x - p.x) > 2) out.push(`rides a ball ${(b.x - p.x).toFixed(1)} px away`);
-  if (p.onBall && p.mode !== 'land' && Math.floor(p.z) !== 13 && Math.floor(p.z) !== 9) out.push(`on the ball at height ${p.z}`);
+  // (Drawn to him it may come down further off; it is at his feet from the next tick on.)
+  const down = s.events.some((e) => e.type === 'pickup');
+  if (p.hasBall && !p.onBall && !down && Math.abs(b.x - p.x) > 20) out.push(`has the ball ${(b.x - p.x).toFixed(1)} px away`);
+  // (On the tick he lands on it, it is not under him yet.)
+  if (p.onBall && !(p.fresh && p.state === 'land') && Math.abs(b.x - p.x) > 2) out.push(`rides a ball ${(b.x - p.x).toFixed(1)} px away`);
+  if (p.onBall && !p.fresh && p.state !== 'land' && Math.floor(p.z) !== 13 && Math.floor(p.z) !== 9) out.push(`on the ball at height ${p.z}`);
   return out;
 }
 
@@ -82,19 +86,18 @@ test(`${PLANS} random plans keep the rules on every tick`, () => {
   assert.deepEqual(firstFailures(broken), []);
 });
 
-// A+B while trapping takes the ball first, as the original does (tools/simulate.py, trap-ab): it
-// used to leave the trap flag set in the air with the ball on his head.
-test('a trap does not go on into a jump', () => {
-  assert.deepEqual(firstFailures((s) => (s.player.trapping && s.player.mode === 'air' ? ['trapping in the air'] : [])), []);
+// How long a state lasts is in the table of them (STATES): he never stays in one for longer.
+test('no state outlasts its time', () => {
+  assert.deepEqual(firstFailures(({ player: p }) => (!p.fresh && p.t > STATES[p.state].ticks ? [`${p.state} for ${p.t} ticks`] : [])), []);
 });
 
 // Every field of the state is there from the start (createPractice, createPlayer, createBall):
-// none appears on the way, so the state can be shown and compared whole. The action under way is
-// the one part that comes and goes.
+// none appears on the way, so the state can be shown and compared whole. What the ball is to him and
+// how they met are the parts that come and go.
 function shape(o, path = '') {
   return Object.entries(o).flatMap(([key, value]) => {
     const at = path + key;
-    if (key === 'action') return [at];
+    if (key === 'contact' || key === 'touch') return [at];
     return value && typeof value === 'object' && !Array.isArray(value) ? [at, ...shape(value, `${at}.`)] : [at];
   });
 }
@@ -110,12 +113,10 @@ function jsonUnsafe(o, path = '') {
 
 test('the state keeps the fields it starts with, and goes through JSON unchanged', () => {
   const start = createPractice(START.playerX, START.ballX);
-  // contact holds what its state needs: only its presence is fixed.
-  const fixed = (keys) => keys.filter((k) => !k.startsWith('contact.')).sort();
-  const expected = fixed(shape(start));
+  const expected = shape(start).sort();
   assert.deepEqual(firstFailures((s) => {
     const out = [];
-    const keys = fixed(shape(s));
+    const keys = shape(s).sort();
     const added = keys.filter((k) => !expected.includes(k));
     const gone = expected.filter((k) => !keys.includes(k));
     if (added.length || gone.length) out.push(`fields added ${added.join(',') || '-'}, gone ${gone.join(',') || '-'}`);

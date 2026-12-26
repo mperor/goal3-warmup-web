@@ -181,6 +181,13 @@ PLANS = {
     "dive-let-go": (130, [(20, 24, "A"), (61, 103, "R"), (99, 101, "B")]),
     "dive-held-on": (130, [(20, 24, "A"), (61, 104, "R"), (99, 101, "B")]),
     "dive-under-high-ball": (130, [(31, 33, "AB"), (82, 98, "R"), (88, 90, "B")]),
+    # Opposite directions held at once, as a keyboard can: without the ball standing, running, lying and
+    # with a kick, and with the ball.
+    "both-ways-run": (300, [*tap(10, "A", 2), *double_tap(60, "L"), (72, 160, "L"), (90, 130, "R"), (170, 200, "UD"),
+                            (210, 240, "LR"), (250, 270, "LUD")]),
+    "both-ways-lie": (300, [*tap(10, "A", 2), (97, 106, "R"), *tap(100, "B", 3), (130, 200, "LR"), *tap(230, "LRB", 6)]),
+    "both-ways-ball": (300, [(20, 60, "LR"), (70, 90, "LRD"), *tap(80, "A", 3), *double_tap(150, "LR"), (162, 200, "LR")]),
+    "both-ways-air": (300, [*tap(30, "AB", 3), (36, 80, "LR"), *tap(48, "B", 3)]),
 }
 
 
